@@ -87,7 +87,7 @@ class CassetteModel:
         if self._mode == "record":
             self._directory.mkdir(parents=True, exist_ok=True)
             record = {
-                "key": key,
+                "request_sha256": key,
                 "logical_model": spec.logical_name,
                 "provider_model": response.provider_model,
                 "prompt_version": request.prompt_version,

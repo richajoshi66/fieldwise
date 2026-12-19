@@ -1,5 +1,5 @@
 {
-  "key": "7a74d3597a974af24e720c8a5875ddbc7a642d1d9b961fd187d459476a54ffa8",
+  "request_sha256": "7a74d3597a974af24e720c8a5875ddbc7a642d1d9b961fd187d459476a54ffa8",
   "logical_model": "extract.fast",
   "provider_model": "gemini-3.5-flash-lite",
   "prompt_version": "receipt_v1",

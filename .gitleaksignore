@@ -1,0 +1,8 @@
+# Reviewed false positives. Each line is a gitleaks finding fingerprint.
+#
+# Commit 2a47bfa: the "key" field of recorded model replies held the SHA-256
+# hash of the request (the first 16 hex characters name the file). It is not a
+# credential. The field has since been renamed to "request_sha256".
+2a47bfa08be2c5da125420e9069f11b45960dd0f:apps/api/tests/fixtures/cord/cassettes/67fe494fd2d41fd3.json:generic-api-key:2
+2a47bfa08be2c5da125420e9069f11b45960dd0f:apps/api/tests/fixtures/cord/cassettes/79f84f40b2412b2f.json:generic-api-key:2
+2a47bfa08be2c5da125420e9069f11b45960dd0f:apps/api/tests/fixtures/cord/cassettes/7a74d3597a974af2.json:generic-api-key:2

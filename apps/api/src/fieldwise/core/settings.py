@@ -8,8 +8,10 @@ stops start-up instead of surfacing later as a confusing runtime error.
 """
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["local", "test", "preview", "production"]
@@ -29,6 +31,11 @@ class Settings(BaseSettings):
 
     env: Environment = "local"
     log_level: LogLevel = "INFO"
+
+    # Model access. The key is optional so the service and tests run without one;
+    # anything that calls a model fails with a clear error when it is missing.
+    gemini_api_key: SecretStr | None = None
+    model_catalog_path: Path = Path("config/models.toml")
 
 
 @lru_cache

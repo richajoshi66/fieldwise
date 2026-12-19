@@ -1,0 +1,13 @@
+# Logical model names used by the code, and what each one means today.
+# Model names are checked against the provider's model list when they change.
+
+[models."extract.fast"]
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+
+[models."extract.strong"]
+provider = "gemini"
+model = "gemini-3.8-flash"
+
+[models."extract.strong".options]
+thinking_level = "low"

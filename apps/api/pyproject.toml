@@ -7,6 +7,7 @@ license = "MIT"
 authors = [{ name = "Richa Joshi" }]
 dependencies = [
     "fastapi>=0.168.3",
+    "httpx2>=2.18.1",
     "pydantic-settings>=2.16.4",
     "uvicorn[standard]>=0.58.0",
 ]
@@ -20,7 +21,7 @@ packages = ["src/fieldwise"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts"]
+pythonpath = ["scripts", "."]
 addopts = [
   "--strict-markers",
   "--strict-config",
@@ -30,6 +31,8 @@ addopts = [
   "--cov-fail-under=90",
 ]
 filterwarnings = ["error"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100
@@ -63,15 +66,27 @@ ban-relative-imports = "all"
 strict = true
 plugins = ["pydantic.mypy"]
 python_version = "3.13"
-files = ["src", "scripts", "tests"]
+files = ["src", "scripts", "tests", "evals"]
 mypy_path = ["src", "scripts"]
 exclude = ["tests/guardrails/canaries/"]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18.1",
+    "hypothesis>=6.177.1",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
 ]
+evals = [
+    "pillow>=13.0.0",
+    "pyarrow>=26.0.1",
+]
+
+[tool.uv]
+default-groups = ["dev", "evals"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true

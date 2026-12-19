@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cb21c78b4378bc89aa5a14d6e6d9703ba30fc1282a0cacf85d1e32342de2db5a",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:27:18+00:00",
+  "latency_ms": 1592.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 153,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TRAD KY TOAST CARTE\",\n      \"quantity\": \"1.00\",\n      \"price\": \"28.182\"\n    }\n  ],\n  \"subtotal_price\": \"28.182\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2.818\",\n  \"total_price\": \"31.000\",\n  \"cash_price\": \"31.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

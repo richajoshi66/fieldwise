@@ -1,0 +1,15 @@
+{
+  "request_sha256": "fd33f1e84a911f265c8487023ee4059b6c09297a8f58d7f91d8e2d5ab0ed1b9f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:28:25+00:00",
+  "latency_ms": 2408.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 296,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"[LG] BLACK SAKURA\",\n      \"quantity\": \"1\",\n      \"price\": \"59,091\"\n    },\n    {\n      \"name\": \"LONGAN\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"ROASTED ALMOND\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"MANGGO\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"MINERAL WATER (bundling) 5k\",\n      \"quantity\": \"1\",\n      \"price\": \"4,545\"\n    }\n  ],\n  \"subtotal_price\": \"63,636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"6,364\",\n  \"total_price\": \"70,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"30,000\",\n  \"credit_card_price\": null\n}"
+}

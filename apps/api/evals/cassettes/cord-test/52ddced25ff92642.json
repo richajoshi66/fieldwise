@@ -1,0 +1,15 @@
+{
+  "request_sha256": "52ddced25ff92642ff3e18bb00fce155a424a88af56a4b483c2ec83660f96748",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:30:49+00:00",
+  "latency_ms": 2084.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1240,
+    "output_tokens": 206,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Snack Lestari All\",\n      \"quantity\": \"2\",\n      \"price\": \"54,000\"\n    },\n    {\n      \"name\": \"Bakery Aneka Sisir banana,Pizza,yoko,Mar mer,Daging,abon,keju,cokelat,dll\",\n      \"quantity\": \"2\",\n      \"price\": \"14,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"68,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"32,000\",\n  \"credit_card_price\": null\n}"
+}

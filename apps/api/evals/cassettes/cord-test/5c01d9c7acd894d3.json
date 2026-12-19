@@ -1,0 +1,15 @@
+{
+  "request_sha256": "5c01d9c7acd894d3643cbaa44930a6cf1600e3762d5b61932858085fcde47cf6",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:33:01+00:00",
+  "latency_ms": 2104.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 180,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"XXI Java Tea (M)\",\n      \"quantity\": \"1\",\n      \"price\": \"18.000\"\n    },\n    {\n      \"name\": \"Combo 2\",\n      \"quantity\": \"1\",\n      \"price\": \"30.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"48.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"2.000\",\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e7815ce12948d5cc13673f7ba0de012ebd66f678bda7e5f52fc2e32cb37a59ad",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:27:54+00:00",
+  "latency_ms": 1546.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 143,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BANABERRY FRESH CREAM CAK\",\n      \"quantity\": \"1\",\n      \"price\": \"230,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"230,000\",\n  \"cash_price\": \"230,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

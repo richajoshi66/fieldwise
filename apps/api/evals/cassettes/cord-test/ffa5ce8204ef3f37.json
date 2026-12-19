@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ffa5ce8204ef3f378bf4817636c63a0d838e5711e895c27c61b8d1be56ffadac",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:35:19+00:00",
+  "latency_ms": 2578.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 529,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Nasi Putih\",\n      \"quantity\": \"3\",\n      \"price\": \"30.000\"\n    },\n    {\n      \"name\": \"Nasi Tambah\",\n      \"quantity\": \"1\",\n      \"price\": \"7.000\"\n    },\n    {\n      \"name\": \"Ayam Pop\",\n      \"quantity\": \"2\",\n      \"price\": \"40.000\"\n    },\n    {\n      \"name\": \"Samabal SP\",\n      \"quantity\": \"1\",\n      \"price\": \"11.000\"\n    },\n    {\n      \"name\": \"Sambal Gabus Asin Cb\",\n      \"quantity\": \"1\",\n      \"price\": \"18.000\"\n    },\n    {\n      \"name\": \"Kerupuk Kuah\",\n      \"quantity\": \"1\",\n      \"price\": \"15.000\"\n    },\n    {\n      \"name\": \"Ikan Bawal Besa\",\n      \"quantity\": \"1\",\n      \"price\": \"28.500\"\n    },\n    {\n      \"name\": \"Telur Dadar\",\n      \"quantity\": \"1\",\n      \"price\": \"10.000\"\n    },\n    {\n      \"name\": \"Teh Es\",\n      \"quantity\": \"1\",\n      \"price\": \"7.000\"\n    },\n    {\n      \"name\": \"Teh Manis\",\n      \"quantity\": \"1\",\n      \"price\": \"9.000\"\n    },\n    {\n      \"name\": \"Es Batu\",\n      \"quantity\": \"1\",\n      \"price\": \"4.000\"\n    }\n  ],\n  \"subtotal_price\": \"179.500\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"17.950\",\n  \"total_price\": \"197.450\",\n  \"cash_price\": \"197.450\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

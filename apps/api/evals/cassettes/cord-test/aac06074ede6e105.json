@@ -1,0 +1,15 @@
+{
+  "request_sha256": "aac06074ede6e105f6a29849e41097445bc3661021f38b9dff329ff777be197a",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:34:01+00:00",
+  "latency_ms": 2689.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 151,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Choco Devil\",\n      \"quantity\": \"1\",\n      \"price\": \"15,909\"\n    }\n  ],\n  \"subtotal_price\": \"15,909\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,591\",\n  \"total_price\": \"17,500\",\n  \"cash_price\": \"20,000\",\n  \"change_price\": \"2,500\",\n  \"credit_card_price\": null\n}"
+}

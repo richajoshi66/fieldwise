@@ -1,0 +1,15 @@
+{
+  "request_sha256": "18629a27a9aa8d469cdebf9459c509eeabcdfc4f2ae57b4334e1ef28ffb2eba7",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:30:44+00:00",
+  "latency_ms": 3387.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 258,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"HPL754DR LUNCH BOX 3P SET W/RED BAG & SPOON.\",\n      \"quantity\": \"8\",\n      \"price\": \"1,944,000\"\n    },\n    {\n      \"name\": \"HPL500 RICE CASE 7L W/CUP\",\n      \"quantity\": \"5\",\n      \"price\": \"975,000\"\n    },\n    {\n      \"name\": \"HPL754DB LUNCH BOX 3P SET W/BLACK BAG & SPOON\",\n      \"quantity\": \"4\",\n      \"price\": \"972,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": null,\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"3,112,800\"\n}"
+}

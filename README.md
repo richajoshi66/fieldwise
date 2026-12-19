@@ -2,7 +2,19 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** The API foundation and its quality gates are in place. Extraction, confidence calibration and the review workbench are not built yet, so there are no results to report. Numbers will appear on this page only when `evals/` can reproduce them.
+> **Status: early development.** A baseline extractor and its evaluation harness are in place. Confidence calibration and the review workbench, which are the point of the project, are not built yet.
+
+## Baseline result
+
+Receipt photos from the public [CORD](https://huggingface.co/datasets/naver-clova-ix/cord-v2) test set (100 receipts, eight amount fields each), one schema-constrained call per receipt, no confidence filtering yet:
+
+| Model | Receipts with every amount right | Field accuracy | Values invented | Item price F1 |
+|---|---|---|---|---|
+| gemini-3.5-flash-lite | 90 / 100 | 98.4% | 8 | 96.1% |
+
+Reproduce with `uv run python -m evals.run --model extract.fast` from `apps/api`. It replays the committed model replies, so it needs no API key. Method and definitions: [apps/api/evals/README.md](apps/api/evals/README.md).
+
+Reading all ten imperfect receipts by eye found **no misread value**. Two were labelling gaps in the dataset, and eight were disagreements about which field a printed amount belongs to (["Sub Total" printed with no total line](apps/api/evals/reviews/cord-test-extract-fast.md), a per-item discount, a printed zero). That is the kind of error the confidence work has to catch, and it is why "which fields can I trust?" is the question this project is built around.
 
 ## Why this exists
 
@@ -14,6 +26,9 @@ The design is in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## What is here today
 
+- A provider-neutral model layer: logical model names mapped by configuration, a Gemini adapter with schema-constrained output and bounded retries.
+- Receipt extraction validated against a Pydantic schema, with amounts normalised in code and property-tested.
+- An evaluation harness that records model replies and replays them, so results reproduce without a key. See [decision record 2](docs/adr/0002-transcribe-as-printed-record-and-replay.md).
 - A FastAPI service with one endpoint, `GET /health`.
 - One error envelope for every failure, a correlation id on every request and log line, and structured JSON logs.
 - Architecture rules enforced by a checker, with canary tests that prove each rule still catches a violation. See [AGENTS.md](AGENTS.md) and [the decision record](docs/adr/0001-enforce-architecture-rules-in-code.md).
@@ -45,7 +60,7 @@ Run from `apps/api`. CI runs exactly these.
 ## Roadmap
 
 - [x] API foundation, architecture rules, CI
-- [ ] Dataset scripts and a baseline extractor with schema-enforced output; first results table
+- [x] Baseline extractor with schema-enforced output; first results table
 - [ ] Evidence grounding, validators, agreement between runs, calibrated confidence
 - [ ] Review workbench, queue, webhooks
 - [ ] Model leaderboard, cost cascade, public demo

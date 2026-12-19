@@ -1,0 +1,15 @@
+{
+  "request_sha256": "06bfbf0421d11c9e9e8d5e5480cbc62fccfd052fb6b4ea745a3b1c3022ecc96e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:28:43+00:00",
+  "latency_ms": 2249.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 184,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"AMBUSH DBL CHS\",\n      \"quantity\": \"4\",\n      \"price\": \"60000\"\n    },\n    {\n      \"name\": \"AMBUSH CHS BUR\",\n      \"quantity\": \"10\",\n      \"price\": \"100000\"\n    }\n  ],\n  \"subtotal_price\": \"160000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"16000\",\n  \"total_price\": \"176000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

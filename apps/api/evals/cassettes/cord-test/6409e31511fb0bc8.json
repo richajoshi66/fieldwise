@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6409e31511fb0bc8c52d77412304d75595574258c0070d0d5d00b3236cde1b6e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:32:37+00:00",
+  "latency_ms": 2250.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 155,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PHO BO TAI\",\n      \"quantity\": \"1\",\n      \"price\": \"55,000\"\n    }\n  ],\n  \"subtotal_price\": \"55,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"5,500\",\n  \"total_price\": \"60,500\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"39,500\",\n  \"credit_card_price\": null\n}"
+}

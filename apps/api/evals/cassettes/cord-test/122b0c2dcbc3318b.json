@@ -1,0 +1,15 @@
+{
+  "request_sha256": "122b0c2dcbc3318b944635909555e641dcbd40821accf3eba7d307134cad92f3",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:33:55+00:00",
+  "latency_ms": 1902.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 144,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Cuka Apel Tetes 1\",\n      \"quantity\": null,\n      \"price\": \"198000\"\n    }\n  ],\n  \"subtotal_price\": \"198000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": null,\n  \"cash_price\": \"200200\",\n  \"change_price\": \"22000\",\n  \"credit_card_price\": null\n}"
+}

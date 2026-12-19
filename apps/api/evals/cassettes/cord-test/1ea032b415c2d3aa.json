@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1ea032b415c2d3aae4337c33cca001bbb1a9c19c8c485145e41dfcd9baf53544",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:27:31+00:00",
+  "latency_ms": 2250.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 189,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Kupon 15\",\n      \"quantity\": null,\n      \"price\": \"100,000\"\n    },\n    {\n      \"name\": \"ADD CHICKEN BOX\",\n      \"quantity\": null,\n      \"price\": \"909\"\n    }\n  ],\n  \"subtotal_price\": \"100,909\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"10,091\",\n  \"total_price\": \"111,000\",\n  \"cash_price\": \"Rp.111,000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

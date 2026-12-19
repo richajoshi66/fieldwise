@@ -1,0 +1,32 @@
+{
+  "project": "fieldwise",
+  "metrics": [
+    {
+      "metric": "documents_all_amounts_right",
+      "value": 0.9,
+      "unit": "ratio",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "naver-clova-ix/cord-v2:test",
+      "date": "2026-12-19",
+      "commit": "a31750a"
+    },
+    {
+      "metric": "field_accuracy",
+      "value": 0.98375,
+      "unit": "ratio",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "naver-clova-ix/cord-v2:test",
+      "date": "2026-12-19",
+      "commit": "a31750a"
+    },
+    {
+      "metric": "invented_values",
+      "value": 8,
+      "unit": "count",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "naver-clova-ix/cord-v2:test",
+      "date": "2026-12-19",
+      "commit": "a31750a"
+    }
+  ]
+}

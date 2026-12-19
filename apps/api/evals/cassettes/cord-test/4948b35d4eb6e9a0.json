@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4948b35d4eb6e9a0dd8ba7b5d1afb2006e13eec3490487d87b1143407163d965",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:36:43+00:00",
+  "latency_ms": 1840.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 363,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"FL-Xmas 30 Off\",\n      \"quantity\": \"1\",\n      \"price\": \"68,180\"\n    },\n    {\n      \"name\": \"PAKET SLICES\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"» FL Cake - French Vanilla SLC\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"PAKET SLICES\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"» FL Cake - Green Tea SLC\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"PAKET SLICES\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"FL Cake - Belgium Choco SLC\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"68,180\",\n  \"discount_price\": \"0\",\n  \"service_price\": \"0\",\n  \"tax_price\": \"6,818\",\n  \"total_price\": \"75,000\",\n  \"cash_price\": \"0\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"75,000\"\n}"
+}

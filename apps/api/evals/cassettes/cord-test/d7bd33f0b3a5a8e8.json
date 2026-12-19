@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d7bd33f0b3a5a8e853b57c937096f6d7c3e9cc6cc22f70a16d6bb6fd2dd236e0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:36:31+00:00",
+  "latency_ms": 2126.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1250,
+    "output_tokens": 209,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BUBUR GO\",\n      \"quantity\": \"2\",\n      \"price\": \"40.000\"\n    },\n    {\n      \"name\": \"PUYUH GO\",\n      \"quantity\": null,\n      \"price\": \"6.000\"\n    },\n    {\n      \"name\": \"SATE ATTI GO\",\n      \"quantity\": \"3\",\n      \"price\": \"9.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"55.000\",\n  \"cash_price\": \"55.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d8c5bb576b0bd1ffddad1c490969c7b48b896864641d61410c57a143d52f1526",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:34:19+00:00",
+  "latency_ms": 2542.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 349,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"CHOCO PUFF\",\n      \"quantity\": \"1\",\n      \"price\": \"29,091\"\n    },\n    {\n      \"name\": \"CREAMY BEEF CLS FTC\",\n      \"quantity\": \"1\",\n      \"price\": \"42,727\"\n    },\n    {\n      \"name\": \"NEW ORIENTAL CHK RICE\",\n      \"quantity\": \"1\",\n      \"price\": \"34,545\"\n    },\n    {\n      \"name\": \"LIPTON PITCHER\",\n      \"quantity\": \"1\",\n      \"price\": \"54,545\"\n    },\n    {\n      \"name\": \"SC/P SUPER SUPREME\",\n      \"quantity\": \"1\",\n      \"price\": \"47,273\"\n    },\n    {\n      \"name\": \"CB/P BLACK PEPP BEEF\",\n      \"quantity\": \"1\",\n      \"price\": \"48,182\"\n    }\n  ],\n  \"subtotal_price\": \"256,363\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"25,637\",\n  \"total_price\": \"282,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

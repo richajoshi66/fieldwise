@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d919e1a34dce1e6e1951c108f6d9d6579f66ba5cd5351d7d84e770aef54e70de",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:32:12+00:00",
+  "latency_ms": 1655.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 142,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"KACANG MERAH\",\n      \"quantity\": null,\n      \"price\": \"10,000\"\n    }\n  ],\n  \"subtotal_price\": \"10,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"10,000\",\n  \"cash_price\": \"10,000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "0c3dc0ef2731542c9cad0aac8b24e841bf7fccd5467ad498f5da3f7766946e30",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:34:48+00:00",
+  "latency_ms": 1471.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 150,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 Viet Milk Coffee\\n+Ice\\n+M\",\n      \"quantity\": null,\n      \"price\": \"25.000\"\n    }\n  ],\n  \"subtotal_price\": \"25.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"25.000\",\n  \"cash_price\": \"25.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

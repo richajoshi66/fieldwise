@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3a3ccec1430259da93c4f1efeb148482dc4eaf62ba84d2ff7e326febe7b8eafc",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:29:49+00:00",
+  "latency_ms": 2357.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 152,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Kupon 3\",\n      \"quantity\": null,\n      \"price\": \"28,636\"\n    }\n  ],\n  \"subtotal_price\": \"28,636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2,864\",\n  \"total_price\": \"31,500\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"18,500\",\n  \"credit_card_price\": null\n}"
+}

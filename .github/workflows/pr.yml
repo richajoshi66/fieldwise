@@ -48,6 +48,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+      # The gitleaks CLI directly, scanning the full history. The official action
+      # fails on a repository's first push (it scans from the first commit's parent).
+      - name: Install gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: 8.30.1
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}"
+          curl -sSfL -o gitleaks.tar.gz "${base}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o checksums.txt "${base}/gitleaks_${VERSION}_checksums.txt"
+          grep " gitleaks_${VERSION}_linux_x64.tar.gz\$" checksums.txt \
+            | sed "s/gitleaks_${VERSION}_linux_x64.tar.gz/gitleaks.tar.gz/" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Scan history for secrets
+        run: ./gitleaks git --redact --verbose --exit-code 1 .

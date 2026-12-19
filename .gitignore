@@ -30,3 +30,6 @@ evals/datasets/**/raw/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Downloaded datasets and other local caches
+.cache/

@@ -1,0 +1,15 @@
+{
+  "key": "7a74d3597a974af24e720c8a5875ddbc7a642d1d9b961fd187d459476a54ffa8",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-19T14:25:27+00:00",
+  "latency_ms": 2502.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 153,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"-TICKET CP\",\n      \"quantity\": \"2\",\n      \"price\": \"60.000\"\n    }\n  ],\n  \"subtotal_price\": \"60.000\",\n  \"discount_price\": \"-60.000\",\n  \"service_price\": null,\n  \"tax_price\": \"5.455\",\n  \"total_price\": \"60.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"60.000\"\n}"
+}

@@ -152,7 +152,8 @@ def build_result(
     fields = summarise_fields(scores)
     precision, recall, f1 = item_f1(scores)
     ok = [r for r in runs if r.error is None]
-    latencies = [r.latency_ms for r in ok if r.latency_ms is not None]
+    # One decimal, as stored in recordings, so a replay reproduces a live run exactly.
+    latencies = [round(r.latency_ms, 1) for r in ok if r.latency_ms is not None]
     total_fields = sum(s.total for s in fields.values())
     right = sum(s.counts["correct"] + s.counts["correctly_absent"] for s in fields.values())
     versions = sorted({r.provider_model for r in ok if r.provider_model})
@@ -298,7 +299,8 @@ async def main_async(args: argparse.Namespace) -> int:
 
     samples = list(cord.load(args.split, args.cache, args.limit))
     try:
-        runs = await evaluate(samples, gateway, args.model, args.concurrency, Pacer(args.rpm))
+        pacer = Pacer(0 if args.mode == "replay" else args.rpm)  # replays call nothing
+        runs = await evaluate(samples, gateway, args.model, args.concurrency, pacer)
     finally:
         if isinstance(inner, GeminiAdapter):
             await inner.aclose()
@@ -308,7 +310,7 @@ async def main_async(args: argparse.Namespace) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_summary(args.results, args.results / "summary.json")
-    (EVALS_DIR / "RESULTS.md").write_text(render_report(args.results), encoding="utf-8")
+    (args.results.parent / "RESULTS.md").write_text(render_report(args.results), encoding="utf-8")
 
     a = result["aggregate"]
     print(

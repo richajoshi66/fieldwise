@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8a6696a107384776b95e2c4637d3d86c0ee90bafbd8a266d3e76ac7f81ae0074",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:41:15+00:00",
+  "latency_ms": 2344.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 505,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"40.80\",\n      \"amount\": \"40,800.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"21.41\",\n      \"amount\": \"10,705.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"2.06\",\n      \"amount\": \"2,472.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"4.53\",\n      \"amount\": \"4,530.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"26.00\",\n      \"amount\": \"15,600.00\"\n    }\n  ],\n  \"invoice_number\": \"202698227\",\n  \"invoice_date\": \"2026-11-09\",\n  \"bill_of_lading_number\": \"UHWO81200366\",\n  \"container_number\": \"FOWU1589812\",\n  \"port_of_loading\": \"Durban (ZADUR)\",\n  \"port_of_discharge\": \"Melbourne (AUMEL)\",\n  \"incoterm\": \"CPT Melbourne\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"74,107.00\",\n  \"freight_charge\": \"3,116.27\",\n  \"insurance\": null,\n  \"total_amount\": \"77,313.27\",\n  \"gross_weight_kg\": \"8,629 kg\"\n}"
+}

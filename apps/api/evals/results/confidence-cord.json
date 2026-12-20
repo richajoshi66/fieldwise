@@ -1,24 +1,44 @@
 {
+  "benchmark": "cord",
   "dataset": "naver-clova-ix/cord-v2",
   "variant": null,
+  "document_type": "receipt",
   "fit_split": "validation",
   "report_split": "test",
   "answer_model": "extract.fast",
   "second_model": "extract.fast.sample",
   "ocr_engine": "rapidocr 3.10.1",
+  "commit": "e338523",
+  "date": "2026-12-20",
   "confidence_model": {
     "version": "receipt_v1-cord",
+    "per_field": false,
     "intercept": 4.204873728929568,
     "weights": {
       "present": -0.49611806900927236,
       "agrees": 0.9400290652514085,
       "present_and_grounded": -0.5479954923624889,
       "validator_pass": 0.6754464724210669,
-      "validator_fail": 0.12471832947757697
+      "validator_fail": 0.12471832947757697,
+      "absent_on_unreadable_page": 0.0
     }
   },
-  "commit": "13755c2",
-  "date": "2026-12-20",
+  "model_selection": {
+    "cv_folds": 5,
+    "cv_log_loss": {
+      "pooled": 0.047475999747015024,
+      "per_field": 0.049213876713602195
+    },
+    "chosen": "pooled",
+    "not_chosen_on_test": {
+      "scorer": "calibrated signals, per-field",
+      "aurc": 0.01238461559286129,
+      "ece": 0.008803832523105681,
+      "brier": 0.01589451150255061,
+      "log_loss": 0.08262834157977986,
+      "curve": null
+    }
+  },
   "fields": {
     "validation": 800,
     "test": 800
@@ -42,6 +62,18 @@
     },
     {
       "signal": "no value extracted",
+      "fields": 439,
+      "errors": 5,
+      "accuracy": 0.9886104783599089
+    },
+    {
+      "signal": "no value, OCR found no amount on the page",
+      "fields": 0,
+      "errors": 0,
+      "accuracy": null
+    },
+    {
+      "signal": "no value, OCR read amounts on the page",
       "fields": 439,
       "errors": 5,
       "accuracy": 0.9886104783599089
@@ -89,6 +121,7 @@
       "aurc": 0.01121803912958693,
       "ece": 0.00886979427170742,
       "brier": 0.01593273072145371,
+      "log_loss": 0.08277745774348949,
       "curve": [
         {
           "threshold": 0.9952,
@@ -142,6 +175,7 @@
       "aurc": 0.0150609375,
       "ece": 0.01750000000000001,
       "brier": 0.0175,
+      "log_loss": 0.24177241726486645,
       "curve": [
         {
           "threshold": 1.0,
@@ -160,6 +194,7 @@
       "aurc": 0.01625,
       "ece": 0.008750000000000036,
       "brier": 0.0160625,
+      "log_loss": 0.08691478129110196,
       "curve": [
         {
           "threshold": 0.9925,
@@ -183,7 +218,57 @@
       "accepted_errors": 13,
       "straight_through_documents": 100,
       "straight_through_rate": 1.0,
-      "straight_through_all_right": 90
+      "straight_through_all_right": 90,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 4,
+          "accepted_errors": 4
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 2,
+          "accepted_errors": 2
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 3,
+          "accepted_errors": 3
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        }
+      }
     },
     {
       "target_accuracy": 0.98,
@@ -198,7 +283,57 @@
       "accepted_errors": 13,
       "straight_through_documents": 100,
       "straight_through_rate": 1.0,
-      "straight_through_all_right": 90
+      "straight_through_all_right": 90,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 4,
+          "accepted_errors": 4
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 2,
+          "accepted_errors": 2
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 3,
+          "accepted_errors": 3
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        }
+      }
     },
     {
       "target_accuracy": 0.99,
@@ -213,7 +348,57 @@
       "accepted_errors": 13,
       "straight_through_documents": 100,
       "straight_through_rate": 1.0,
-      "straight_through_all_right": 90
+      "straight_through_all_right": 90,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 4,
+          "accepted_errors": 4
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 2,
+          "accepted_errors": 2
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 3,
+          "accepted_errors": 3
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 1,
+          "accepted_errors": 1
+        }
+      }
     },
     {
       "target_accuracy": 0.995,
@@ -228,7 +413,57 @@
       "accepted_errors": 5,
       "straight_through_documents": 2,
       "straight_through_rate": 0.02,
-      "straight_through_all_right": 2
+      "straight_through_all_right": 2,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 37,
+          "errors": 4,
+          "accepted_errors": 2
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 92,
+          "errors": 2,
+          "accepted_errors": 0
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 88,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 62,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 13,
+          "errors": 3,
+          "accepted_errors": 2
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 36,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 83,
+          "errors": 1,
+          "accepted_errors": 0
+        }
+      }
     }
   ]
 }

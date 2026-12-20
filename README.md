@@ -2,7 +2,7 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** A baseline extractor, its evaluation harness, and a first field-confidence model are in place. The confidence model works on degraded receipts but misses its accuracy targets by a little: see below. The review workbench is not built yet.
+> **Status: early development.** A baseline extractor, its evaluation harness, and a field-confidence model are in place. The confidence model works on degraded receipts but misses its accuracy targets by a little: see below. A synthetic freight-invoice pack is built and half recorded. The review workbench is not built yet.
 
 ## Baseline result
 
@@ -22,11 +22,15 @@ Each amount field gets a probability of being right from three signals the code 
 
 **On clean receipts there is nothing to catch.** The model made no misreadings; almost every remaining error is a labelling convention, where the printed value is on the page and page-based checks confirm it.
 
-**On degraded copies of the same receipts the signals work.** With images at the quality of a poor phone photo, field accuracy falls to 87.6% and the errors become real misreadings. At a threshold chosen on validation, sending 21% of fields to review catches 80 of the 99 wrong ones; the accepted fields are 97.0% right against a 98% target. Fields where the two readings disagree are right 7% of the time; values not found in the OCR, 54%.
+**On degraded copies of the same receipts the signals work.** With images at the quality of a poor phone photo, field accuracy falls to 87.6% and the errors become real misreadings. At a threshold chosen on validation, sending 21% of fields to review catches 80 of the 99 wrong ones; the accepted fields are 97.0% right against a 98% target. Fields where the two readings disagree are right 7% of the time; values not found in the OCR, 54%. A field left empty on a page the OCR could not read at all is right 89% of the time, against 97% elsewhere, so that is now a signal too.
 
 ![Risk-coverage curve on degraded CORD test](apps/api/evals/results/risk-coverage-cord-mild.svg)
 
-The gaps are documented, not hidden: targets fall slightly short on test, "not printed" answers need a signal of their own, and CORD's label noise makes 99% unreachable. Details: [evaluation README](apps/api/evals/README.md#field-confidence), [decision record 3](docs/adr/0003-field-confidence-from-independent-signals.md).
+The gaps are documented, not hidden. Targets fall slightly short on test. A per-field model was tried and not kept, because cross-validation on validation did not prefer it, even though it ranked better on test. And CORD's label noise makes 99% unreachable. Details: [evaluation README](apps/api/evals/README.md#field-confidence), [decision record 3](docs/adr/0003-field-confidence-from-independent-signals.md).
+
+## Synthetic freight invoices
+
+A generator for commercial invoices of ocean shipments, with exact ground truth. Each invoice prints thirteen header fields beside look-alikes (booking vs B/L number, seal vs container number, net vs gross weight). Each comes in three layouts and is scanned at three strengths. On the 50 validation invoices the model is perfect on light and medium scans; on heavy scans it misreads identifiers (`AQC869127085` for `AQCB69127085`), and the ISO 6346 check digit flags 5 of the 6 wrong container numbers. The test split is not yet recorded: the free API tier's daily quota ran out. See the [evaluation README](apps/api/evals/README.md#synthetic-freight-invoices).
 
 ## Why this exists
 
@@ -39,7 +43,7 @@ The design is in [docs/DESIGN.md](docs/DESIGN.md).
 ## What is here today
 
 - A provider-neutral model layer: logical model names mapped by configuration, a Gemini adapter with schema-constrained output and bounded retries.
-- Receipt extraction validated against a Pydantic schema, with amounts normalised in code and property-tested.
+- Receipt and commercial-invoice extraction validated against Pydantic schemas, with amounts, codes, dates and names normalised in code and property-tested. Invoice validators include the ISO 6346 container check digit and the Incoterms rule for which charges the seller pays.
 - An evaluation harness that records model replies and replays them, so results reproduce without a key. See [decision record 2](docs/adr/0002-transcribe-as-printed-record-and-replay.md).
 - Field confidence from checkable signals: grounding in independent OCR, arithmetic validators with a written rounding rule, agreement between two readings, and a logistic regression served from a versioned JSON file without an ML library at runtime. Risk-coverage, calibration error and straight-through rate are measured on held-out data.
 - A FastAPI service with one endpoint, `GET /health`.
@@ -76,7 +80,8 @@ Run from `apps/api`. CI runs exactly these.
 - [x] Baseline extractor with schema-enforced output; first results table
 - [x] Evidence grounding, validators, agreement between runs, a first confidence model and its metrics
 - [x] A benchmark with real extraction errors (degraded receipts), where the confidence signals can be shown to work
-- [ ] A signal for missed fields, per-field calibration, and synthetic freight documents with exact ground truth
+- [x] A signal for unreadable pages, per-field calibration chosen by cross-validation, and a synthetic freight-invoice generator with exact ground truth
+- [ ] Freight test split recorded, and field confidence measured on it
 - [ ] Review workbench, queue, webhooks
 - [ ] Model leaderboard, cost cascade, public demo
 

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dd63c9aa12ac49f5efcd85e8941776bdda96f6b10a34b9ef872107108d7aafe2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:38:56+00:00",
+  "latency_ms": 1993.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 327,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"7.68\",\n      \"amount\": \"3,072.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"5.53\",\n      \"amount\": \"829.50\"\n    }\n  ],\n  \"invoice_number\": \"202688042\",\n  \"invoice_date\": \"20.05.2026\",\n  \"bill_of_lading_number\": \"GFJJ77907966\",\n  \"container_number\": \"FHPU2935984\",\n  \"port_of_loading\": \"Singapore, Singapore\",\n  \"port_of_discharge\": \"Nhava Sheva, India\",\n  \"incoterm\": \"CIF Nhava Sheva\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"3,901.50\",\n  \"freight_charge\": \"280.91\",\n  \"insurance\": \"18.40\",\n  \"total_amount\": \"4,200.81\",\n  \"gross_weight_kg\": \"615 kg\"\n}"
+}

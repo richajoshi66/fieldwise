@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a5dca88840583e42c9071867f71a92c6864d3a73903df1941d10f90f87b57685",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:23+00:00",
+  "latency_ms": 4959.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 478,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"4.06\",\n      \"amount\": \"487.20\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"8.96\",\n      \"amount\": \"716.80\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"6.88\",\n      \"amount\": \"825.60\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"2.79\",\n      \"amount\": \"139.50\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"60.61\",\n      \"amount\": \"9,091.50\"\n    }\n  ],\n  \"invoice_number\": \"INV-202665219\",\n  \"invoice_date\": \"2026-02-19\",\n  \"bill_of_lading_number\": \"CMTM79365216\",\n  \"container_number\": \"SZEU6361880\",\n  \"port_of_loading\": \"Singapore, Singapore\",\n  \"port_of_discharge\": \"Shanghai, China\",\n  \"incoterm\": \"EXW Singapore\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"11,260.60\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"11,260.60\",\n  \"gross_weight_kg\": \"1,987 kg\"\n}"
+}

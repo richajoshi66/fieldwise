@@ -22,7 +22,7 @@
 <text x="692.0" y="382" font-size="11" fill="#666666" text-anchor="middle">100%</text>
 <text x="378.0" y="406" font-size="12" fill="#666666" text-anchor="middle">Share of fields accepted without review (coverage)</text>
 <text transform="translate(16 222.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">Error rate among accepted</text>
-<path d="M64.0,347.4 L198.2,347.4 L198.2,327.6 L217.1,327.6 L217.1,321.1 L557.8,321.1 L557.8,321.2 L559.3,321.2 L559.3,302.8 L628.4,302.8 L628.4,301.4 L633.9,301.4 L633.9,301.6 L635.5,301.6 L635.5,301.7 L636.3,301.7 L636.3,290.9 L643.3,290.9 L643.3,221.6 L674.7,221.6 L674.7,207.2 L682.6,207.2 L682.6,188.3 L692.0,188.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M64.0,334.9 L331.7,334.9 L331.7,325.1 L350.5,325.1 L350.5,332.2 L484.8,332.2 L484.8,332.3 L486.3,332.3 L486.3,321.2 L559.3,321.2 L559.3,319.5 L564.8,319.5 L564.8,301.4 L633.9,301.4 L633.9,301.6 L635.5,301.6 L635.5,298.0 L638.6,298.0 L638.6,298.1 L639.4,298.1 L639.4,290.9 L643.3,290.9 L643.3,274.8 L651.2,274.8 L651.2,207.2 L682.6,207.2 L682.6,188.3 L692.0,188.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
 <line x1="64.0" x2="86.0" y1="58" y2="58" stroke="#257de0" stroke-width="2"/>
 <text x="92.0" y="62" font-size="12" fill="#191919">calibrated signals</text>
 <path d="M64.0,301.6 L635.5,301.6 L635.5,188.3 L692.0,188.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
@@ -31,8 +31,10 @@
 <line x1="64" x2="692" y1="188.3" y2="188.3" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
 <line x1="355.2" x2="377.2" y1="58" y2="58" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="383.2" y="62" font-size="12" fill="#191919">no confidence (accept everything)</text>
-<circle cx="643.3" cy="290.9" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
-<text x="635.3" y="280.9" font-size="11" fill="#191919" text-anchor="end">threshold for 95%</text>
+<circle cx="651.2" cy="274.8" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="643.2" y="264.8" font-size="11" fill="#191919" text-anchor="end">threshold for 95%</text>
 <circle cx="559.3" cy="321.2" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
 <text x="551.3" y="311.2" font-size="11" fill="#191919" text-anchor="end">threshold for 98%</text>
+<circle cx="484.8" cy="332.2" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="476.8" y="322.2" font-size="11" fill="#191919" text-anchor="end">threshold for 99%</text>
 </svg>

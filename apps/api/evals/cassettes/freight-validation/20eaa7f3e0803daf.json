@@ -1,0 +1,15 @@
+{
+  "request_sha256": "20eaa7f3e0803dafdaf1c92dd890a51ed77ecce4dec2b4d1ece8b1226cb199c6",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:36:41+00:00",
+  "latency_ms": 2797.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 336,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"2.00\",\n      \"amount\": \"1,000.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"48.71\",\n      \"amount\": \"19,484.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202502635\",\n  \"invoice_date\": \"2025-08-17\",\n  \"bill_of_lading_number\": \"CKD816621262\",\n  \"container_number\": \"RLHU1711993\",\n  \"port_of_loading\": \"Antwerp, Belgium\",\n  \"port_of_discharge\": \"Piraeus, Greece\",\n  \"incoterm\": \"CPT Piraeus\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"20,484.00\",\n  \"freight_charge\": \"1,085.05\",\n  \"insurance\": null,\n  \"total_amount\": \"21,569.05\",\n  \"gross_weight_kg\": \"1,307 kg\"\n}"
+}

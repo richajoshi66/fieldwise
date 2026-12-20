@@ -1,0 +1,15 @@
+{
+  "request_sha256": "177ed28c11ee70b075db26db12d749c41e7739d2ab9f6dd885be77ce8da8b80f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:36:06+00:00",
+  "latency_ms": 4361.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 604,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"43.98\",\n      \"amount\": \"26,388.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"9.90\",\n      \"amount\": \"1,188.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"4.21\",\n      \"amount\": \"421.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"5.47\",\n      \"amount\": \"2,735.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"3.99\",\n      \"amount\": \"4,788.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"1.62\",\n      \"amount\": \"324.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"2.31\",\n      \"amount\": \"1,155.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202507367\",\n  \"invoice_date\": \"August 26, 2025\",\n  \"bill_of_lading_number\": \"TVRK36491380\",\n  \"container_number\": \"NTQU 163567 4\",\n  \"port_of_loading\": \"Piraeus (GRPIR)\",\n  \"port_of_discharge\": \"Jebel Ali (AEJEA)\",\n  \"incoterm\": \"FOB Piraeus\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"36,999.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"36,999.00\",\n  \"gross_weight_kg\": \"5,324\"\n}"
+}

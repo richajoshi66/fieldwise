@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4476099b5305ef61b430a52cc5879c3fb1c0e88df8abada839bee75034098508",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:57+00:00",
+  "latency_ms": 2957.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 515,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"14.66\",\n      \"amount\": \"17,592.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"138.66\",\n      \"amount\": \"27,732.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"4.64\",\n      \"amount\": \"2,784.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"54.38\",\n      \"amount\": \"5,438.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"1.85\",\n      \"amount\": \"740.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202079631\",\n  \"invoice_date\": \"15-Jan-2020\",\n  \"bill_of_lading_number\": \"CIGM96015205\",\n  \"container_number\": \"SSUU 664513 7\",\n  \"port_of_loading\": \"Felixstowe (GBFXT)\",\n  \"port_of_discharge\": \"Santos (BRSSZ)\",\n  \"incoterm\": \"CIP Santos\",\n  \"currency\": \"GBP\",\n  \"subtotal\": \"54,286.00\",\n  \"freight_charge\": \"3,365.73\",\n  \"insurance\": \"253.67\",\n  \"total_amount\": \"57,905.40\",\n  \"gross_weight_kg\": \"2,041 KG\"\n}"
+}

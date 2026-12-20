@@ -1,0 +1,15 @@
+{
+  "request_sha256": "09482cc5dd46852671031423f49154e755a67e58999ee924c2bf20d8eb9cbba8",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:37:53+00:00",
+  "latency_ms": 2588.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 553,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"8.49\",\n      \"amount\": \"8,490.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"32.20\",\n      \"amount\": \"7,728.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"4.92\",\n      \"amount\": \"1,180.80\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1.85\",\n      \"amount\": \"1,850.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"9.33\",\n      \"amount\": \"1,866.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"90.51\",\n      \"amount\": \"7,240.80\"\n    }\n  ],\n  \"invoice_number\": \"EX202562405\",\n  \"invoice_date\": \"19.05.2025\",\n  \"bill_of_lading_number\": \"KDUJ35312546\",\n  \"container_number\": \"IXHU8142825\",\n  \"port_of_loading\": \"Busan, South Korea\",\n  \"port_of_discharge\": \"Sydney, Australia\",\n  \"incoterm\": \"FCA Busan\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"28,355.60\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"28,355.60\",\n  \"gross_weight_kg\": \"5,279 kg\"\n}"
+}

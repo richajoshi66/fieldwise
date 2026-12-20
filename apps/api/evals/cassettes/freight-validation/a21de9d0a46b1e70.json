@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a21de9d0a46b1e70ac8f2be627405c1ec30932dad2571a89aa7a1fefb8e20432",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:37:43+00:00",
+  "latency_ms": 4636.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 544,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"33.65\",\n      \"amount\": \"13,460.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"7.74\",\n      \"amount\": \"387.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"2.83\",\n      \"amount\": \"339.60\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"36.72\",\n      \"amount\": \"22,032.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"21.18\",\n      \"amount\": \"8,472.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"6.59\",\n      \"amount\": \"790.80\"\n    }\n  ],\n  \"invoice_number\": \"INV-202647053\",\n  \"invoice_date\": \"2026-06-24\",\n  \"bill_of_lading_number\": \"IEGY91030736\",\n  \"container_number\": \"ZBXU 4817410\",\n  \"port_of_loading\": \"Durban (ZADUR)\",\n  \"port_of_discharge\": \"Felixstowe (GBFXT)\",\n  \"incoterm\": \"FCA Durban\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"45,481.40\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"45,481.40\",\n  \"gross_weight_kg\": \"4,231 KG\"\n}"
+}

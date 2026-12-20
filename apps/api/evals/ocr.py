@@ -17,7 +17,7 @@ import functools
 import io
 import json
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from importlib import metadata
 from pathlib import Path
 from typing import Any
@@ -73,22 +73,34 @@ def run_engine(image_jpeg: bytes) -> list[OcrLine]:
     ]
 
 
+def _images(args: argparse.Namespace) -> tuple[str, Iterator[tuple[str, bytes]]]:
+    if args.dataset == "freight":
+        from evals.freight import dataset as freight  # imports the renderer only when needed
+
+        samples = freight.load(args.split)
+        return freight.dataset_key(args.split), ((s.id, s.image_jpeg) for s in samples)
+    cord_samples = cord.load(args.split, args.cache, variant=args.variant)
+    return cord.dataset_key(args.split, args.variant), ((s.id, s.image_jpeg) for s in cord_samples)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run OCR over a CORD split")
+    parser = argparse.ArgumentParser(description="Run OCR over an evaluation split")
+    parser.add_argument("--dataset", default="cord", choices=["cord", "freight"])
     parser.add_argument("--split", default="test", choices=["test", "validation"])
     parser.add_argument("--variant", choices=sorted(degrade.PROFILES), default=None)
     parser.add_argument("--cache", type=Path, default=EVALS_DIR.parent / ".cache/datasets/cord-v2")
     args = parser.parse_args(argv)
 
     engine = f"rapidocr {metadata.version('rapidocr')}"
-    out_dir = OCR_DIR / cord.dataset_key(args.split, args.variant)
+    key, images = _images(args)
+    out_dir = OCR_DIR / key
     out_dir.mkdir(parents=True, exist_ok=True)
-    for sample in cord.load(args.split, args.cache, variant=args.variant):
-        target = out_dir / f"{sample.id}.json"
+    for sample_id, image_jpeg in images:
+        target = out_dir / f"{sample_id}.json"
         if target.exists():
             continue
-        target.write_text(lines_to_json(run_engine(sample.image_jpeg), engine), encoding="utf-8")
-        print(sample.id, file=sys.stderr, flush=True)
+        target.write_text(lines_to_json(run_engine(image_jpeg), engine), encoding="utf-8")
+        print(sample_id, file=sys.stderr, flush=True)
     return 0
 
 

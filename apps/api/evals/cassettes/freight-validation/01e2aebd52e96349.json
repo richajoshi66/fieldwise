@@ -1,0 +1,15 @@
+{
+  "request_sha256": "01e2aebd52e9634981b4b3128f7b8e0e1e4ca8fbe4826741b0bcb542f44678b2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:41:02+00:00",
+  "latency_ms": 1778.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 334,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"12.07\",\n      \"amount\": \"7,242.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"83.08\",\n      \"amount\": \"33,232.00\"\n    }\n  ],\n  \"invoice_number\": \"202654320\",\n  \"invoice_date\": \"2026-09-21\",\n  \"bill_of_lading_number\": \"PQDU35420353\",\n  \"container_number\": \"TOCU0737884\",\n  \"port_of_loading\": \"Ningbo, China\",\n  \"port_of_discharge\": \"Rotterdam, Netherlands\",\n  \"incoterm\": \"CIP Rotterdam\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"40,474.00\",\n  \"freight_charge\": \"3,237.92\",\n  \"insurance\": \"192.33\",\n  \"total_amount\": \"43,904.25\",\n  \"gross_weight_kg\": \"2,523 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "74966a32fcece0f85579afe274ecc15f76b4ce844d168c98ee8d64602242c63e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:34:29+00:00",
+  "latency_ms": 3358.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 321,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"3.27\",\n      \"amount\": \"261.60\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"87.17\",\n      \"amount\": \"87,170.00\"\n    }\n  ],\n  \"invoice_number\": \"202617430\",\n  \"invoice_date\": \"15 July 2026\",\n  \"bill_of_lading_number\": \"NJVI42129078\",\n  \"container_number\": \"TMBU6112480\",\n  \"port_of_loading\": \"Savannah (USSAV)\",\n  \"port_of_discharge\": \"Hamburg (DEHAM)\",\n  \"incoterm\": \"FOB Savannah\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"87,431.60\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"87,431.60\",\n  \"gross_weight_kg\": \"2,342 KG\"\n}"
+}

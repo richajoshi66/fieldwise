@@ -1,0 +1,15 @@
+{
+  "request_sha256": "df20012b9f81ada8244fdea0e43b6eb2d6423a3ae4ed3ea745b5890913b782c8",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:43:21+00:00",
+  "latency_ms": 2990.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 396,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"52.61\",\n      \"amount\": \"31,566.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"1.83\",\n      \"amount\": \"549.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"17.93\",\n      \"amount\": \"2,151.60\"\n    }\n  ],\n  \"invoice_number\": \"CI-202607419\",\n  \"invoice_date\": \"April 22, 2026\",\n  \"bill_of_lading_number\": \"ACNC49158364\",\n  \"container_number\": \"WKDU8825043\",\n  \"port_of_loading\": \"Los Angeles, United States\",\n  \"port_of_discharge\": \"Chennai, India\",\n  \"incoterm\": \"CIP Chennai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"34,266.60\",\n  \"freight_charge\": \"2,330.13\",\n  \"insurance\": \"161.03\",\n  \"total_amount\": \"36,757.76\",\n  \"gross_weight_kg\": \"2,546 kg\"\n}"
+}

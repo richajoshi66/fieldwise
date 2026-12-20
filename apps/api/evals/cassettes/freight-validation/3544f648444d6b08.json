@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3544f648444d6b0825960801219f44d53d5f80ab711e50e323daf722b7bb49b4",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:43:28+00:00",
+  "latency_ms": 4270.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 384,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"2,39\",\n      \"amount\": \"1.434,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"4,24\",\n      \"amount\": \"1.696,00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"4,92\",\n      \"amount\": \"2.460,00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202586673\",\n  \"invoice_date\": \"19.02.2025\",\n  \"bill_of_lading_number\": \"NXMK83051277\",\n  \"container_number\": \"UYCU 590588 9\",\n  \"port_of_loading\": \"Antwerp, Belgium\",\n  \"port_of_discharge\": \"Shanghai, China\",\n  \"incoterm\": \"CIF Shanghai\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"5.590,00\",\n  \"freight_charge\": \"313,04\",\n  \"insurance\": \"25,97\",\n  \"total_amount\": \"5.929,01\",\n  \"gross_weight_kg\": \"2.440 KG\"\n}"
+}

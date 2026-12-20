@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1f4d28c09625dbf26e076100f8c575a0cf71403e22cc72cc5174b5418820cff7",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:35:32+00:00",
+  "latency_ms": 5504.7,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 339,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"23.43\",\n      \"amount\": \"4,686.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"3.30\",\n      \"amount\": \"1,650.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202604601\",\n  \"invoice_date\": \"June 18, 2026\",\n  \"bill_of_lading_number\": \"NCUQ22686927\",\n  \"container_number\": \"GIWU 801563 0\",\n  \"port_of_loading\": \"Jebel Ali (AEJEA)\",\n  \"port_of_discharge\": \"Valencia (ESVLC)\",\n  \"incoterm\": \"CIP Valencia\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"6,336.00\",\n  \"freight_charge\": \"291.46\",\n  \"insurance\": \"29.16\",\n  \"total_amount\": \"6,656.62\",\n  \"gross_weight_kg\": \"1,492 KG\"\n}"
+}

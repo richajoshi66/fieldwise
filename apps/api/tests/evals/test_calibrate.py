@@ -7,6 +7,9 @@ import pytest
 from evals import chart, cord, report
 from evals.calibrate import (
     FieldRecord,
+    choose_model,
+    cross_validated_log_loss,
+    evaluate_confidence,
     field_records,
     fit,
     operating_point,
@@ -51,12 +54,12 @@ def test_field_records_combine_agreement_grounding_and_validators(tmp_path: Path
     assert len(records) == len(AMOUNT_FIELDS)
     total = records["total_price"]
     assert total.evidence == FieldEvidence(
-        present=True, agrees=True, grounded=True, validator="pass"
+        "total_price", present=True, agrees=True, grounded=True, validator="pass"
     )
     assert total.correct
     change = records["change_price"]
     assert change.evidence == FieldEvidence(
-        present=True, agrees=False, grounded=False, validator="fail"
+        "change_price", present=True, agrees=False, grounded=False, validator="fail"
     )
     assert not change.correct
     assert records["tax_price"].evidence.present is False
@@ -68,9 +71,9 @@ def test_misaligned_readings_are_refused(tmp_path: Path) -> None:
         field_records([run("a", extraction())], [run("b", extraction())], tmp_path)
 
 
-def record(document: str, correct: bool, agrees: bool) -> FieldRecord:
-    evidence = FieldEvidence(present=True, agrees=agrees, grounded=agrees, validator="none")
-    return FieldRecord(document, "total_price", evidence, correct)
+def record(document: str, correct: bool, agrees: bool, field: str = "total_price") -> FieldRecord:
+    evidence = FieldEvidence(field, present=True, agrees=agrees, grounded=agrees, validator="none")
+    return FieldRecord(document, evidence, correct)
 
 
 def test_a_fitted_model_trusts_signals_that_predicted_correctness() -> None:
@@ -135,7 +138,16 @@ def test_signal_table_and_report_section(tmp_path: Path) -> None:
     (tmp_path / "results" / "confidence-cord.json").write_text(
         json.dumps(confidence), encoding="utf-8"
     )
-    degraded = {**confidence, "variant": "mild"}
+    degraded = {
+        **confidence,
+        "variant": "mild",
+        "model_selection": {
+            "cv_folds": 5,
+            "cv_log_loss": {"pooled": 0.2, "per_field": 0.1},
+            "chosen": "per_field",
+            "not_chosen_on_test": scorer | {"curve": None},
+        },
+    }
     (tmp_path / "results" / "confidence-cord-mild.json").write_text(
         json.dumps(degraded), encoding="utf-8"
     )
@@ -147,6 +159,9 @@ def test_signal_table_and_report_section(tmp_path: Path) -> None:
     assert "## Field confidence: cord, mild degradation" in text
     assert "not reachable on validation" in text
     assert "| calibrated signals | 0.2500 |" in text
+    assert "Kept: **one offset per field**" in text
+    assert "### Per field at the 99.0% threshold, on test" in text
+    assert "| total_price | 2 | 1 | 1 | 0 | 1 |" in text
     metrics = (tmp_path / "results" / "summary.json").read_text(encoding="utf-8")
     assert "straight_through_rate_at_99pct" in metrics
     assert '"dataset": "cord:test-mild"' in metrics
@@ -158,3 +173,65 @@ def test_signal_table_and_report_section(tmp_path: Path) -> None:
     assert "threshold for 99%" in svg
     assert "threshold for 99.9%" not in svg  # unreachable targets are not drawn
     assert "(mild degradation)" in chart.risk_coverage_svg(degraded)
+    synthetic = {**confidence, "images": "scan noise", "field_kind": "fields"}
+    assert "(scan noise)" in chart.risk_coverage_svg(synthetic)
+    assert "## Field confidence: cord, scan noise" in "\n".join(report.render_confidence(synthetic))
+
+
+def test_an_empty_ocr_page_marks_every_field_unreadable(tmp_path: Path) -> None:
+    lines = [OcrLine("RECEIPT", 0.5, Box(0, 0, 1, 1))]
+    (tmp_path / "r1.json").write_text(lines_to_json(lines, "test"), encoding="utf-8")
+    answer = run("r1", extraction())
+
+    records = field_records([answer], [answer], tmp_path)
+
+    assert all(not r.evidence.page_readable for r in records)
+    assert {r.field for r in records} == set(AMOUNT_FIELDS)
+
+
+def mixed_records() -> list[FieldRecord]:
+    """Two fields that behave differently: tax is wrong far more often when readings agree."""
+    records = []
+    for i in range(60):
+        records.append(record(f"d{i}", True, True, "total_price"))
+        records.append(record(f"d{i}", i % 3 != 0, True, "tax_price"))
+        records.append(record(f"d{i}", i % 10 == 0, False, "cash_price"))
+    return records
+
+
+def test_per_field_offsets_are_kept_only_when_cross_validation_prefers_them() -> None:
+    records = mixed_records()
+
+    model, other, selection = choose_model(records, "v", "synthetic")
+
+    assert selection["chosen"] == "per_field"
+    assert selection["cv_log_loss"]["per_field"] < selection["cv_log_loss"]["pooled"]
+    assert model.per_field
+    assert not other.per_field
+    pooled_only = [r for r in records if r.field == "total_price"] + [
+        record(f"e{i}", i < 2, False) for i in range(20)
+    ]
+    assert choose_model(pooled_only, "v", "synthetic")[2]["chosen"] == "pooled"
+
+
+def test_cross_validation_skips_folds_with_one_outcome() -> None:
+    records = [record(f"d{i}", True, True) for i in range(4)] + [record("d0", False, False)]
+
+    loss = cross_validated_log_loss(records, per_field=False, folds=5)
+
+    assert loss > 0
+
+
+def test_evaluate_confidence_reports_on_test_with_the_model_chosen_on_validation() -> None:
+    dev = mixed_records()
+    test = mixed_records()
+
+    model, measured = evaluate_confidence(dev, test, version="v", trained_on="synthetic")
+
+    assert measured["confidence_model"]["per_field"] is model.per_field
+    assert measured["fields"] == {"validation": 180, "test": 180}
+    assert measured["scorers"][0]["scorer"] == "calibrated signals"
+    assert measured["model_selection"]["not_chosen_on_test"]["curve"] is None
+    reached = [p for p in measured["operating_points"] if p["threshold"] is not None]
+    assert reached
+    assert set(reached[0]["by_field"]) == {"total_price", "tax_price", "cash_price"}

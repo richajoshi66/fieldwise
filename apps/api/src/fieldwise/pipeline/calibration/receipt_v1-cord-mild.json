@@ -1,19 +1,13 @@
 {
   "version": "receipt_v1-cord-mild",
   "trained_on": "naver-clova-ix/cord-v2:validation-mild",
-  "features": [
-    "present",
-    "agrees",
-    "present_and_grounded",
-    "validator_pass",
-    "validator_fail"
-  ],
-  "intercept": 0.9323623198652324,
+  "intercept": 1.2293342729538044,
   "weights": {
-    "present": -1.967669598236874,
-    "agrees": 2.856786389611871,
-    "present_and_grounded": 1.9949574930038576,
-    "validator_pass": 0.018951451750277175,
-    "validator_fail": -0.44636332465049705
+    "present": -2.1918705199258532,
+    "agrees": 2.842293985706628,
+    "present_and_grounded": 1.9811773317829795,
+    "validator_pass": -0.038874582216625035,
+    "validator_fail": -0.4894739250020258,
+    "absent_on_unreadable_page": -1.4123157206023667
   }
 }

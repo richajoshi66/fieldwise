@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ebd7a5a9f913cf6f3d8ccae6b066df4a94995bd3ea687c09bb357500452f3ba3",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:42:09+00:00",
+  "latency_ms": 2361.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 442,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"12.03\",\n      \"amount\": \"2,887.20\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"3.76\",\n      \"amount\": \"902.40\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"24.20\",\n      \"amount\": \"29,040.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"50.11\",\n      \"amount\": \"6,013.20\"\n    }\n  ],\n  \"invoice_number\": \"EX202664827\",\n  \"invoice_date\": \"05-Apr-2026\",\n  \"bill_of_lading_number\": \"PWSK39206918\",\n  \"container_number\": \"LZGU9099590\",\n  \"port_of_loading\": \"Chennai, India\",\n  \"port_of_discharge\": \"Hamburg, Germany\",\n  \"incoterm\": \"CIP Hamburg\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"38,842.80\",\n  \"freight_charge\": \"1,165.28\",\n  \"insurance\": \"176.04\",\n  \"total_amount\": \"40,184.12\",\n  \"gross_weight_kg\": \"3,650 kg\"\n}"
+}

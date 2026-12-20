@@ -77,6 +77,16 @@ def brier_score(confidence: Sequence[float], correct: Sequence[bool]) -> float:
     )
 
 
+def log_loss(confidence: Sequence[float], correct: Sequence[bool], eps: float = 1e-6) -> float:
+    """Mean negative log-likelihood of the outcomes; punishes confident mistakes hardest."""
+    _check(confidence, correct)
+    total = 0.0
+    for c, right in zip(confidence, correct, strict=True):
+        p = min(1 - eps, max(eps, c if right else 1 - c))
+        total -= math.log(p)
+    return total / len(confidence)
+
+
 def threshold_for_accuracy(
     confidence: Sequence[float], correct: Sequence[bool], target: float
 ) -> float | None:

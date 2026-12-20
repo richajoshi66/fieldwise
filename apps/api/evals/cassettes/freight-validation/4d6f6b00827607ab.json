@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4d6f6b00827607ab51c17b0cfb9b18430656ca770af4e75a092098561c9cd2b4",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:41:34+00:00",
+  "latency_ms": 3411.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 492,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"8.13\",\n      \"amount\": \"813.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"10.22\",\n      \"amount\": \"4,088.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"18.27\",\n      \"amount\": \"10,962.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"2.34\",\n      \"amount\": \"936.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"8.96\",\n      \"amount\": \"2,150.40\"\n    }\n  ],\n  \"invoice_number\": \"CI-202540452\",\n  \"invoice_date\": \"December 12, 2025\",\n  \"bill_of_lading_number\": \"KURD43826916\",\n  \"container_number\": \"CEHU7333587\",\n  \"port_of_loading\": \"Los Angeles (USLAX)\",\n  \"port_of_discharge\": \"Nhava Sheva (INNSA)\",\n  \"incoterm\": \"FCA Los Angeles\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"18,949.40\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"18,949.40\",\n  \"gross_weight_kg\": \"4,458 kg\"\n}"
+}

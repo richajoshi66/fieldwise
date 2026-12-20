@@ -1,0 +1,15 @@
+{
+  "request_sha256": "46a67c271044c1ee98cf4afa84ea6e495a632b9aa82a212c4d8af2bc5795d60d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:38+00:00",
+  "latency_ms": 1975.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 323,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"184\",\n      \"amount\": \"18,400\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminum\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"20,841\",\n      \"amount\": \"8,336,400\"\n    }\n  ],\n  \"invoice_number\": \"INV-202560809\",\n  \"invoice_date\": \"10 November 2025\",\n  \"bill_of_lading_number\": \"AQC869127085\",\n  \"container_number\": \"OHUU3084403\",\n  \"port_of_loading\": \"Yokohama (JPYOK)\",\n  \"port_of_discharge\": \"Los Angeles (USLAX)\",\n  \"incoterm\": \"FOB Yokohama\",\n  \"currency\": \"JPY\",\n  \"subtotal\": \"8,354,800\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"8,354,800\",\n  \"gross_weight_kg\": \"1,005 kg\"\n}"
+}

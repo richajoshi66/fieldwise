@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b936a22cac161b6f907177b2386d7e4913db60e183df36697e11cb67506046e0",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:59+00:00",
+  "latency_ms": 5119.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 600,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"60.34\",\n      \"amount\": \"3,017.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"11.81\",\n      \"amount\": \"1,181.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"1.94\",\n      \"amount\": \"582.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"8.98\",\n      \"amount\": \"2,694.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"9.11\",\n      \"amount\": \"1,366.50\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"2.75\",\n      \"amount\": \"220.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"18.40\",\n      \"amount\": \"22,080.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202687180\",\n  \"invoice_date\": \"2026-12-05\",\n  \"bill_of_lading_number\": \"BGKK30526157\",\n  \"container_number\": \"JIRU7788662\",\n  \"port_of_loading\": \"Ningbo, China\",\n  \"port_of_discharge\": \"Savannah, United States\",\n  \"incoterm\": \"FOB Ningbo\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"31,140.50\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"31,140.50\",\n  \"gross_weight_kg\": \"3,069 kg\"\n}"
+}

@@ -218,20 +218,74 @@
       "commit": "13755c2"
     },
     {
+      "metric": "documents_all_fields_right",
+      "value": 0.72,
+      "unit": "ratio",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "fieldwise-freight-synth:validation",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
+      "metric": "field_accuracy",
+      "value": 0.9661538461538461,
+      "unit": "ratio",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "fieldwise-freight-synth:validation",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
+      "metric": "invented_values",
+      "value": 0,
+      "unit": "count",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "fieldwise-freight-synth:validation",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
+      "metric": "documents_all_fields_right",
+      "value": 0.7,
+      "unit": "ratio",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "fieldwise-freight-synth:validation",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
+      "metric": "field_accuracy",
+      "value": 0.9569230769230769,
+      "unit": "ratio",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "fieldwise-freight-synth:validation",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
+      "metric": "invented_values",
+      "value": 0,
+      "unit": "count",
+      "model": "gemini-3.5-flash-lite",
+      "dataset": "fieldwise-freight-synth:validation",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
       "metric": "field_coverage_at_95pct",
-      "value": 0.9225,
+      "value": 0.935,
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test-mild",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "straight_through_rate_at_95pct",
-      "value": 0.79,
+      "value": 0.8,
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test-mild",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "field_coverage_at_98pct",
@@ -239,7 +293,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test-mild",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "straight_through_rate_at_98pct",
@@ -247,7 +301,23 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test-mild",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
+    },
+    {
+      "metric": "field_coverage_at_99pct",
+      "value": 0.67,
+      "unit": "ratio",
+      "dataset": "naver-clova-ix/cord-v2:test-mild",
+      "date": "2026-12-20",
+      "commit": "e338523"
+    },
+    {
+      "metric": "straight_through_rate_at_99pct",
+      "value": 0.42,
+      "unit": "ratio",
+      "dataset": "naver-clova-ix/cord-v2:test-mild",
+      "date": "2026-12-20",
+      "commit": "e338523"
     },
     {
       "metric": "field_coverage_at_95pct",
@@ -255,7 +325,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "straight_through_rate_at_95pct",
@@ -263,7 +333,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "field_coverage_at_98pct",
@@ -271,7 +341,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "straight_through_rate_at_98pct",
@@ -279,7 +349,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "field_coverage_at_99pct",
@@ -287,7 +357,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "straight_through_rate_at_99pct",
@@ -295,7 +365,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "field_coverage_at_99.5pct",
@@ -303,7 +373,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     },
     {
       "metric": "straight_through_rate_at_99.5pct",
@@ -311,7 +381,7 @@
       "unit": "ratio",
       "dataset": "naver-clova-ix/cord-v2:test",
       "date": "2026-12-20",
-      "commit": "13755c2"
+      "commit": "e338523"
     }
   ]
 }

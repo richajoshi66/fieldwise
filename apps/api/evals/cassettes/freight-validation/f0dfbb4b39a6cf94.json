@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f0dfbb4b39a6cf943539efb47a47804a8d11fc773db5c406958b0623a5022e86",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:41:40+00:00",
+  "latency_ms": 3305.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 384,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"17.46\",\n      \"amount\": \"1,746.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"179.99\",\n      \"amount\": \"71,996.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"7.38\",\n      \"amount\": \"2,214.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202527569\",\n  \"invoice_date\": \"26.07.2025\",\n  \"bill_of_lading_number\": \"KGGK65879909\",\n  \"container_number\": \"BFLU 141285 8\",\n  \"port_of_loading\": \"Rotterdam, Netherlands\",\n  \"port_of_discharge\": \"Melbourne, Australia\",\n  \"incoterm\": \"FOB Rotterdam\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"75,956.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"75,956.00\",\n  \"gross_weight_kg\": \"1,367 KG\"\n}"
+}

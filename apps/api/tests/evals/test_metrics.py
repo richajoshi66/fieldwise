@@ -1,3 +1,5 @@
+import math
+
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
@@ -7,6 +9,7 @@ from evals.metrics import (
     aurc,
     brier_score,
     expected_calibration_error,
+    log_loss,
     risk_coverage,
     threshold_for_accuracy,
     wilson_interval,
@@ -80,3 +83,8 @@ def test_the_curve_ends_at_full_coverage_with_the_overall_error_rate(
     assert last.coverage == 1.0
     assert last.risk == pytest.approx(correct.count(False) / len(correct))
     assert 0.0 <= expected_calibration_error(confidence, correct) <= 1.0
+
+
+def test_log_loss_punishes_confident_mistakes_and_clips_certainty() -> None:
+    assert log_loss([0.9, 0.9], [True, False]) > log_loss([0.9, 0.1], [True, False])
+    assert log_loss([1.0], [False]) == pytest.approx(-math.log(1e-6))

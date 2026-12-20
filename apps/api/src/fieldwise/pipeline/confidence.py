@@ -3,93 +3,106 @@
 The model's own opinion of its answer is not one of the signals. The signals
 are things the code can check:
 
-    present     a value was extracted (rather than "not printed")
-    agrees      a second, sampled reading by the model gave the same value
-    grounded    the value appears in independent OCR of the page
-    validator   an arithmetic check involving the field passed or failed
+    present          a value was extracted (rather than "not printed")
+    agrees           a second, sampled reading by the model gave the same value
+    grounded         the value appears in independent OCR of the page
+    validator        a check involving the field passed or failed
+    page_readable    independent OCR found at least one amount on the page
 
-A logistic regression maps them to a probability. It is fitted offline on a
-held-out split (``evals/calibrate.py``), stored as a small versioned JSON file,
-and applied here with plain arithmetic, so serving it needs no ML library.
+A logistic regression maps them to a probability. It may also carry one offset
+per field (``field:total_price``), because fields differ in how often they go
+wrong. A field the model has no offset for gets none, which is the pooled
+estimate. The model is fitted offline on a held-out split (``evals/calibrate.py``),
+stored as a small versioned JSON file, and applied here with plain arithmetic, so
+serving it needs no ML library.
 """
 
 import json
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
+from dataclasses import field as dataclass_field
 from importlib import resources
 from typing import Any
 
 from fieldwise.pipeline.validators.arithmetic import FieldSignal
 
-FEATURES: tuple[str, ...] = (
+SIGNALS: tuple[str, ...] = (
     "present",
     "agrees",
     "present_and_grounded",
     "validator_pass",
     "validator_fail",
+    "absent_on_unreadable_page",
 )
+FIELD_PREFIX = "field:"
 
 
 @dataclass(frozen=True)
 class FieldEvidence:
+    field: str
     present: bool
     agrees: bool
     grounded: bool
     validator: FieldSignal
+    page_readable: bool = True
 
 
-def feature_vector(evidence: FieldEvidence) -> tuple[float, ...]:
+def feature_values(evidence: FieldEvidence) -> dict[str, float]:
+    """Every feature this evidence switches on, by name. A model uses those it has weights for."""
     values = {
         "present": evidence.present,
         "agrees": evidence.agrees,
         "present_and_grounded": evidence.present and evidence.grounded,
         "validator_pass": evidence.validator == "pass",
         "validator_fail": evidence.validator == "fail",
+        "absent_on_unreadable_page": not evidence.present and not evidence.page_readable,
+        f"{FIELD_PREFIX}{evidence.field}": True,
     }
-    return tuple(float(values[name]) for name in FEATURES)
+    return {name: float(value) for name, value in values.items()}
+
+
+def is_feature(name: str) -> bool:
+    return name in SIGNALS or (name.startswith(FIELD_PREFIX) and len(name) > len(FIELD_PREFIX))
 
 
 @dataclass(frozen=True)
 class ConfidenceModel:
     version: str
     intercept: float
-    weights: tuple[float, ...]
+    weights: Mapping[str, float] = dataclass_field(hash=False)
     trained_on: str
 
     def __post_init__(self) -> None:
-        if len(self.weights) != len(FEATURES):
-            raise ValueError(f"expected {len(FEATURES)} weights, got {len(self.weights)}")
+        unknown = [name for name in self.weights if not is_feature(name)]
+        if unknown:
+            raise ValueError(f"unknown confidence features: {', '.join(unknown)}")
+
+    @property
+    def per_field(self) -> bool:
+        return any(name.startswith(FIELD_PREFIX) for name in self.weights)
 
     def probability(self, evidence: FieldEvidence) -> float:
-        z = self.intercept + sum(
-            w * x for w, x in zip(self.weights, feature_vector(evidence), strict=True)
-        )
+        values = feature_values(evidence)
+        z = self.intercept + sum(w * values.get(name, 0.0) for name, w in self.weights.items())
         return 1.0 / (1.0 + math.exp(-z))
 
     def to_json(self) -> str:
-        return (
-            json.dumps(
-                {
-                    "version": self.version,
-                    "trained_on": self.trained_on,
-                    "features": list(FEATURES),
-                    "intercept": self.intercept,
-                    "weights": dict(zip(FEATURES, self.weights, strict=True)),
-                },
-                indent=2,
-            )
-            + "\n"
-        )
+        record = {
+            "version": self.version,
+            "trained_on": self.trained_on,
+            "intercept": self.intercept,
+            "weights": dict(self.weights),
+        }
+        return json.dumps(record, indent=2) + "\n"
 
     @classmethod
     def from_json(cls, text: str) -> "ConfidenceModel":
         data: dict[str, Any] = json.loads(text)
-        if list(data["features"]) != list(FEATURES):
-            raise ValueError("confidence model was trained on different features")
         return cls(
             version=str(data["version"]),
             intercept=float(data["intercept"]),
-            weights=tuple(float(data["weights"][name]) for name in FEATURES),
+            weights={str(name): float(w) for name, w in data["weights"].items()},
             trained_on=str(data["trained_on"]),
         )
 

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ace7f313352bc1713e91462bcd08efb46728104221ea060395b774c3d8a959c4",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:33:12+00:00",
+  "latency_ms": 6147.5,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 478,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"1,56\",\n      \"amount\": \"624,00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"3,37\",\n      \"amount\": \"1.348,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"10,91\",\n      \"amount\": \"545,50\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"9,45\",\n      \"amount\": \"472,50\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"80,17\",\n      \"amount\": \"24.051,00\"\n    }\n  ],\n  \"invoice_number\": \"202567337\",\n  \"invoice_date\": \"1 May 2025\",\n  \"bill_of_lading_number\": \"HAFK85147206\",\n  \"container_number\": \"OZNU7700759\",\n  \"port_of_loading\": \"Hamburg, Germany\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"FOB Hamburg\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"27.041,00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"27.041,00\",\n  \"gross_weight_kg\": \"2.787 kg\"\n}"
+}

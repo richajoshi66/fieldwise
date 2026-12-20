@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b5a82ff223611e93fb6b68992aa32a52b0edba42df1252f8a5ebab67ce946a83",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:18+00:00",
+  "latency_ms": 5757.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 318,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"1.35\",\n      \"amount\": \"324.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"3.46\",\n      \"amount\": \"415.20\"\n    }\n  ],\n  \"invoice_number\": \"CI-202506106\",\n  \"invoice_date\": \"November 19, 2025\",\n  \"bill_of_lading_number\": \"USBS27874421\",\n  \"container_number\": \"NERU1235142\",\n  \"port_of_loading\": \"Chennai, India\",\n  \"port_of_discharge\": \"Valencia, Spain\",\n  \"incoterm\": \"CFR Valencia\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"739.20\",\n  \"freight_charge\": \"40.66\",\n  \"insurance\": null,\n  \"total_amount\": \"779.86\",\n  \"gross_weight_kg\": \"941 kg\"\n}"
+}

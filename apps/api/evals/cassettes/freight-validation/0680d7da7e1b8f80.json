@@ -1,0 +1,15 @@
+{
+  "request_sha256": "0680d7da7e1b8f80db3b0536bff52b1ad12b38e9616a32c6350f1869a3c5a79b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:42:41+00:00",
+  "latency_ms": 4954.9,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 381,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"5.26\",\n      \"amount\": \"526.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"6.83\",\n      \"amount\": \"683.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"4.53\",\n      \"amount\": \"2,718.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202572777\",\n  \"invoice_date\": \"10.08.2025\",\n  \"bill_of_lading_number\": \"JXGC12488100\",\n  \"container_number\": \"DEWU9445851\",\n  \"port_of_loading\": \"Ningbo (CNNGB)\",\n  \"port_of_discharge\": \"Chennai (INMAA)\",\n  \"incoterm\": \"EXW Ningbo\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"3,907.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"3,907.00\",\n  \"gross_weight_kg\": \"1.584 kg\"\n}"
+}

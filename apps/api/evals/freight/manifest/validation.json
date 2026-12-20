@@ -1,0 +1,2699 @@
+{
+ "dataset": "fieldwise-freight-synth",
+ "version": 1,
+ "split": "validation",
+ "documents": [
+  {
+   "id": "freight-validation-000",
+   "seed": 0,
+   "layout": "banded",
+   "noise": "light",
+   "image_sha256": "856fac5189308c5771397a9efe410c0ddbadba6a906e2a69bd7756a61a08a259",
+   "truth": {
+    "invoice_number": [
+     "INV-202612226"
+    ],
+    "invoice_date": [
+     "2026-11-09"
+    ],
+    "bill_of_lading_number": [
+     "UGRP99678004"
+    ],
+    "container_number": [
+     "TPKU2557590"
+    ],
+    "port_of_loading": [
+     "Ningbo",
+     "Ningbo, China"
+    ],
+    "port_of_discharge": [
+     "Busan",
+     "Busan, South Korea"
+    ],
+    "incoterm": [
+     "CPT"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "53,131.00"
+    ],
+    "freight_charge": [
+     "4,091.09"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "57,222.09"
+    ],
+    "gross_weight_kg": [
+     "5385"
+    ]
+   },
+   "item_amounts": [
+    "3,545.00",
+    "1,935.00",
+    "5,140.00",
+    "29,535.00",
+    "1,956.00",
+    "11,020.00"
+   ]
+  },
+  {
+   "id": "freight-validation-001",
+   "seed": 1,
+   "layout": "classic",
+   "noise": "light",
+   "image_sha256": "d262db36ec677810b342bc09bd9d2f24d8992d078c1ad59cded4c561b0386621",
+   "truth": {
+    "invoice_number": [
+     "EX202564988"
+    ],
+    "invoice_date": [
+     "2025-07-15"
+    ],
+    "bill_of_lading_number": [
+     "VGNX41284065"
+    ],
+    "container_number": [
+     "HVHU7979113"
+    ],
+    "port_of_loading": [
+     "Valencia",
+     "Valencia, Spain"
+    ],
+    "port_of_discharge": [
+     "Savannah",
+     "Savannah, United States"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "14,501.50"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "14,501.50"
+    ],
+    "gross_weight_kg": [
+     "4086"
+    ]
+   },
+   "item_amounts": [
+    "1,010.00",
+    "2,140.00",
+    "5,782.50",
+    "5,004.00",
+    "565.00"
+   ]
+  },
+  {
+   "id": "freight-validation-002",
+   "seed": 2,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "8b8c15140954875cb71a80bb8b3ce811ce723aba531beca7b58ad135095167f5",
+   "truth": {
+    "invoice_number": [
+     "202567337"
+    ],
+    "invoice_date": [
+     "2025-05-01"
+    ],
+    "bill_of_lading_number": [
+     "HAFK85147206"
+    ],
+    "container_number": [
+     "OZNU7700759"
+    ],
+    "port_of_loading": [
+     "Hamburg",
+     "Hamburg, Germany"
+    ],
+    "port_of_discharge": [
+     "Antwerp",
+     "Antwerp, Belgium"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "27,041.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "27,041.00"
+    ],
+    "gross_weight_kg": [
+     "2787"
+    ]
+   },
+   "item_amounts": [
+    "624.00",
+    "1,348.00",
+    "545.50",
+    "472.50",
+    "24,051.00"
+   ]
+  },
+  {
+   "id": "freight-validation-003",
+   "seed": 3,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "64a1a91c958e440c28546769596c5958a0f65fc6e9fb7c2afe34c2637b97ff84",
+   "truth": {
+    "invoice_number": [
+     "EX202593603"
+    ],
+    "invoice_date": [
+     "2025-03-23"
+    ],
+    "bill_of_lading_number": [
+     "YSBJ63011090"
+    ],
+    "container_number": [
+     "ELDU0376297"
+    ],
+    "port_of_loading": [
+     "Singapore",
+     "Singapore (SGSIN)"
+    ],
+    "port_of_discharge": [
+     "Savannah",
+     "Savannah (USSAV)"
+    ],
+    "incoterm": [
+     "DAP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "16,730.00"
+    ],
+    "freight_charge": [
+     "1,003.80"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "17,733.80"
+    ],
+    "gross_weight_kg": [
+     "3154"
+    ]
+   },
+   "item_amounts": [
+    "3,848.00",
+    "6,078.00",
+    "6,486.00",
+    "318.00"
+   ]
+  },
+  {
+   "id": "freight-validation-004",
+   "seed": 4,
+   "layout": "compact",
+   "noise": "light",
+   "image_sha256": "1282c152f51105a5a31d1f385cd7728b4c91fa0950487a5423dc7b12a50a11ea",
+   "truth": {
+    "invoice_number": [
+     "202688042"
+    ],
+    "invoice_date": [
+     "2026-05-20"
+    ],
+    "bill_of_lading_number": [
+     "GFJJ77907966"
+    ],
+    "container_number": [
+     "FHPU2935984"
+    ],
+    "port_of_loading": [
+     "Singapore",
+     "Singapore, Singapore"
+    ],
+    "port_of_discharge": [
+     "Nhava Sheva",
+     "Nhava Sheva, India"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "3,901.50"
+    ],
+    "freight_charge": [
+     "280.91"
+    ],
+    "insurance": [
+     "18.40"
+    ],
+    "total_amount": [
+     "4,200.81"
+    ],
+    "gross_weight_kg": [
+     "615"
+    ]
+   },
+   "item_amounts": [
+    "3,072.00",
+    "829.50"
+   ]
+  },
+  {
+   "id": "freight-validation-005",
+   "seed": 5,
+   "layout": "classic",
+   "noise": "light",
+   "image_sha256": "087c738130e71ed09e99f80fbd2552599def459c4ef77c5a304a8eeeafd8db7e",
+   "truth": {
+    "invoice_number": [
+     "EX202516607"
+    ],
+    "invoice_date": [
+     "2025-07-28"
+    ],
+    "bill_of_lading_number": [
+     "IFYM10238217"
+    ],
+    "container_number": [
+     "GYGU1739137"
+    ],
+    "port_of_loading": [
+     "Santos",
+     "Santos, Brazil"
+    ],
+    "port_of_discharge": [
+     "Port Klang",
+     "Port Klang, Malaysia"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "2,722.80"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "2,722.80"
+    ],
+    "gross_weight_kg": [
+     "1484"
+    ]
+   },
+   "item_amounts": [
+    "706.80",
+    "2,016.00"
+   ]
+  },
+  {
+   "id": "freight-validation-006",
+   "seed": 6,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "0cf8f0f8ad2b0d6d3254c8244b5f20ceacab16d45c88b79c95d1151d9225eee9",
+   "truth": {
+    "invoice_number": [
+     "INV-202599034"
+    ],
+    "invoice_date": [
+     "2025-08-06"
+    ],
+    "bill_of_lading_number": [
+     "KCLZ95217365"
+    ],
+    "container_number": [
+     "DBSU9466167"
+    ],
+    "port_of_loading": [
+     "Savannah",
+     "Savannah, United States"
+    ],
+    "port_of_discharge": [
+     "Antwerp",
+     "Antwerp, Belgium"
+    ],
+    "incoterm": [
+     "CPT"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "53,270.00"
+    ],
+    "freight_charge": [
+     "2,929.85"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "56,199.85"
+    ],
+    "gross_weight_kg": [
+     "4081"
+    ]
+   },
+   "item_amounts": [
+    "747.60",
+    "49,340.00",
+    "2,976.00",
+    "206.40"
+   ]
+  },
+  {
+   "id": "freight-validation-007",
+   "seed": 7,
+   "layout": "compact",
+   "noise": "light",
+   "image_sha256": "0889e0754a19d09642522cc4defd7809df28503c66c53eb27f2210fb4ec939c4",
+   "truth": {
+    "invoice_number": [
+     "CI-202506106"
+    ],
+    "invoice_date": [
+     "2025-11-19"
+    ],
+    "bill_of_lading_number": [
+     "USBS27874421"
+    ],
+    "container_number": [
+     "NERU1235142"
+    ],
+    "port_of_loading": [
+     "Chennai",
+     "Chennai, India"
+    ],
+    "port_of_discharge": [
+     "Valencia",
+     "Valencia, Spain"
+    ],
+    "incoterm": [
+     "CFR"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "739.20"
+    ],
+    "freight_charge": [
+     "40.66"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "779.86"
+    ],
+    "gross_weight_kg": [
+     "941"
+    ]
+   },
+   "item_amounts": [
+    "324.00",
+    "415.20"
+   ]
+  },
+  {
+   "id": "freight-validation-008",
+   "seed": 8,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "57732222f87f91de7c7cc7e90e2165de10dcb1b832398ae437c40b514b842f30",
+   "truth": {
+    "invoice_number": [
+     "INV-202665219"
+    ],
+    "invoice_date": [
+     "2026-02-19"
+    ],
+    "bill_of_lading_number": [
+     "CMTM79365216"
+    ],
+    "container_number": [
+     "SZEU6361880"
+    ],
+    "port_of_loading": [
+     "Singapore",
+     "Singapore, Singapore"
+    ],
+    "port_of_discharge": [
+     "Shanghai",
+     "Shanghai, China"
+    ],
+    "incoterm": [
+     "EXW"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "11,260.60"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "11,260.60"
+    ],
+    "gross_weight_kg": [
+     "1987"
+    ]
+   },
+   "item_amounts": [
+    "487.20",
+    "716.80",
+    "825.60",
+    "139.50",
+    "9,091.50"
+   ]
+  },
+  {
+   "id": "freight-validation-009",
+   "seed": 9,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "2f270399c0925545f1536585140a315c93c147085a7764454d1789bb41ff9bc4",
+   "truth": {
+    "invoice_number": [
+     "202627511"
+    ],
+    "invoice_date": [
+     "2026-02-22"
+    ],
+    "bill_of_lading_number": [
+     "JGVH47739933"
+    ],
+    "container_number": [
+     "ZBGU7432310"
+    ],
+    "port_of_loading": [
+     "Yokohama",
+     "Yokohama, Japan"
+    ],
+    "port_of_discharge": [
+     "Santos",
+     "Santos, Brazil"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "JPY"
+    ],
+    "subtotal": [
+     "5,004,580"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "5,004,580"
+    ],
+    "gross_weight_kg": [
+     "2124"
+    ]
+   },
+   "item_amounts": [
+    "3,976,000",
+    "948,000",
+    "57,900",
+    "22,680"
+   ]
+  },
+  {
+   "id": "freight-validation-010",
+   "seed": 10,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "7d61c43d2f37f44b92b15d0cd3b7872b0a9de45b834b077ebcd22f2612d869cf",
+   "truth": {
+    "invoice_number": [
+     "202617430"
+    ],
+    "invoice_date": [
+     "2026-07-15"
+    ],
+    "bill_of_lading_number": [
+     "NJVI42129078"
+    ],
+    "container_number": [
+     "TMBU6112480"
+    ],
+    "port_of_loading": [
+     "Savannah",
+     "Savannah (USSAV)"
+    ],
+    "port_of_discharge": [
+     "Hamburg",
+     "Hamburg (DEHAM)"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "87,431.60"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "87,431.60"
+    ],
+    "gross_weight_kg": [
+     "2342"
+    ]
+   },
+   "item_amounts": [
+    "261.60",
+    "87,170.00"
+   ]
+  },
+  {
+   "id": "freight-validation-011",
+   "seed": 11,
+   "layout": "classic",
+   "noise": "heavy",
+   "image_sha256": "2eb1c00bea56ba483cad4497fb91039a42aa2084f24516af4d60c6115f3c98b6",
+   "truth": {
+    "invoice_number": [
+     "INV-202560809"
+    ],
+    "invoice_date": [
+     "2025-11-16"
+    ],
+    "bill_of_lading_number": [
+     "AQCB69127085"
+    ],
+    "container_number": [
+     "QHUU3084403"
+    ],
+    "port_of_loading": [
+     "Yokohama",
+     "Yokohama (JPYOK)"
+    ],
+    "port_of_discharge": [
+     "Los Angeles",
+     "Los Angeles (USLAX)"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "JPY"
+    ],
+    "subtotal": [
+     "8,354,800"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "8,354,800"
+    ],
+    "gross_weight_kg": [
+     "1665"
+    ]
+   },
+   "item_amounts": [
+    "18,400",
+    "8,336,400"
+   ]
+  },
+  {
+   "id": "freight-validation-012",
+   "seed": 12,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "11e6a82c79989ebbb5323fd2c7a9db96c7d85aadc3557b6f6d6b0dbb709525f4",
+   "truth": {
+    "invoice_number": [
+     "INV-202652497"
+    ],
+    "invoice_date": [
+     "2026-03-11"
+    ],
+    "bill_of_lading_number": [
+     "RKTR66215781"
+    ],
+    "container_number": [
+     "PTMU5674362"
+    ],
+    "port_of_loading": [
+     "Melbourne",
+     "Melbourne (AUMEL)"
+    ],
+    "port_of_discharge": [
+     "Port Klang",
+     "Port Klang (MYPKG)"
+    ],
+    "incoterm": [
+     "DAP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "42,643.00"
+    ],
+    "freight_charge": [
+     "895.50"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "43,538.50"
+    ],
+    "gross_weight_kg": [
+     "2223"
+    ]
+   },
+   "item_amounts": [
+    "1,132.00",
+    "1,260.00",
+    "395.00",
+    "8,666.40",
+    "29,708.00",
+    "896.00",
+    "585.60"
+   ]
+  },
+  {
+   "id": "freight-validation-013",
+   "seed": 13,
+   "layout": "banded",
+   "noise": "heavy",
+   "image_sha256": "94274b165508a385829130850868b9c814392482ccd0ecae134b3bd85d842285",
+   "truth": {
+    "invoice_number": [
+     "202690561"
+    ],
+    "invoice_date": [
+     "2026-08-09"
+    ],
+    "bill_of_lading_number": [
+     "UKUD84387002"
+    ],
+    "container_number": [
+     "OVXU4649384"
+    ],
+    "port_of_loading": [
+     "Port Klang",
+     "Port Klang (MYPKG)"
+    ],
+    "port_of_discharge": [
+     "Nhava Sheva",
+     "Nhava Sheva (INNSA)"
+    ],
+    "incoterm": [
+     "CFR"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "81,847.90"
+    ],
+    "freight_charge": [
+     "3,437.61"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "85,285.51"
+    ],
+    "gross_weight_kg": [
+     "10836"
+    ]
+   },
+   "item_amounts": [
+    "12,952.50",
+    "286.00",
+    "8,568.00",
+    "2,808.00",
+    "54,603.00",
+    "650.40",
+    "1,980.00"
+   ]
+  },
+  {
+   "id": "freight-validation-014",
+   "seed": 14,
+   "layout": "banded",
+   "noise": "heavy",
+   "image_sha256": "e4f0b02f53366fbe7ab1770d0b67a300816ebe916a53fe8fc2983ac20463c0f4",
+   "truth": {
+    "invoice_number": [
+     "EX202679631"
+    ],
+    "invoice_date": [
+     "2026-01-15"
+    ],
+    "bill_of_lading_number": [
+     "CIGM96015205"
+    ],
+    "container_number": [
+     "SSUU6645137"
+    ],
+    "port_of_loading": [
+     "Felixstowe",
+     "Felixstowe (GBFXT)"
+    ],
+    "port_of_discharge": [
+     "Santos",
+     "Santos (BRSSZ)"
+    ],
+    "incoterm": [
+     "CIP"
+    ],
+    "currency": [
+     "GBP"
+    ],
+    "subtotal": [
+     "54,286.00"
+    ],
+    "freight_charge": [
+     "3,365.73"
+    ],
+    "insurance": [
+     "253.67"
+    ],
+    "total_amount": [
+     "57,905.40"
+    ],
+    "gross_weight_kg": [
+     "2641"
+    ]
+   },
+   "item_amounts": [
+    "17,592.00",
+    "27,732.00",
+    "2,784.00",
+    "5,438.00",
+    "740.00"
+   ]
+  },
+  {
+   "id": "freight-validation-015",
+   "seed": 15,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "15928f760ba434d6f612518f1d273623d71ca030cc6178d83bf4a3e469c980c4",
+   "truth": {
+    "invoice_number": [
+     "EX202664176"
+    ],
+    "invoice_date": [
+     "2026-04-25"
+    ],
+    "bill_of_lading_number": [
+     "JXQN71888714"
+    ],
+    "container_number": [
+     "OSKU9754035"
+    ],
+    "port_of_loading": [
+     "Piraeus",
+     "Piraeus, Greece"
+    ],
+    "port_of_discharge": [
+     "Rotterdam",
+     "Rotterdam, Netherlands"
+    ],
+    "incoterm": [
+     "CPT"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "33,538.50"
+    ],
+    "freight_charge": [
+     "1,140.31"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "34,678.81"
+    ],
+    "gross_weight_kg": [
+     "4582"
+    ]
+   },
+   "item_amounts": [
+    "18,570.00",
+    "13,840.50",
+    "1,128.00"
+   ]
+  },
+  {
+   "id": "freight-validation-016",
+   "seed": 16,
+   "layout": "compact",
+   "noise": "medium",
+   "image_sha256": "52203eeaca061537ac54d4486b53f1f620eb9d16f7c791cd9c121cfd3ebd7a6d",
+   "truth": {
+    "invoice_number": [
+     "202629405"
+    ],
+    "invoice_date": [
+     "2026-01-11"
+    ],
+    "bill_of_lading_number": [
+     "EZTV58557637"
+    ],
+    "container_number": [
+     "NZCU3646742"
+    ],
+    "port_of_loading": [
+     "Shanghai",
+     "Shanghai, China"
+    ],
+    "port_of_discharge": [
+     "Melbourne",
+     "Melbourne, Australia"
+    ],
+    "incoterm": [
+     "CFR"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "27,886.00"
+    ],
+    "freight_charge": [
+     "1,087.55"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "28,973.55"
+    ],
+    "gross_weight_kg": [
+     "1169"
+    ]
+   },
+   "item_amounts": [
+    "14,522.00",
+    "13,364.00"
+   ]
+  },
+  {
+   "id": "freight-validation-017",
+   "seed": 17,
+   "layout": "compact",
+   "noise": "medium",
+   "image_sha256": "e5df068a34e7cd953cabfe7ca34542897b87de5bd2bae88c5e73f9f8bc517af8",
+   "truth": {
+    "invoice_number": [
+     "CI-202589472"
+    ],
+    "invoice_date": [
+     "2025-11-24"
+    ],
+    "bill_of_lading_number": [
+     "CJNC77923574"
+    ],
+    "container_number": [
+     "ANLU5994730"
+    ],
+    "port_of_loading": [
+     "Sydney",
+     "Sydney (AUSYD)"
+    ],
+    "port_of_discharge": [
+     "Busan",
+     "Busan (KRPUS)"
+    ],
+    "incoterm": [
+     "CFR"
+    ],
+    "currency": [
+     "AUD"
+    ],
+    "subtotal": [
+     "159,635.00"
+    ],
+    "freight_charge": [
+     "4,629.42"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "164,264.42"
+    ],
+    "gross_weight_kg": [
+     "7340"
+    ]
+   },
+   "item_amounts": [
+    "26,196.00",
+    "60,474.00",
+    "482.00",
+    "243.00",
+    "72,240.00"
+   ]
+  },
+  {
+   "id": "freight-validation-018",
+   "seed": 18,
+   "layout": "banded",
+   "noise": "light",
+   "image_sha256": "804d6203ed8a3384d3750d2bd504df4dcf7b1d3cf35b1bbe4a9e68989a99aac1",
+   "truth": {
+    "invoice_number": [
+     "EX202670504"
+    ],
+    "invoice_date": [
+     "2026-04-21"
+    ],
+    "bill_of_lading_number": [
+     "WJIA89653196"
+    ],
+    "container_number": [
+     "IITU7431563"
+    ],
+    "port_of_loading": [
+     "Genoa",
+     "Genoa (ITGOA)"
+    ],
+    "port_of_discharge": [
+     "Felixstowe",
+     "Felixstowe (GBFXT)"
+    ],
+    "incoterm": [
+     "DAP"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "46,322.00"
+    ],
+    "freight_charge": [
+     "1,482.30"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "47,804.30"
+    ],
+    "gross_weight_kg": [
+     "4786"
+    ]
+   },
+   "item_amounts": [
+    "1,134.00",
+    "38,136.00",
+    "5,280.00",
+    "1,772.00"
+   ]
+  },
+  {
+   "id": "freight-validation-019",
+   "seed": 19,
+   "layout": "banded",
+   "noise": "heavy",
+   "image_sha256": "0b51621c46e860e9bd7e76837f3aecd7923814641ad5ff8de48f7c9503e52563",
+   "truth": {
+    "invoice_number": [
+     "EX202502203"
+    ],
+    "invoice_date": [
+     "2025-02-06"
+    ],
+    "bill_of_lading_number": [
+     "GDRO87725121"
+    ],
+    "container_number": [
+     "YMOU6902666"
+    ],
+    "port_of_loading": [
+     "Jebel Ali",
+     "Jebel Ali, United Arab Emirates"
+    ],
+    "port_of_discharge": [
+     "Hamburg",
+     "Hamburg, Germany"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "2,052.00"
+    ],
+    "freight_charge": [
+     "82.08"
+    ],
+    "insurance": [
+     "9.39"
+    ],
+    "total_amount": [
+     "2,143.47"
+    ],
+    "gross_weight_kg": [
+     "1411"
+    ]
+   },
+   "item_amounts": [
+    "1,496.00",
+    "556.00"
+   ]
+  },
+  {
+   "id": "freight-validation-020",
+   "seed": 20,
+   "layout": "banded",
+   "noise": "light",
+   "image_sha256": "aeb72bedf14e1406918e75302b9282440dd7f6659137133d73c014790f994de3",
+   "truth": {
+    "invoice_number": [
+     "CI-202604601"
+    ],
+    "invoice_date": [
+     "2026-06-18"
+    ],
+    "bill_of_lading_number": [
+     "NCUQ22686927"
+    ],
+    "container_number": [
+     "GIWU8015630"
+    ],
+    "port_of_loading": [
+     "Jebel Ali",
+     "Jebel Ali (AEJEA)"
+    ],
+    "port_of_discharge": [
+     "Valencia",
+     "Valencia (ESVLC)"
+    ],
+    "incoterm": [
+     "CIP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "6,336.00"
+    ],
+    "freight_charge": [
+     "291.46"
+    ],
+    "insurance": [
+     "29.16"
+    ],
+    "total_amount": [
+     "6,656.62"
+    ],
+    "gross_weight_kg": [
+     "1492"
+    ]
+   },
+   "item_amounts": [
+    "4,686.00",
+    "1,650.00"
+   ]
+  },
+  {
+   "id": "freight-validation-021",
+   "seed": 21,
+   "layout": "banded",
+   "noise": "heavy",
+   "image_sha256": "60a9335cf055655d546c34e28356f0566c2cfc31feb29bbd1529c8b4c81ee780",
+   "truth": {
+    "invoice_number": [
+     "EX202590953"
+    ],
+    "invoice_date": [
+     "2025-08-12"
+    ],
+    "bill_of_lading_number": [
+     "XYNT97082634"
+    ],
+    "container_number": [
+     "AEXU8572208"
+    ],
+    "port_of_loading": [
+     "Genoa",
+     "Genoa, Italy"
+    ],
+    "port_of_discharge": [
+     "Busan",
+     "Busan, South Korea"
+    ],
+    "incoterm": [
+     "CFR"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "7,329.20"
+    ],
+    "freight_charge": [
+     "513.04"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "7,842.24"
+    ],
+    "gross_weight_kg": [
+     "2331"
+    ]
+   },
+   "item_amounts": [
+    "3,190.00",
+    "4,139.20"
+   ]
+  },
+  {
+   "id": "freight-validation-022",
+   "seed": 22,
+   "layout": "compact",
+   "noise": "light",
+   "image_sha256": "b8759e91ced30bc5f86cc9617335df9f7537b92072cac78af6c6b677424d206d",
+   "truth": {
+    "invoice_number": [
+     "202680259"
+    ],
+    "invoice_date": [
+     "2026-08-04"
+    ],
+    "bill_of_lading_number": [
+     "GFDS44683325"
+    ],
+    "container_number": [
+     "MJYU9130063"
+    ],
+    "port_of_loading": [
+     "Valencia",
+     "Valencia (ESVLC)"
+    ],
+    "port_of_discharge": [
+     "Singapore",
+     "Singapore (SGSIN)"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "41,320.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "41,320.00"
+    ],
+    "gross_weight_kg": [
+     "3101"
+    ]
+   },
+   "item_amounts": [
+    "2,830.00",
+    "2,560.00",
+    "35,930.00"
+   ]
+  },
+  {
+   "id": "freight-validation-023",
+   "seed": 23,
+   "layout": "banded",
+   "noise": "light",
+   "image_sha256": "9e362613f41abb917ce7efc994b555396b51cb99038ed4d64c9dd19682ef5ef8",
+   "truth": {
+    "invoice_number": [
+     "202575103"
+    ],
+    "invoice_date": [
+     "2025-11-14"
+    ],
+    "bill_of_lading_number": [
+     "GXLS73628118"
+    ],
+    "container_number": [
+     "WPSU8299380"
+    ],
+    "port_of_loading": [
+     "Nhava Sheva",
+     "Nhava Sheva (INNSA)"
+    ],
+    "port_of_discharge": [
+     "Antwerp",
+     "Antwerp (BEANR)"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "37,701.60"
+    ],
+    "freight_charge": [
+     "1,583.47"
+    ],
+    "insurance": [
+     "172.85"
+    ],
+    "total_amount": [
+     "39,457.92"
+    ],
+    "gross_weight_kg": [
+     "2888"
+    ]
+   },
+   "item_amounts": [
+    "229.60",
+    "24,400.00",
+    "4,704.00",
+    "4,168.00",
+    "4,200.00"
+   ]
+  },
+  {
+   "id": "freight-validation-024",
+   "seed": 24,
+   "layout": "compact",
+   "noise": "medium",
+   "image_sha256": "3356d5026018ef17e74f49fd0bb93088bddf0fc3cb62bba1b1ebe0537bbaf685",
+   "truth": {
+    "invoice_number": [
+     "CI-202687180"
+    ],
+    "invoice_date": [
+     "2026-12-05"
+    ],
+    "bill_of_lading_number": [
+     "BGKK30526157"
+    ],
+    "container_number": [
+     "JIRU7788662"
+    ],
+    "port_of_loading": [
+     "Ningbo",
+     "Ningbo, China"
+    ],
+    "port_of_discharge": [
+     "Savannah",
+     "Savannah, United States"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "31,140.50"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "31,140.50"
+    ],
+    "gross_weight_kg": [
+     "3069"
+    ]
+   },
+   "item_amounts": [
+    "3,017.00",
+    "1,181.00",
+    "582.00",
+    "2,694.00",
+    "1,366.50",
+    "220.00",
+    "22,080.00"
+   ]
+  },
+  {
+   "id": "freight-validation-025",
+   "seed": 25,
+   "layout": "compact",
+   "noise": "medium",
+   "image_sha256": "cee712ad556a88feb0f0a0a4c564173da2a7bdf14cf25820f801f265b06ec3c3",
+   "truth": {
+    "invoice_number": [
+     "202654320"
+    ],
+    "invoice_date": [
+     "2026-09-21"
+    ],
+    "bill_of_lading_number": [
+     "PQDU35420353"
+    ],
+    "container_number": [
+     "TOCU0737884"
+    ],
+    "port_of_loading": [
+     "Ningbo",
+     "Ningbo, China"
+    ],
+    "port_of_discharge": [
+     "Rotterdam",
+     "Rotterdam, Netherlands"
+    ],
+    "incoterm": [
+     "CIP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "40,474.00"
+    ],
+    "freight_charge": [
+     "3,237.92"
+    ],
+    "insurance": [
+     "192.33"
+    ],
+    "total_amount": [
+     "43,904.25"
+    ],
+    "gross_weight_kg": [
+     "2523"
+    ]
+   },
+   "item_amounts": [
+    "7,242.00",
+    "33,232.00"
+   ]
+  },
+  {
+   "id": "freight-validation-026",
+   "seed": 26,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "4375158928eae999a5b873f02595bf08b2269431b0d146ccd7c826cd0d7ad418",
+   "truth": {
+    "invoice_number": [
+     "CI-202507367"
+    ],
+    "invoice_date": [
+     "2025-08-26"
+    ],
+    "bill_of_lading_number": [
+     "TVRK36491380"
+    ],
+    "container_number": [
+     "NTQU1635674"
+    ],
+    "port_of_loading": [
+     "Piraeus",
+     "Piraeus (GRPIR)"
+    ],
+    "port_of_discharge": [
+     "Jebel Ali",
+     "Jebel Ali (AEJEA)"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "36,999.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "36,999.00"
+    ],
+    "gross_weight_kg": [
+     "5324"
+    ]
+   },
+   "item_amounts": [
+    "26,388.00",
+    "1,188.00",
+    "421.00",
+    "2,735.00",
+    "4,788.00",
+    "324.00",
+    "1,155.00"
+   ]
+  },
+  {
+   "id": "freight-validation-027",
+   "seed": 27,
+   "layout": "classic",
+   "noise": "heavy",
+   "image_sha256": "4f4de96c7befc1a317aef3deef12f9677c6743572b4b274dc13acbc6c7426470",
+   "truth": {
+    "invoice_number": [
+     "202698227"
+    ],
+    "invoice_date": [
+     "2026-11-09"
+    ],
+    "bill_of_lading_number": [
+     "UHWQ81200366"
+    ],
+    "container_number": [
+     "FOWU1589812"
+    ],
+    "port_of_loading": [
+     "Durban",
+     "Durban (ZADUR)"
+    ],
+    "port_of_discharge": [
+     "Melbourne",
+     "Melbourne (AUMEL)"
+    ],
+    "incoterm": [
+     "CPT"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "74,197.00"
+    ],
+    "freight_charge": [
+     "3,116.27"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "77,313.27"
+    ],
+    "gross_weight_kg": [
+     "8629"
+    ]
+   },
+   "item_amounts": [
+    "40,890.00",
+    "10,705.00",
+    "2,472.00",
+    "4,530.00",
+    "15,600.00"
+   ]
+  },
+  {
+   "id": "freight-validation-028",
+   "seed": 28,
+   "layout": "compact",
+   "noise": "medium",
+   "image_sha256": "307c3dce102b6b428e579d518f8ebe6ccfbab817242310b04922ae9e5328220b",
+   "truth": {
+    "invoice_number": [
+     "EX202517227"
+    ],
+    "invoice_date": [
+     "2025-04-01"
+    ],
+    "bill_of_lading_number": [
+     "QQWX11776211"
+    ],
+    "container_number": [
+     "UVIU0824796"
+    ],
+    "port_of_loading": [
+     "Felixstowe",
+     "Felixstowe, United Kingdom"
+    ],
+    "port_of_discharge": [
+     "Valencia",
+     "Valencia, Spain"
+    ],
+    "incoterm": [
+     "CFR"
+    ],
+    "currency": [
+     "GBP"
+    ],
+    "subtotal": [
+     "14,072.60"
+    ],
+    "freight_charge": [
+     "492.54"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "14,565.14"
+    ],
+    "gross_weight_kg": [
+     "1179"
+    ]
+   },
+   "item_amounts": [
+    "13,435.00",
+    "483.60",
+    "154.00"
+   ]
+  },
+  {
+   "id": "freight-validation-029",
+   "seed": 29,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "ce1411636fef56d01150043a1166542c656e4e84e391f5632e7bb15f57ff2b23",
+   "truth": {
+    "invoice_number": [
+     "EX202639109"
+    ],
+    "invoice_date": [
+     "2026-04-13"
+    ],
+    "bill_of_lading_number": [
+     "OFHN78704821"
+    ],
+    "container_number": [
+     "NZPU5407542"
+    ],
+    "port_of_loading": [
+     "Los Angeles",
+     "Los Angeles, United States"
+    ],
+    "port_of_discharge": [
+     "Antwerp",
+     "Antwerp, Belgium"
+    ],
+    "incoterm": [
+     "EXW"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "31,932.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "31,932.00"
+    ],
+    "gross_weight_kg": [
+     "3080"
+    ]
+   },
+   "item_amounts": [
+    "3,960.00",
+    "27,972.00"
+   ]
+  },
+  {
+   "id": "freight-validation-030",
+   "seed": 30,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "f53b93ab5b1aad43346fcd9495d2d25585ce4e7c9be1686d94e8f5852359a328",
+   "truth": {
+    "invoice_number": [
+     "CI-202540452"
+    ],
+    "invoice_date": [
+     "2025-12-12"
+    ],
+    "bill_of_lading_number": [
+     "IURD43826916"
+    ],
+    "container_number": [
+     "CEHU7333567"
+    ],
+    "port_of_loading": [
+     "Los Angeles",
+     "Los Angeles (USLAX)"
+    ],
+    "port_of_discharge": [
+     "Nhava Sheva",
+     "Nhava Sheva (INNSA)"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "18,949.40"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "18,949.40"
+    ],
+    "gross_weight_kg": [
+     "4458"
+    ]
+   },
+   "item_amounts": [
+    "813.00",
+    "4,088.00",
+    "10,962.00",
+    "936.00",
+    "2,150.40"
+   ]
+  },
+  {
+   "id": "freight-validation-031",
+   "seed": 31,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "7e11536418c59a5f2f8fccc36e813f743f3d8aff9bb94e2b6adc2dc63b8806fe",
+   "truth": {
+    "invoice_number": [
+     "CI-202527569"
+    ],
+    "invoice_date": [
+     "2025-07-26"
+    ],
+    "bill_of_lading_number": [
+     "KGGK65879909"
+    ],
+    "container_number": [
+     "BFLU1412858"
+    ],
+    "port_of_loading": [
+     "Rotterdam",
+     "Rotterdam, Netherlands"
+    ],
+    "port_of_discharge": [
+     "Melbourne",
+     "Melbourne, Australia"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "75,956.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "75,956.00"
+    ],
+    "gross_weight_kg": [
+     "1367"
+    ]
+   },
+   "item_amounts": [
+    "1,746.00",
+    "71,996.00",
+    "2,214.00"
+   ]
+  },
+  {
+   "id": "freight-validation-032",
+   "seed": 32,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "1d9730b4fcf2d4185c999e790eaebd4bc110c9b2e0b09222b4a767419d35e424",
+   "truth": {
+    "invoice_number": [
+     "EX202502635"
+    ],
+    "invoice_date": [
+     "2025-08-17"
+    ],
+    "bill_of_lading_number": [
+     "CKDB16621262"
+    ],
+    "container_number": [
+     "RLHU1711993"
+    ],
+    "port_of_loading": [
+     "Antwerp",
+     "Antwerp, Belgium"
+    ],
+    "port_of_discharge": [
+     "Piraeus",
+     "Piraeus, Greece"
+    ],
+    "incoterm": [
+     "CPT"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "20,484.00"
+    ],
+    "freight_charge": [
+     "1,085.65"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "21,569.65"
+    ],
+    "gross_weight_kg": [
+     "1307"
+    ]
+   },
+   "item_amounts": [
+    "1,000.00",
+    "19,484.00"
+   ]
+  },
+  {
+   "id": "freight-validation-033",
+   "seed": 33,
+   "layout": "classic",
+   "noise": "light",
+   "image_sha256": "28af7acd893a79b7af7c79fdaff724204d2f03d15919fe528dfd2389c0f9134f",
+   "truth": {
+    "invoice_number": [
+     "INV-202546383"
+    ],
+    "invoice_date": [
+     "2025-07-07"
+    ],
+    "bill_of_lading_number": [
+     "DUKY98382789"
+    ],
+    "container_number": [
+     "RMMU1944432"
+    ],
+    "port_of_loading": [
+     "Savannah",
+     "Savannah (USSAV)"
+    ],
+    "port_of_discharge": [
+     "Genoa",
+     "Genoa (ITGOA)"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "58,445.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "58,445.00"
+    ],
+    "gross_weight_kg": [
+     "5210"
+    ]
+   },
+   "item_amounts": [
+    "19,168.50",
+    "697.50",
+    "921.00",
+    "10,220.00",
+    "1,860.00",
+    "19,428.00",
+    "6,150.00"
+   ]
+  },
+  {
+   "id": "freight-validation-034",
+   "seed": 34,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "eb7528a88ecd96c2e48b5b5fbd7447d64858bbb2b51fb677e389a342bbace423",
+   "truth": {
+    "invoice_number": [
+     "CI-202559391"
+    ],
+    "invoice_date": [
+     "2025-07-18"
+    ],
+    "bill_of_lading_number": [
+     "FSUJ34052265"
+    ],
+    "container_number": [
+     "SWMU5698678"
+    ],
+    "port_of_loading": [
+     "Sydney",
+     "Sydney, Australia"
+    ],
+    "port_of_discharge": [
+     "Shanghai",
+     "Shanghai, China"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "AUD"
+    ],
+    "subtotal": [
+     "19,494.90"
+    ],
+    "freight_charge": [
+     "487.37"
+    ],
+    "insurance": [
+     "87.92"
+    ],
+    "total_amount": [
+     "20,070.19"
+    ],
+    "gross_weight_kg": [
+     "2674"
+    ]
+   },
+   "item_amounts": [
+    "1,218.40",
+    "13,602.00",
+    "258.50",
+    "4,416.00"
+   ]
+  },
+  {
+   "id": "freight-validation-035",
+   "seed": 35,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "ceb033fcd26078d63cdc33b452505a4fd1f2a8935adf1fc4ea4371de5496d584",
+   "truth": {
+    "invoice_number": [
+     "EX202642332"
+    ],
+    "invoice_date": [
+     "2026-03-24"
+    ],
+    "bill_of_lading_number": [
+     "SCVE93061366"
+    ],
+    "container_number": [
+     "BIYU6236470"
+    ],
+    "port_of_loading": [
+     "Los Angeles",
+     "Los Angeles, United States"
+    ],
+    "port_of_discharge": [
+     "Chennai",
+     "Chennai, India"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "40,515.60"
+    ],
+    "freight_charge": [
+     "1,620.62"
+    ],
+    "insurance": [
+     "185.40"
+    ],
+    "total_amount": [
+     "42,321.62"
+    ],
+    "gross_weight_kg": [
+     "2280"
+    ]
+   },
+   "item_amounts": [
+    "844.00",
+    "153.60",
+    "1,173.00",
+    "20,060.00",
+    "7,130.00",
+    "10,935.00",
+    "220.00"
+   ]
+  },
+  {
+   "id": "freight-validation-036",
+   "seed": 36,
+   "layout": "compact",
+   "noise": "light",
+   "image_sha256": "5dc89c7a5eb3cb48c3b22be021ef49d67f2f3659219b431ce6e6ba06e797e3f3",
+   "truth": {
+    "invoice_number": [
+     "EX202664827"
+    ],
+    "invoice_date": [
+     "2026-04-05"
+    ],
+    "bill_of_lading_number": [
+     "PWSK39206918"
+    ],
+    "container_number": [
+     "LZGU9099590"
+    ],
+    "port_of_loading": [
+     "Chennai",
+     "Chennai, India"
+    ],
+    "port_of_discharge": [
+     "Hamburg",
+     "Hamburg, Germany"
+    ],
+    "incoterm": [
+     "CIP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "38,842.80"
+    ],
+    "freight_charge": [
+     "1,165.28"
+    ],
+    "insurance": [
+     "176.04"
+    ],
+    "total_amount": [
+     "40,184.12"
+    ],
+    "gross_weight_kg": [
+     "3650"
+    ]
+   },
+   "item_amounts": [
+    "2,887.20",
+    "902.40",
+    "29,040.00",
+    "6,013.20"
+   ]
+  },
+  {
+   "id": "freight-validation-037",
+   "seed": 37,
+   "layout": "banded",
+   "noise": "heavy",
+   "image_sha256": "c4a1fbc57da1cfe3cb98ef89e64d0ac2cb279c0a4935830cac3216df73b31172",
+   "truth": {
+    "invoice_number": [
+     "CI-202603078"
+    ],
+    "invoice_date": [
+     "2026-02-02"
+    ],
+    "bill_of_lading_number": [
+     "AAUQ57227595"
+    ],
+    "container_number": [
+     "FAXU0141601"
+    ],
+    "port_of_loading": [
+     "Jebel Ali",
+     "Jebel Ali (AEJEA)"
+    ],
+    "port_of_discharge": [
+     "Santos",
+     "Santos (BRSSZ)"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "29,868.80"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "29,868.80"
+    ],
+    "gross_weight_kg": [
+     "3191"
+    ]
+   },
+   "item_amounts": [
+    "112.00",
+    "4,147.20",
+    "135.20",
+    "14,124.00",
+    "3,960.00",
+    "2,510.40",
+    "4,880.00"
+   ]
+  },
+  {
+   "id": "freight-validation-038",
+   "seed": 38,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "93ef0a2493418618310253ecd890b13045eb9b035f547f0a785d67c3ab60fbcd",
+   "truth": {
+    "invoice_number": [
+     "INV-202515367"
+    ],
+    "invoice_date": [
+     "2025-03-16"
+    ],
+    "bill_of_lading_number": [
+     "PDID49355377"
+    ],
+    "container_number": [
+     "LONU5120968"
+    ],
+    "port_of_loading": [
+     "Durban",
+     "Durban (ZADUR)"
+    ],
+    "port_of_discharge": [
+     "Busan",
+     "Busan (KRPUS)"
+    ],
+    "incoterm": [
+     "FOB"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "64,953.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "64,953.00"
+    ],
+    "gross_weight_kg": [
+     "3398"
+    ]
+   },
+   "item_amounts": [
+    "5,150.00",
+    "28,095.00",
+    "16,248.00",
+    "376.00",
+    "408.00",
+    "14,676.00"
+   ]
+  },
+  {
+   "id": "freight-validation-039",
+   "seed": 39,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "905c0e7fd4e2e3e453f73fc84ff5234efbf98493685f1ff9f09213281d479d9d",
+   "truth": {
+    "invoice_number": [
+     "202550786"
+    ],
+    "invoice_date": [
+     "2025-11-14"
+    ],
+    "bill_of_lading_number": [
+     "TPTY57117592"
+    ],
+    "container_number": [
+     "EQNU0741573"
+    ],
+    "port_of_loading": [
+     "Piraeus",
+     "Piraeus, Greece"
+    ],
+    "port_of_discharge": [
+     "Port Klang",
+     "Port Klang, Malaysia"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "93,708.10"
+    ],
+    "freight_charge": [
+     "2,248.99"
+    ],
+    "insurance": [
+     "422.21"
+    ],
+    "total_amount": [
+     "96,379.30"
+    ],
+    "gross_weight_kg": [
+     "5178"
+    ]
+   },
+   "item_amounts": [
+    "416.00",
+    "333.60",
+    "632.00",
+    "3,588.00",
+    "28,584.00",
+    "54,555.00",
+    "5,599.50"
+   ]
+  },
+  {
+   "id": "freight-validation-040",
+   "seed": 40,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "862b82af126a62355305c4a4f40556e1d920878a94bc01a63964ed05cccacf65",
+   "truth": {
+    "invoice_number": [
+     "INV-202553397"
+    ],
+    "invoice_date": [
+     "2025-05-09"
+    ],
+    "bill_of_lading_number": [
+     "KEZQ52381076"
+    ],
+    "container_number": [
+     "HXEU3252746"
+    ],
+    "port_of_loading": [
+     "Yokohama",
+     "Yokohama, Japan"
+    ],
+    "port_of_discharge": [
+     "Savannah",
+     "Savannah, United States"
+    ],
+    "incoterm": [
+     "DAP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "44,209.00"
+    ],
+    "freight_charge": [
+     "3,271.47"
+    ],
+    "insurance": [],
+    "total_amount": [
+     "47,480.47"
+    ],
+    "gross_weight_kg": [
+     "1289"
+    ]
+   },
+   "item_amounts": [
+    "40,854.00",
+    "3,355.00"
+   ]
+  },
+  {
+   "id": "freight-validation-041",
+   "seed": 41,
+   "layout": "compact",
+   "noise": "heavy",
+   "image_sha256": "959cad2ae6ab9f75a98a6084fdb33d20c1d6be2d85c72218012c70ddae914bd3",
+   "truth": {
+    "invoice_number": [
+     "CI-202572777"
+    ],
+    "invoice_date": [
+     "2025-08-10"
+    ],
+    "bill_of_lading_number": [
+     "JXGC12488103"
+    ],
+    "container_number": [
+     "DEWU9445851"
+    ],
+    "port_of_loading": [
+     "Ningbo",
+     "Ningbo (CNNGB)"
+    ],
+    "port_of_discharge": [
+     "Chennai",
+     "Chennai (INMAA)"
+    ],
+    "incoterm": [
+     "EXW"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "3,907.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "3,907.00"
+    ],
+    "gross_weight_kg": [
+     "1584"
+    ]
+   },
+   "item_amounts": [
+    "526.00",
+    "663.00",
+    "2,718.00"
+   ]
+  },
+  {
+   "id": "freight-validation-042",
+   "seed": 42,
+   "layout": "banded",
+   "noise": "light",
+   "image_sha256": "3348d22024dca5e70b294942a5f2e7a49c5972fd00f420a3ac391bd3f134df94",
+   "truth": {
+    "invoice_number": [
+     "INV-202647053"
+    ],
+    "invoice_date": [
+     "2026-06-24"
+    ],
+    "bill_of_lading_number": [
+     "IEGY91030736"
+    ],
+    "container_number": [
+     "ZBXU4817410"
+    ],
+    "port_of_loading": [
+     "Durban",
+     "Durban (ZADUR)"
+    ],
+    "port_of_discharge": [
+     "Felixstowe",
+     "Felixstowe (GBFXT)"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "45,481.40"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "45,481.40"
+    ],
+    "gross_weight_kg": [
+     "4231"
+    ]
+   },
+   "item_amounts": [
+    "13,460.00",
+    "387.00",
+    "339.60",
+    "22,032.00",
+    "8,472.00",
+    "790.80"
+   ]
+  },
+  {
+   "id": "freight-validation-043",
+   "seed": 43,
+   "layout": "banded",
+   "noise": "heavy",
+   "image_sha256": "5f37b4ebe59716f068ec86c54268ad69e4f1c8c7c0a70dbbba828e303a4610c9",
+   "truth": {
+    "invoice_number": [
+     "INV-202576596"
+    ],
+    "invoice_date": [
+     "2025-10-24"
+    ],
+    "bill_of_lading_number": [
+     "BFBF97208159"
+    ],
+    "container_number": [
+     "DTOU8251098"
+    ],
+    "port_of_loading": [
+     "Hamburg",
+     "Hamburg (DEHAM)"
+    ],
+    "port_of_discharge": [
+     "Nhava Sheva",
+     "Nhava Sheva (INNSA)"
+    ],
+    "incoterm": [
+     "CIP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "10,778.40"
+    ],
+    "freight_charge": [
+     "743.71"
+    ],
+    "insurance": [
+     "50.70"
+    ],
+    "total_amount": [
+     "11,572.81"
+    ],
+    "gross_weight_kg": [
+     "1349"
+    ]
+   },
+   "item_amounts": [
+    "259.00",
+    "6,815.20",
+    "1,951.20",
+    "396.00",
+    "562.00",
+    "795.00"
+   ]
+  },
+  {
+   "id": "freight-validation-044",
+   "seed": 44,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "3326d665fd7aa62f3f81b0325ca76f0b2aaaea31fc452ebdf2a1ff5f20bb6778",
+   "truth": {
+    "invoice_number": [
+     "EX202562405"
+    ],
+    "invoice_date": [
+     "2025-05-19"
+    ],
+    "bill_of_lading_number": [
+     "KDUJ35312546"
+    ],
+    "container_number": [
+     "IXHU8142825"
+    ],
+    "port_of_loading": [
+     "Busan",
+     "Busan, South Korea"
+    ],
+    "port_of_discharge": [
+     "Sydney",
+     "Sydney, Australia"
+    ],
+    "incoterm": [
+     "FCA"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "28,355.60"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "28,355.60"
+    ],
+    "gross_weight_kg": [
+     "5279"
+    ]
+   },
+   "item_amounts": [
+    "8,490.00",
+    "7,728.00",
+    "1,180.80",
+    "1,850.00",
+    "1,866.00",
+    "7,240.80"
+   ]
+  },
+  {
+   "id": "freight-validation-045",
+   "seed": 45,
+   "layout": "classic",
+   "noise": "light",
+   "image_sha256": "60f92b388f40028d7e7a1aec4642d37b8e198c9706f969d56297dc21b9a6494d",
+   "truth": {
+    "invoice_number": [
+     "202646733"
+    ],
+    "invoice_date": [
+     "2026-02-08"
+    ],
+    "bill_of_lading_number": [
+     "TNEW22583530"
+    ],
+    "container_number": [
+     "CAYU3444639"
+    ],
+    "port_of_loading": [
+     "Port Klang",
+     "Port Klang, Malaysia"
+    ],
+    "port_of_discharge": [
+     "Busan",
+     "Busan, South Korea"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "72,919.50"
+    ],
+    "freight_charge": [
+     "1,750.07"
+    ],
+    "insurance": [
+     "328.55"
+    ],
+    "total_amount": [
+     "74,998.12"
+    ],
+    "gross_weight_kg": [
+     "1074"
+    ]
+   },
+   "item_amounts": [
+    "71,190.00",
+    "1,729.50"
+   ]
+  },
+  {
+   "id": "freight-validation-046",
+   "seed": 46,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "970354b881ed7942ad399c919178f0972d39e98706b652ff4d5c1053ffe9f6b6",
+   "truth": {
+    "invoice_number": [
+     "INV-202660239"
+    ],
+    "invoice_date": [
+     "2026-02-17"
+    ],
+    "bill_of_lading_number": [
+     "MWPL93125292"
+    ],
+    "container_number": [
+     "NHKU5311798"
+    ],
+    "port_of_loading": [
+     "Antwerp",
+     "Antwerp (BEANR)"
+    ],
+    "port_of_discharge": [
+     "Ningbo",
+     "Ningbo (CNNGB)"
+    ],
+    "incoterm": [
+     "EXW"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "897.50"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "897.50"
+    ],
+    "gross_weight_kg": [
+     "1036"
+    ]
+   },
+   "item_amounts": [
+    "846.00",
+    "51.50"
+   ]
+  },
+  {
+   "id": "freight-validation-047",
+   "seed": 47,
+   "layout": "classic",
+   "noise": "heavy",
+   "image_sha256": "14392dfb4b8a54d904fa16a229bf527c697bcfb212d8fcbc6767b348cc4d4a24",
+   "truth": {
+    "invoice_number": [
+     "INV-202616450"
+    ],
+    "invoice_date": [
+     "2026-11-04"
+    ],
+    "bill_of_lading_number": [
+     "KRSY23146233"
+    ],
+    "container_number": [
+     "SMQU5663655"
+    ],
+    "port_of_loading": [
+     "Shanghai",
+     "Shanghai, China"
+    ],
+    "port_of_discharge": [
+     "Antwerp",
+     "Antwerp, Belgium"
+    ],
+    "incoterm": [
+     "EXW"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "23,304.00"
+    ],
+    "freight_charge": [],
+    "insurance": [],
+    "total_amount": [
+     "23,304.00"
+    ],
+    "gross_weight_kg": [
+     "3680"
+    ]
+   },
+   "item_amounts": [
+    "7,590.00",
+    "1,046.00",
+    "2,090.00",
+    "8,874.00",
+    "3,704.00"
+   ]
+  },
+  {
+   "id": "freight-validation-048",
+   "seed": 48,
+   "layout": "classic",
+   "noise": "medium",
+   "image_sha256": "f63480a2527fce4dd91b4278c7a44888697e2cc59b34152f7aee2c3e9d390e1e",
+   "truth": {
+    "invoice_number": [
+     "CI-202607419"
+    ],
+    "invoice_date": [
+     "2026-04-22"
+    ],
+    "bill_of_lading_number": [
+     "ACNC49158364"
+    ],
+    "container_number": [
+     "WKDU8825043"
+    ],
+    "port_of_loading": [
+     "Los Angeles",
+     "Los Angeles, United States"
+    ],
+    "port_of_discharge": [
+     "Chennai",
+     "Chennai, India"
+    ],
+    "incoterm": [
+     "CIP"
+    ],
+    "currency": [
+     "USD"
+    ],
+    "subtotal": [
+     "34,266.60"
+    ],
+    "freight_charge": [
+     "2,330.13"
+    ],
+    "insurance": [
+     "161.03"
+    ],
+    "total_amount": [
+     "36,757.76"
+    ],
+    "gross_weight_kg": [
+     "2546"
+    ]
+   },
+   "item_amounts": [
+    "31,566.00",
+    "549.00",
+    "2,151.60"
+   ]
+  },
+  {
+   "id": "freight-validation-049",
+   "seed": 49,
+   "layout": "banded",
+   "noise": "medium",
+   "image_sha256": "070c8c891d3b78a04b8106d6ec220cb21c79a37e9af34574de4bd61c6c3ac15c",
+   "truth": {
+    "invoice_number": [
+     "INV-202586673"
+    ],
+    "invoice_date": [
+     "2025-02-19"
+    ],
+    "bill_of_lading_number": [
+     "NXMK83051277"
+    ],
+    "container_number": [
+     "UYCU5905889"
+    ],
+    "port_of_loading": [
+     "Antwerp",
+     "Antwerp, Belgium"
+    ],
+    "port_of_discharge": [
+     "Shanghai",
+     "Shanghai, China"
+    ],
+    "incoterm": [
+     "CIF"
+    ],
+    "currency": [
+     "EUR"
+    ],
+    "subtotal": [
+     "5,590.00"
+    ],
+    "freight_charge": [
+     "313.04"
+    ],
+    "insurance": [
+     "25.97"
+    ],
+    "total_amount": [
+     "5,929.01"
+    ],
+    "gross_weight_kg": [
+     "2440"
+    ]
+   },
+   "item_amounts": [
+    "1,434.00",
+    "1,696.00",
+    "2,460.00"
+   ]
+  }
+ ]
+}

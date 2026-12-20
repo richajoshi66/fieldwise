@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1724307e7d508f7ab7b34d5b25c6012283a94b85fe23aad1ac2c01281d4cce49",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:42:23+00:00",
+  "latency_ms": 4839.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 542,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"6.15\",\n      \"amount\": \"6,150.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"93.65\",\n      \"amount\": \"28,095.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"135.40\",\n      \"amount\": \"16,248.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"4.70\",\n      \"amount\": \"376.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"1.36\",\n      \"amount\": \"408.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"61.15\",\n      \"amount\": \"14,676.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202515367\",\n  \"invoice_date\": \"16 March 2025\",\n  \"bill_of_lading_number\": \"PDID49355377\",\n  \"container_number\": \"LONUS120968\",\n  \"port_of_loading\": \"Durban (ZADUR)\",\n  \"port_of_discharge\": \"Busan (KRPUS)\",\n  \"incoterm\": \"FOB Durban\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"64,953.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"64,953.00\",\n  \"gross_weight_kg\": \"3,398 kg\"\n}"
+}

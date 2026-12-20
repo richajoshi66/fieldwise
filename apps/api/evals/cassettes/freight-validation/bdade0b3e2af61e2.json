@@ -1,0 +1,15 @@
+{
+  "request_sha256": "bdade0b3e2af61e2a70b68c30a4ff4bd8afea2c6a14fe964cd19535205696b5f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:14+00:00",
+  "latency_ms": 1916.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 502,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"43.66\",\n      \"amount\": \"26,196.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"100.79\",\n      \"amount\": \"60,474.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"4.82\",\n      \"amount\": \"482.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.86\",\n      \"amount\": \"243.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"60.20\",\n      \"amount\": \"72,240.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202589472\",\n  \"invoice_date\": \"November 24, 2025\",\n  \"bill_of_lading_number\": \"CJNC77923574\",\n  \"container_number\": \"ANLU5994730\",\n  \"port_of_loading\": \"Sydney (AUSYD)\",\n  \"port_of_discharge\": \"Busan (KRPUS)\",\n  \"incoterm\": \"CFR Busan\",\n  \"currency\": \"AUD\",\n  \"subtotal\": \"159,635.00\",\n  \"freight_charge\": \"4,629.42\",\n  \"insurance\": null,\n  \"total_amount\": \"164,264.42\",\n  \"gross_weight_kg\": \"7,340\"\n}"
+}

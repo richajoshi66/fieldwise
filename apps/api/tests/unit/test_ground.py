@@ -4,7 +4,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from fieldwise.pipeline.ground import amounts_in, ground_amount
+from fieldwise.pipeline.ground import amounts_in, ground_amount, page_has_amounts
 from fieldwise.pipeline.page import Box, OcrLine
 
 FULL = Box(0.0, 0.0, 1.0, 1.0)
@@ -77,3 +77,9 @@ def test_a_box_from_ocr_points_never_leaves_the_page(
 
     assert 0.0 <= box.x0 <= box.x1 <= 1.0
     assert 0.0 <= box.y0 <= box.y1 <= 1.0
+
+
+def test_a_page_with_no_amounts_is_unreadable() -> None:
+    assert not page_has_amounts([line("TOTAL"), line("thank you")])
+    assert page_has_amounts([line("TOTAL"), line("20.000")])
+    assert not page_has_amounts([])

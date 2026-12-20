@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ab6f8106d2267e41d496d708dd0bba539f0452b9441d236548e4752bd5355001",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:26+00:00",
+  "latency_ms": 1821.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 430,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"3,976\",\n      \"amount\": \"3,976,000\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"948\",\n      \"amount\": \"948,000\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"579\",\n      \"amount\": \"57,900\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"184\",\n      \"amount\": \"22,080\"\n    }\n  ],\n  \"invoice_number\": \"202627511\",\n  \"invoice_date\": \"February 22, 2026\",\n  \"bill_of_lading_number\": \"JGVH47739933\",\n  \"container_number\": \"ZBGV7432310\",\n  \"port_of_loading\": \"Yokohama, Japan\",\n  \"port_of_discharge\": \"Santos, Brazil\",\n  \"incoterm\": \"FCA Yokohama\",\n  \"currency\": \"JPY\",\n  \"subtotal\": \"5,004,580\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"5,004,580\",\n  \"gross_weight_kg\": \"2,124kg\"\n}"
+}

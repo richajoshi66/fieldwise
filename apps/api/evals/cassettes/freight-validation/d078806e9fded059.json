@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d078806e9fded059b305ce28d7d189be1c7573fc21877d0d61741c6ce8e35f21",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:32:58+00:00",
+  "latency_ms": 4068.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 563,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"7.09\",\n      \"amount\": \"3,545.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"12.90\",\n      \"amount\": \"1,935.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"5.14\",\n      \"amount\": \"5,140.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"59.07\",\n      \"amount\": \"29,535.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"13.04\",\n      \"amount\": \"1,956.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"11.02\",\n      \"amount\": \"11,020.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202612226\",\n  \"invoice_date\": \"09-Nov-2026\",\n  \"bill_of_lading_number\": \"UGRP99678004\",\n  \"container_number\": \"TPKU 255759 0\",\n  \"port_of_loading\": \"Ningbo, China\",\n  \"port_of_discharge\": \"Busan, South Korea\",\n  \"incoterm\": \"CPT Busan\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"53,131.00\",\n  \"freight_charge\": \"4,091.09\",\n  \"insurance\": null,\n  \"total_amount\": \"57,222.09\",\n  \"gross_weight_kg\": \"5,385\"\n}"
+}

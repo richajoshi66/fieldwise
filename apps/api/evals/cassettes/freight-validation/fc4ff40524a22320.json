@@ -1,0 +1,15 @@
+{
+  "request_sha256": "fc4ff40524a22320901dc7113858c8165c1e800b3dc6afdf21a798b773b72127",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:09+00:00",
+  "latency_ms": 2794.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 330,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"72.61\",\n      \"amount\": \"14,522.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"133.64\",\n      \"amount\": \"13,364.00\"\n    }\n  ],\n  \"invoice_number\": \"202629405\",\n  \"invoice_date\": \"2026-01-11\",\n  \"bill_of_lading_number\": \"EZTV58557637\",\n  \"container_number\": \"NZCU3646742\",\n  \"port_of_loading\": \"Shanghai, China\",\n  \"port_of_discharge\": \"Melbourne, Australia\",\n  \"incoterm\": \"CFR Melbourne\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"27,886.00\",\n  \"freight_charge\": \"1,087.55\",\n  \"insurance\": null,\n  \"total_amount\": \"28,973.55\",\n  \"gross_weight_kg\": \"1,169 kg\"\n}"
+}

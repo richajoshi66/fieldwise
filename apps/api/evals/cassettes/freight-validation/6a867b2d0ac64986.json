@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6a867b2d0ac6498663e9408a504c8014d919973e9d0ef5188de766d2f6e5ee2d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:30+00:00",
+  "latency_ms": 5410.9,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 326,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"7.48\",\n      \"amount\": \"1,496.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"6.95\",\n      \"amount\": \"556.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202502203\",\n  \"invoice_date\": \"2025-02-06\",\n  \"bill_of_lading_number\": \"GDRO87725121\",\n  \"container_number\": \"YMOU090200-0\",\n  \"port_of_loading\": \"Jebel Ali, United Arab Emirates\",\n  \"port_of_discharge\": \"Hamburg, Germany\",\n  \"incoterm\": \"CIF Hamburg\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"2,052.00\",\n  \"freight_charge\": \"82.08\",\n  \"insurance\": \"9.39\",\n  \"total_amount\": \"2,143.47\",\n  \"gross_weight_kg\": \"1,411\"\n}"
+}

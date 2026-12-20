@@ -1,0 +1,15 @@
+{
+  "request_sha256": "545b8bfe1e6f0e40d84d7281cda8176da9506520401d6ce5307716c1361ac6f3",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:41:50+00:00",
+  "latency_ms": 1744.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 611,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"127.79\",\n      \"amount\": \"19,168.50\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"4.65\",\n      \"amount\": \"697.50\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"3.07\",\n      \"amount\": \"921.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"10.22\",\n      \"amount\": \"10,220.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1.86\",\n      \"amount\": \"1,860.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"80.95\",\n      \"amount\": \"19,428.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"30.75\",\n      \"amount\": \"6,150.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202546383\",\n  \"invoice_date\": \"07-Jul-2025\",\n  \"bill_of_lading_number\": \"DUKY98382789\",\n  \"container_number\": \"RMMU1944432\",\n  \"port_of_loading\": \"Savannah (USSAV)\",\n  \"port_of_discharge\": \"Genoa (ITGOA)\",\n  \"incoterm\": \"FOB Savannah\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"58,445.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"58,445.00\",\n  \"gross_weight_kg\": \"5,210 kg\"\n}"
+}

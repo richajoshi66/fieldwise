@@ -1,0 +1,15 @@
+{
+  "request_sha256": "11796c34c8b33848a8597b6099689404f84a5734ddda02c5493c07cf277664b5",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:43:15+00:00",
+  "latency_ms": 3314.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 491,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"7.59\",\n      \"amount\": \"7,590.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"20.92\",\n      \"amount\": \"1,046.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"4.00\",\n      \"amount\": \"2,000.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminum\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"73.95\",\n      \"amount\": \"8,874.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"9.26\",\n      \"amount\": \"3,704.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202616450\",\n  \"invoice_date\": \"4 November 2026\",\n  \"bill_of_lading_number\": \"KRSY23148233\",\n  \"container_number\": \"SMOU5663655\",\n  \"port_of_loading\": \"Shanghai, China\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"EXW Shanghai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"23,304.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"23,304.00\",\n  \"gross_weight_kg\": \"3,680 kg\"\n}"
+}

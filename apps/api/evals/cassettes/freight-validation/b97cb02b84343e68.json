@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b97cb02b84343e6873e7bea74394cc27967287de439b2dd15dfe78e1f0786660",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:38:07+00:00",
+  "latency_ms": 4715.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 319,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"4,23\",\n      \"amount\": \"846,00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"1,03\",\n      \"amount\": \"51,50\"\n    }\n  ],\n  \"invoice_number\": \"INV-202660239\",\n  \"invoice_date\": \"February 17, 2026\",\n  \"bill_of_lading_number\": \"MWPL93125292\",\n  \"container_number\": \"NHKU5311798\",\n  \"port_of_loading\": \"Antwerp (BEANR)\",\n  \"port_of_discharge\": \"Ningbo (CNNGB)\",\n  \"incoterm\": \"EXW Antwerp\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"897,50\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"897,50\",\n  \"gross_weight_kg\": \"1.036 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b4a6e600f0e52cb563232a16d1dc9cf361353b50e43a23ea3c0a7cd23fb9f348",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:37:02+00:00",
+  "latency_ms": 5853.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 610,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"2.11\",\n      \"amount\": \"844.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"1.92\",\n      \"amount\": \"153.60\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"3.91\",\n      \"amount\": \"1,173.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"20.00\",\n      \"amount\": \"20,000.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"35.65\",\n      \"amount\": \"7,130.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"36.45\",\n      \"amount\": \"10,935.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.40\",\n      \"amount\": \"220.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202642332\",\n  \"invoice_date\": \"March 24, 2026\",\n  \"bill_of_lading_number\": \"SCVE93061366\",\n  \"container_number\": \"BMU6236470\",\n  \"port_of_loading\": \"Los Angeles, United States\",\n  \"port_of_discharge\": \"Chennai, India\",\n  \"incoterm\": \"CIF Chennai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"40,515.60\",\n  \"freight_charge\": \"1,620.62\",\n  \"insurance\": \"185.40\",\n  \"total_amount\": \"42,321.62\",\n  \"gross_weight_kg\": \"2,280 kg\"\n}"
+}

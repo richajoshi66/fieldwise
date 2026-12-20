@@ -6,6 +6,9 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
+- Synthetic freight-invoice pack (`evals/freight/`): a seeded generator, three layouts, three scan strengths, look-alike references, and 100 committed images pinned by a manifest. Commercial-invoice schema, prompt `freight_invoice_v1`, ISO 6346 check digits, invoice validators (sums, charges, Incoterms, currency, date), and grounding of codes, dates and names. Validation recorded; the test split waits for API quota.
+- Confidence signal `absent_on_unreadable_page`: an empty field on a page where independent OCR read no amount. Chosen on degraded validation after a label-keyword signal caught none of the misses.
+- Per-field calibration: a model with one offset per field, kept only when grouped cross-validation on validation prefers it. Reports now show the comparison and a per-field breakdown at the highest reachable target.
 - Degraded variant of CORD (`--variant mild`: half resolution, greyscale, blur, JPEG quality 20) so the extractor makes real misreadings; recordings, OCR, results and a risk-coverage chart for it. Confidence on this variant catches 80 of 99 test errors by reviewing 21% of fields.
 - 95% and 98% accuracy targets alongside 99% and 99.5%.
 - Field confidence: grounding of amounts in independent OCR (RapidOCR, outputs committed), receipt arithmetic validators with a rounding tolerance, a sampled second reading for agreement, and a logistic-regression confidence model fitted on CORD validation and stored as versioned JSON.
@@ -18,3 +21,7 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 - One error envelope for every failure, a correlation id on every request, structured JSON logs.
 - Architecture rules checked from source, with a canary for every rule.
 - Pull-request workflow: lint, format, strict types, architecture rules, tests with a 90% branch-coverage floor, dependency audit, secret scan.
+
+### Changed
+
+- Confidence models store named weights, so a model can carry per-field offsets; the CORD models were refitted.

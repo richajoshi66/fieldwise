@@ -1,0 +1,15 @@
+{
+  "request_sha256": "205bb2910b1927f855347740cd7c6379cd00dd6f398869a6c563a103d3442fea",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:43:05+00:00",
+  "latency_ms": 4501.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 335,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"71.19\",\n      \"amount\": \"71,190.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"34.59\",\n      \"amount\": \"1,729.50\"\n    }\n  ],\n  \"invoice_number\": \"202646733\",\n  \"invoice_date\": \"2026-02-08\",\n  \"bill_of_lading_number\": \"TNEW22583530\",\n  \"container_number\": \"CAYU3444639\",\n  \"port_of_loading\": \"Port Klang, Malaysia\",\n  \"port_of_discharge\": \"Busan, South Korea\",\n  \"incoterm\": \"CIF Busan\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"72,919.50\",\n  \"freight_charge\": \"1,750.07\",\n  \"insurance\": \"328.55\",\n  \"total_amount\": \"74,998.12\",\n  \"gross_weight_kg\": \"1,074 kg\"\n}"
+}

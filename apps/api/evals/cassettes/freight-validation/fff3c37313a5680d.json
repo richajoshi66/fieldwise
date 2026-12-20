@@ -1,0 +1,15 @@
+{
+  "request_sha256": "fff3c37313a5680d8b0defe16cdbf4a51124af147ed4379197ae9436d43ae928",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:37:30+00:00",
+  "latency_ms": 3814.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 336,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"68.00\",\n      \"amount\": \"40,800.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"6.71\",\n      \"amount\": \"3,355.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202553397\",\n  \"invoice_date\": \"09-May-2025\",\n  \"bill_of_lading_number\": \"KEZ052381076\",\n  \"container_number\": \"HXEU3252748\",\n  \"port_of_loading\": \"Yokohama, Japan\",\n  \"port_of_discharge\": \"Savannah, United States\",\n  \"incoterm\": \"DAP Savannah\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"44,209.00\",\n  \"freight_charge\": \"3,271.47\",\n  \"insurance\": null,\n  \"total_amount\": \"47,480.47\",\n  \"gross_weight_kg\": \"1,200 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ded7c7ab1ec4fc12eaf3a365b2987b7c462cd8e4ce0588fcb84215202925e786",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:52+00:00",
+  "latency_ms": 3796.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 620,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"86.35\",\n      \"amount\": \"12,952.50\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"2.80\",\n      \"amount\": \"280.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"7.14\",\n      \"amount\": \"8,568.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"2.34\",\n      \"amount\": \"2,808.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"182.01\",\n      \"amount\": \"54,603.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"2.71\",\n      \"amount\": \"650.40\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"1.65\",\n      \"amount\": \"1,980.00\"\n    }\n  ],\n  \"invoice_number\": \"202690561\",\n  \"invoice_date\": \"09-Aug-2026\",\n  \"bill_of_lading_number\": \"UKUD84387002\",\n  \"container_number\": \"OVXU 464938 4\",\n  \"port_of_loading\": \"Port Klang (MYPKG)\",\n  \"port_of_discharge\": \"Nhava Sheva (INNSA)\",\n  \"incoterm\": \"CFR Nhava Sheva\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"81,847.90\",\n  \"freight_charge\": \"3,437.61\",\n  \"insurance\": null,\n  \"total_amount\": \"85,285.51\",\n  \"gross_weight_kg\": \"10,836 KG\"\n}"
+}

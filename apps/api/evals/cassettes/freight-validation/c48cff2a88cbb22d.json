@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c48cff2a88cbb22dd98fa0191f455b0065b7e0802128dfffa88720343046308e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:37:11+00:00",
+  "latency_ms": 2617.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 604,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"1.12\",\n      \"amount\": \"112.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"51.84\",\n      \"amount\": \"4,147.20\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"1.69\",\n      \"amount\": \"135.20\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminum\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"94.16\",\n      \"amount\": \"14,124.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"6.60\",\n      \"amount\": \"3,960.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"10.46\",\n      \"amount\": \"2,510.40\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"9.76\",\n      \"amount\": \"4,880.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202603078\",\n  \"invoice_date\": \"2026-02-02\",\n  \"bill_of_lading_number\": \"AAUO57227506\",\n  \"container_number\": \"FAXU014160 1\",\n  \"port_of_loading\": \"Jebel Ali (AEJEA)\",\n  \"port_of_discharge\": \"Santos (BRSSZ)\",\n  \"incoterm\": \"FCA Jebel Ali\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"29,868.80\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"29,868.80\",\n  \"gross_weight_kg\": \"3,191 KG\"\n}"
+}

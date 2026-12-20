@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6f4602c7f4d6e89cd6201db353c79acf3771e6c8080917051c46ffb42c4e52f9",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:44:02+00:00",
+  "latency_ms": 4774.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 374,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"16.77\",\n      \"amount\": \"3,354.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"75.00\",\n      \"amount\": \"30,000.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"18.96\",\n      \"amount\": \"1,896.00\"\n    }\n  ],\n  \"invoice_number\": \"202639741\",\n  \"invoice_date\": \"2026-07-04\",\n  \"bill_of_lading_number\": \"YXHX45343617\",\n  \"container_number\": \"FOLU8398814\",\n  \"port_of_loading\": \"Santos, Brazil\",\n  \"port_of_discharge\": \"Melbourne, Australia\",\n  \"incoterm\": \"FOB Santos\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"35,250.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"35,250.00\",\n  \"gross_weight_kg\": \"2,210 kg\"\n}"
+}

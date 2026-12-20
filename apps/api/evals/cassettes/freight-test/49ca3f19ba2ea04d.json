@@ -1,0 +1,15 @@
+{
+  "request_sha256": "49ca3f19ba2ea04dce78fbf3fa5245b7646221a2274f00ac85e9545fbe5be9e7",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:43:45+00:00",
+  "latency_ms": 5309.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 336,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"3.22\",\n      \"amount\": \"322.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"130.55\",\n      \"amount\": \"26,110.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202645926\",\n  \"invoice_date\": \"05-Sep-2026\",\n  \"bill_of_lading_number\": \"JMBP93052882\",\n  \"container_number\": \"ADWU1990026\",\n  \"port_of_loading\": \"Shanghai, China\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"CIF Antwerp\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"26,432.00\",\n  \"freight_charge\": \"1,797.38\",\n  \"insurance\": \"124.21\",\n  \"total_amount\": \"28,353.59\",\n  \"gross_weight_kg\": \"1,283 kg\"\n}"
+}

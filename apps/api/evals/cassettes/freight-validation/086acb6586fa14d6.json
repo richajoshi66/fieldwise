@@ -1,0 +1,15 @@
+{
+  "request_sha256": "086acb6586fa14d611b92aaf88a1005c0eac27676e4d720df17c24c5b497a857",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:39+00:00",
+  "latency_ms": 3150.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 332,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"6.38\",\n      \"amount\": \"3,190.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"51.74\",\n      \"amount\": \"4,139.20\"\n    }\n  ],\n  \"invoice_number\": \"EX202500953\",\n  \"invoice_date\": \"2025-08-12\",\n  \"bill_of_lading_number\": \"XYNT97082634\",\n  \"container_number\": \"AEXU 857220 8\",\n  \"port_of_loading\": \"Genoa, Italy\",\n  \"port_of_discharge\": \"Busan, South Korea\",\n  \"incoterm\": \"CFR Busan\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"7,329.20\",\n  \"freight_charge\": \"513.04\",\n  \"insurance\": null,\n  \"total_amount\": \"7,842.24\",\n  \"gross_weight_kg\": \"2,331 KG\"\n}"
+}

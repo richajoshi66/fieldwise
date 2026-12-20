@@ -1,0 +1,15 @@
+{
+  "request_sha256": "5c04e202c9d96973b0e035f61b4e638c4ef273158bfcb9345c82001b74f8a0b2",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:33:48+00:00",
+  "latency_ms": 3682.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 440,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"9.62\",\n      \"amount\": \"3,848.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"20.26\",\n      \"amount\": \"6,078.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"10.81\",\n      \"amount\": \"6,486.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"3.18\",\n      \"amount\": \"318.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202593603\",\n  \"invoice_date\": \"23.03.2025\",\n  \"bill_of_lading_number\": \"YSBJ63011090\",\n  \"container_number\": \"ELDU0376297\",\n  \"port_of_loading\": \"Singapore (SGSIN)\",\n  \"port_of_discharge\": \"Savannah (USSAV)\",\n  \"incoterm\": \"DAP Savannah\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"16,730.00\",\n  \"freight_charge\": \"1,003.80\",\n  \"insurance\": null,\n  \"total_amount\": \"17,733.80\",\n  \"gross_weight_kg\": \"3,154 kg\"\n}"
+}

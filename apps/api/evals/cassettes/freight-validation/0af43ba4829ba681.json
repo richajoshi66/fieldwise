@@ -1,0 +1,15 @@
+{
+  "request_sha256": "0af43ba4829ba68153be8a56a411b0aa02f3244d83e71e30e8073550448fa7e6",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:34:43+00:00",
+  "latency_ms": 4864.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 604,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"5.66\",\n      \"amount\": \"1,132.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"6.30\",\n      \"amount\": \"1,260.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"7.90\",\n      \"amount\": \"395.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"72.22\",\n      \"amount\": \"8,666.40\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"74.27\",\n      \"amount\": \"29,708.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"4.48\",\n      \"amount\": \"896.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"2.44\",\n      \"amount\": \"585.60\"\n    }\n  ],\n  \"invoice_number\": \"INV-202652497\",\n  \"invoice_date\": \"2026-03-11\",\n  \"bill_of_lading_number\": \"RKTR66215781\",\n  \"container_number\": \"PTMU5674362\",\n  \"port_of_loading\": \"Melbourne (AUMEL)\",\n  \"port_of_discharge\": \"Port Klang (MYPKG)\",\n  \"incoterm\": \"DAP Port Klang\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"42,643.00\",\n  \"freight_charge\": \"895.50\",\n  \"insurance\": null,\n  \"total_amount\": \"43,538.50\",\n  \"gross_weight_kg\": \"2,223 kg\"\n}"
+}

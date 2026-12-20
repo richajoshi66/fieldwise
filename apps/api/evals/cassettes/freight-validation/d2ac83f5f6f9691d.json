@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d2ac83f5f6f9691d54891ca3f31ec75c76faf2e57834b8a781821072701f07fe",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:35:50+00:00",
+  "latency_ms": 5700.1,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 508,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"2.87\",\n      \"amount\": \"229.60\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"24.40\",\n      \"amount\": \"24,400.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"19.60\",\n      \"amount\": \"4,704.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"10.42\",\n      \"amount\": \"4,168.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"4.20\",\n      \"amount\": \"4,200.00\"\n    }\n  ],\n  \"invoice_number\": \"202575103\",\n  \"invoice_date\": \"14-Nov-2025\",\n  \"bill_of_lading_number\": \"GXLS73628118\",\n  \"container_number\": \"WPSU 829938 0\",\n  \"port_of_loading\": \"Nhava Sheva (INNSA)\",\n  \"port_of_discharge\": \"Antwerp (BEANR)\",\n  \"incoterm\": \"CIF Antwerp\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"37,701.60\",\n  \"freight_charge\": \"1,583.47\",\n  \"insurance\": \"172.85\",\n  \"total_amount\": \"39,457.92\",\n  \"gross_weight_kg\": \"2,888 KG\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8632966d8e1b118bb91d4bd916555350a45587369a81b4b4d5355ff9ee9fcd29",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:03+00:00",
+  "latency_ms": 2835.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 389,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"18,57\",\n      \"amount\": \"18.570,00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"92,27\",\n      \"amount\": \"13.840,50\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"7,52\",\n      \"amount\": \"1.128,00\"\n    }\n  ],\n  \"invoice_number\": \"EX202664176\",\n  \"invoice_date\": \"25-Apr-2026\",\n  \"bill_of_lading_number\": \"JXQN71888714\",\n  \"container_number\": \"OSKU9754035\",\n  \"port_of_loading\": \"Piraeus, Greece\",\n  \"port_of_discharge\": \"Rotterdam, Netherlands\",\n  \"incoterm\": \"CPT Rotterdam\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"33.538,50\",\n  \"freight_charge\": \"1.140,31\",\n  \"insurance\": null,\n  \"total_amount\": \"34.678,81\",\n  \"gross_weight_kg\": \"4.582 kg\"\n}"
+}

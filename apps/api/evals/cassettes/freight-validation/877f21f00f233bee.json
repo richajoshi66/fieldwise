@@ -1,0 +1,15 @@
+{
+  "request_sha256": "877f21f00f233bee104207a634ae332ac8d0ff30f207a8cf068f4c06869b1dc5",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:38:39+00:00",
+  "latency_ms": 2595.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 493,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"2,02\",\n      \"amount\": \"1.010,00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"2,14\",\n      \"amount\": \"2.140,00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"38,55\",\n      \"amount\": \"5.782,50\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"4,17\",\n      \"amount\": \"5.004,00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"1,13\",\n      \"amount\": \"565,00\"\n    }\n  ],\n  \"invoice_number\": \"EX202564988\",\n  \"invoice_date\": \"15-Jul-2025\",\n  \"bill_of_lading_number\": \"VGNX41284065\",\n  \"container_number\": \"HVHU7979113\",\n  \"port_of_loading\": \"Valencia, Spain\",\n  \"port_of_discharge\": \"Savannah, United States\",\n  \"incoterm\": \"FCA Valencia\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"14.501,50\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"14.501,50\",\n  \"gross_weight_kg\": \"4.086 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "898dcdcbbd161390936598ae51ef9464cb4dd15e0e5d978cf32535caa92fac92",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:42:53+00:00",
+  "latency_ms": 4375.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 549,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"2.59\",\n      \"amount\": \"259.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"85.19\",\n      \"amount\": \"6,815.20\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"24.39\",\n      \"amount\": \"1,951.20\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"3.90\",\n      \"amount\": \"390.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"5.62\",\n      \"amount\": \"562.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"2.65\",\n      \"amount\": \"795.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202576500\",\n  \"invoice_date\": \"24.10.2025\",\n  \"bill_of_lading_number\": \"BFBF97208159\",\n  \"container_number\": \"DTOU 825109 8\",\n  \"port_of_loading\": \"Hamburg (DEHAM)\",\n  \"port_of_discharge\": \"Nhava Sheva (INNSA)\",\n  \"incoterm\": \"CIP Nhava Sheva\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"10,778.40\",\n  \"freight_charge\": \"743.71\",\n  \"insurance\": \"50.70\",\n  \"total_amount\": \"11,572.81\",\n  \"gross_weight_kg\": \"1,349 KG\"\n}"
+}

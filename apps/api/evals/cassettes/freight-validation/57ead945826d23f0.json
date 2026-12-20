@@ -1,0 +1,15 @@
+{
+  "request_sha256": "57ead945826d23f09c588c2e3f05c8ba23282d69483c6fb3f0d6fa9a3250868f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:03+00:00",
+  "latency_ms": 2795.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 315,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"5.89\",\n      \"amount\": \"706.80\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"5.04\",\n      \"amount\": \"2,016.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202516607\",\n  \"invoice_date\": \"2025-07-28\",\n  \"bill_of_lading_number\": \"IFYM10238217\",\n  \"container_number\": \"GYGU1739137\",\n  \"port_of_loading\": \"Santos, Brazil\",\n  \"port_of_discharge\": \"Port Klang, Malaysia\",\n  \"incoterm\": \"FOB Santos\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"2,722.80\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"2,722.80\",\n  \"gross_weight_kg\": \"1,484 kg\"\n}"
+}

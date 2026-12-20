@@ -1,24 +1,44 @@
 {
+  "benchmark": "cord-mild",
   "dataset": "naver-clova-ix/cord-v2",
   "variant": "mild",
+  "document_type": "receipt",
   "fit_split": "validation",
   "report_split": "test",
   "answer_model": "extract.fast",
   "second_model": "extract.fast.sample",
   "ocr_engine": "rapidocr 3.10.1",
+  "commit": "e338523",
+  "date": "2026-12-20",
   "confidence_model": {
     "version": "receipt_v1-cord-mild",
-    "intercept": 0.9323623198652324,
+    "per_field": false,
+    "intercept": 1.2293342729538044,
     "weights": {
-      "present": -1.967669598236874,
-      "agrees": 2.856786389611871,
-      "present_and_grounded": 1.9949574930038576,
-      "validator_pass": 0.018951451750277175,
-      "validator_fail": -0.44636332465049705
+      "present": -2.1918705199258532,
+      "agrees": 2.842293985706628,
+      "present_and_grounded": 1.9811773317829795,
+      "validator_pass": -0.038874582216625035,
+      "validator_fail": -0.4894739250020258,
+      "absent_on_unreadable_page": -1.4123157206023667
     }
   },
-  "commit": "13755c2",
-  "date": "2026-12-20",
+  "model_selection": {
+    "cv_folds": 5,
+    "cv_log_loss": {
+      "pooled": 0.15544510349792046,
+      "per_field": 0.15601253133792037
+    },
+    "chosen": "pooled",
+    "not_chosen_on_test": {
+      "scorer": "calibrated signals, per-field",
+      "aurc": 0.024865849313533892,
+      "ece": 0.02507066303594876,
+      "brier": 0.0456390756739153,
+      "log_loss": 0.18136430281852564,
+      "curve": null
+    }
+  },
   "fields": {
     "validation": 800,
     "test": 800
@@ -45,6 +65,18 @@
       "fields": 443,
       "errors": 20,
       "accuracy": 0.9548532731376975
+    },
+    {
+      "signal": "no value, OCR found no amount on the page",
+      "fields": 98,
+      "errors": 11,
+      "accuracy": 0.8877551020408163
+    },
+    {
+      "signal": "no value, OCR read amounts on the page",
+      "fields": 345,
+      "errors": 9,
+      "accuracy": 0.9739130434782609
     },
     {
       "signal": "readings agree",
@@ -86,67 +118,78 @@
   "scorers": [
     {
       "scorer": "calibrated signals",
-      "aurc": 0.03385321134602845,
-      "ece": 0.028111046311287042,
-      "brier": 0.04696674954082539,
+      "aurc": 0.03192021290867189,
+      "ece": 0.0252926386210795,
+      "brier": 0.045691995320858464,
+      "log_loss": 0.18411478495804862,
       "curve": [
         {
-          "threshold": 0.9789,
-          "coverage": 0.21375,
-          "risk": 0.011695906432748537
+          "threshold": 0.9832,
+          "coverage": 0.42625,
+          "risk": 0.020527859237536656
         },
         {
-          "threshold": 0.9785,
-          "coverage": 0.24375,
-          "risk": 0.02564102564102564
+          "threshold": 0.9794,
+          "coverage": 0.45625,
+          "risk": 0.0273972602739726
         },
         {
-          "threshold": 0.9779,
-          "coverage": 0.78625,
-          "risk": 0.030206677265500796
+          "threshold": 0.9786,
+          "coverage": 0.67,
+          "risk": 0.022388059701492536
         },
         {
           "threshold": 0.9668,
+          "coverage": 0.6725,
+          "risk": 0.022304832713754646
+        },
+        {
+          "threshold": 0.9346,
           "coverage": 0.78875,
           "risk": 0.030110935023771792
         },
         {
-          "threshold": 0.863,
-          "coverage": 0.89875,
-          "risk": 0.043115438108484005
+          "threshold": 0.8676,
+          "coverage": 0.7975,
+          "risk": 0.03134796238244514
         },
         {
-          "threshold": 0.8607,
+          "threshold": 0.8631,
           "coverage": 0.9075,
           "risk": 0.0440771349862259
         },
         {
-          "threshold": 0.7982,
+          "threshold": 0.8006,
           "coverage": 0.91,
           "risk": 0.04395604395604396
         },
         {
-          "threshold": 0.7268,
-          "coverage": 0.91125,
-          "risk": 0.0438957475994513
+          "threshold": 0.7737,
+          "coverage": 0.915,
+          "risk": 0.04644808743169399
         },
         {
-          "threshold": 0.7176,
+          "threshold": 0.7271,
+          "coverage": 0.91625,
+          "risk": 0.04638472032742155
+        },
+        {
+          "threshold": 0.4544,
           "coverage": 0.9225,
           "risk": 0.051490514905149054
         },
         {
-          "threshold": 0.2657,
-          "coverage": 0.9725,
-          "risk": 0.10025706940874037
+          "threshold": 0.2764,
+          "coverage": 0.935,
+          "risk": 0.06283422459893048
         },
         {
-          "threshold": 0.2621,
+          "threshold": 0.2687,
           "coverage": 0.985,
           "risk": 0.11040609137055837
         },
         {
-          "threshold": 0.1852,
+          "threshold": 0.1897,
           "coverage": 1.0,
           "risk": 0.12375
         }
@@ -157,6 +200,7 @@
       "aurc": 0.0511375,
       "ece": 0.04624999999999996,
       "brier": 0.04625,
+      "log_loss": 0.6389683170563313,
       "curve": [
         {
           "threshold": 1.0,
@@ -175,6 +219,7 @@
       "aurc": 0.12375,
       "ece": 0.05500000000000005,
       "brier": 0.11146093750000001,
+      "log_loss": 0.39372632464031765,
       "curve": [
         {
           "threshold": 0.9313,
@@ -187,22 +232,72 @@
   "operating_points": [
     {
       "target_accuracy": 0.95,
-      "threshold": 0.6256,
-      "fields_accepted": 738,
-      "coverage": 0.9225,
-      "accepted_accuracy": 0.948509485094851,
+      "threshold": 0.2764,
+      "fields_accepted": 748,
+      "coverage": 0.935,
+      "accepted_accuracy": 0.9371657754010695,
       "accepted_accuracy_95ci": [
-        0.9301149728038459,
-        0.9622588169647518
+        0.9174428094133938,
+        0.9524212683391539
       ],
-      "accepted_errors": 38,
-      "straight_through_documents": 79,
-      "straight_through_rate": 0.79,
-      "straight_through_all_right": 67
+      "accepted_errors": 47,
+      "straight_through_documents": 80,
+      "straight_through_rate": 0.8,
+      "straight_through_all_right": 67,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 87,
+          "errors": 22,
+          "accepted_errors": 9
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 99,
+          "errors": 4,
+          "accepted_errors": 3
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 93,
+          "errors": 8,
+          "accepted_errors": 1
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 91,
+          "errors": 13,
+          "accepted_errors": 4
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 86,
+          "errors": 20,
+          "accepted_errors": 6
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 97,
+          "errors": 14,
+          "accepted_errors": 11
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 95,
+          "errors": 9,
+          "accepted_errors": 4
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 100,
+          "errors": 9,
+          "accepted_errors": 9
+        }
+      }
     },
     {
       "target_accuracy": 0.98,
-      "threshold": 0.9668,
+      "threshold": 0.9346,
       "fields_accepted": 631,
       "coverage": 0.78875,
       "accepted_accuracy": 0.9698890649762282,
@@ -213,11 +308,122 @@
       "accepted_errors": 19,
       "straight_through_documents": 43,
       "straight_through_rate": 0.43,
-      "straight_through_all_right": 37
+      "straight_through_all_right": 37,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 67,
+          "errors": 22,
+          "accepted_errors": 4
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 97,
+          "errors": 4,
+          "accepted_errors": 1
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 91,
+          "errors": 8,
+          "accepted_errors": 1
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 73,
+          "errors": 13,
+          "accepted_errors": 1
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 62,
+          "errors": 20,
+          "accepted_errors": 2
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 74,
+          "errors": 14,
+          "accepted_errors": 4
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 74,
+          "errors": 9,
+          "accepted_errors": 1
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 93,
+          "errors": 9,
+          "accepted_errors": 5
+        }
+      }
     },
     {
       "target_accuracy": 0.99,
-      "threshold": null
+      "threshold": 0.9786,
+      "fields_accepted": 536,
+      "coverage": 0.67,
+      "accepted_accuracy": 0.9776119402985075,
+      "accepted_accuracy_95ci": [
+        0.9612786552329723,
+        0.9871476979787847
+      ],
+      "accepted_errors": 12,
+      "straight_through_documents": 42,
+      "straight_through_rate": 0.42,
+      "straight_through_all_right": 37,
+      "by_field": {
+        "subtotal_price": {
+          "fields": 100,
+          "accepted": 62,
+          "errors": 22,
+          "accepted_errors": 3
+        },
+        "discount_price": {
+          "fields": 100,
+          "accepted": 76,
+          "errors": 4,
+          "accepted_errors": 1
+        },
+        "service_price": {
+          "fields": 100,
+          "accepted": 74,
+          "errors": 8,
+          "accepted_errors": 1
+        },
+        "tax_price": {
+          "fields": 100,
+          "accepted": 60,
+          "errors": 13,
+          "accepted_errors": 0
+        },
+        "total_price": {
+          "fields": 100,
+          "accepted": 61,
+          "errors": 20,
+          "accepted_errors": 2
+        },
+        "cash_price": {
+          "fields": 100,
+          "accepted": 64,
+          "errors": 14,
+          "accepted_errors": 2
+        },
+        "change_price": {
+          "fields": 100,
+          "accepted": 64,
+          "errors": 9,
+          "accepted_errors": 0
+        },
+        "credit_card_price": {
+          "fields": 100,
+          "accepted": 75,
+          "errors": 9,
+          "accepted_errors": 3
+        }
+      }
     },
     {
       "target_accuracy": 0.995,

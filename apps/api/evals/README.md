@@ -52,7 +52,7 @@ Values are compared after normalisation (`fieldwise.pipeline.normalize`), so `60
 
 - **Item names are not scored.** CORD's labels transcribe noisy prints; matching names needs a tolerance rule that has not been chosen yet.
 - **Ground truth has errors of its own.** Where a model and the label disagree, the label is not always right. Disagreements will be reviewed by hand before conclusions are drawn from them.
-- **One dataset, one language, one document type.** Invoices and freight documents come next.
+- **One public dataset.** Real receipts come from CORD only; freight invoices are synthetic (see below).
 - **The stronger model is only partly recorded.** `extract.strong` hit the free API tier's daily quota after 14 receipts, so it has no published result yet.
 
 ## Field confidence
@@ -104,17 +104,81 @@ Field accuracy falls to 93.1% on validation and 87.6% on test, and the errors ar
 | the value is found in the OCR | 198 | 97.5% |
 | a validator failed | 16 | 25.0% |
 
-The confidence model, fitted on degraded validation, ranks errors well: AURC 0.034 against 0.124 for accepting everything and 0.051 for agreement alone ([chart](results/risk-coverage-cord-mild.svg)). At thresholds chosen on validation:
+The confidence model, fitted on degraded validation, ranks errors well: AURC 0.032 against 0.124 for accepting everything and 0.051 for agreement alone ([chart](results/risk-coverage-cord-mild.svg)). At thresholds chosen on validation:
 
 | Target | Fields sent to review | Errors caught | Accuracy of accepted fields (95% CI) |
 |---|---|---|---|
-| 95% | 62 (7.8%) | 61 of 99 | 94.9% (93.0% to 96.2%) |
+| 95% | 52 (6.5%) | 52 of 99 | 93.7% (91.7% to 95.2%) |
 | 98% | 169 (21.1%) | 80 of 99 | 97.0% (95.4% to 98.1%) |
+| 99% | 264 (33.0%) | 87 of 99 | 97.8% (96.1% to 98.7%) |
 
-Reviewing a fifth of the fields catches four in five errors. The 95% and 98% targets were added after the 99% and 99.5% targets proved unreachable here, to show the trade-off; their thresholds are still chosen on validation only.
+Reviewing a fifth of the fields catches four in five errors. The 95% and 98% targets were added after the 99% and 99.5% targets proved unreachable in the first version, to show the trade-off; their thresholds are still chosen on validation only.
 
-Three limits, all visible in the numbers:
+### Missed fields: the label idea failed, an unreadable page did not
 
-- **Both targets fall slightly short on test.** Degraded test receipts are harder than degraded validation ones (87.6% against 93.1% field accuracy), and a threshold fitted on easier data is optimistic. More validation data, and calibration per field, are the remedies.
-- **"Not printed" answers are hard to judge.** The biggest group, no value with both readings agreeing (434 fields, 14 wrong), shares one confidence, so a threshold takes all of it or none. A signal for that case is missing: whether the OCR shows the field's label, such as `TOTAL` or `KEMBALI`, when the model returned nothing.
+The first version gave every "no value, both readings agree" field the same confidence (434 test fields, 14 wrong). The plan was a signal for whether the OCR shows a field's label, such as `TOTAL` or `KEMBALI`, when the model returned nothing. It was designed and measured on **degraded validation only**:
+
+| Candidate, on the 427 empty validation fields (8 wrong) | Fired on | Wrong among them |
+|---|---|---|
+| The field's label appears in the OCR | 3 | 0 |
+| An OCR amount that no extracted value accounts for | 190 | 1 |
+| The OCR read no amount anywhere on the page | 66 | 5 |
+
+The label signal caught none of the misses: on a degraded receipt, the OCR loses the label along with the value. What the misses share is a page the OCR could not read. So the signal added is **`absent_on_unreadable_page`**: the model returned nothing, and independent OCR found no amount on the page either, so "not printed" cannot be checked. On test it holds up: empty fields on such pages are right 88.8% of the time (98 fields, 11 wrong), against 97.4% elsewhere (345 fields, 9 wrong). It moved AURC from 0.0339 to 0.0319 and calibration error from 0.028 to 0.025. It does not move the operating points much, because the remaining misses sit on readable pages.
+
+### Per-field calibration: not chosen, and the test split disagrees
+
+Fields differ: tax and change go wrong more often than total. The calibration step now also fits a model with one offset per field, and keeps it only if 5-fold cross-validation on validation (whole receipts held out together) gives a lower log loss. It did not, narrowly: 0.1554 pooled against 0.1560 per field on degraded CORD, and 0.0475 against 0.0492 on clean. So the pooled model ships.
+
+On test, the per-field model would have ranked better (AURC 0.025 against 0.032) with the same calibration error. That result is reported, not acted on: the rule was fixed before test was looked at, and changing it after would tune on test. With 100 validation receipts, eight fields and few errors per field, the per-field offsets are estimated from a handful of errors each, and more validation data is the honest fix. The per-field breakdown at the highest reachable target is in [RESULTS.md](RESULTS.md).
+
+Two limits remain, both visible in the numbers:
+
+- **The targets fall short on test.** Degraded test receipts are harder than degraded validation ones (87.6% against 93.1% field accuracy), and a threshold fitted on easier data is optimistic: 93.7% at the 95% target, 97.0% at 98%, 97.8% at 99%.
 - **Label noise sets a ceiling.** Of the five errors among fields that were extracted, found in the OCR and agreed on, four are labelling problems already found in the clean review, which is why 99% is out of reach on CORD whatever the signals.
+## Synthetic freight invoices
+
+A pack of commercial invoices for ocean shipments, generated by [`evals/freight/`](freight/): 50 validation documents (seeds 0 to 49) and 50 test documents (seeds 10000 to 10049). Ground truth is exact by construction. Everything is invented: company names are combinations of common words, addresses are made up, and container owner codes are random letters. Ports, HS codes, Incoterms and currencies are public reference data. The schema and generator were written for this project from those public conventions.
+
+Each invoice has thirteen header fields of five kinds:
+
+| Kind | Fields | Compared as |
+|---|---|---|
+| Identifiers | invoice no., bill of lading no., container no. | Letters and digits |
+| Date | invoice date | A calendar date |
+| Places | port of loading and of discharge | Words, with or without the country |
+| Codes | Incoterm, currency | The code |
+| Amounts | subtotal, freight, insurance, total, gross weight | The value |
+
+Line items are scored by amount F1. The page also prints a look-alike for many fields: a booking number beside the B/L number, a seal number beside the container, net weight beside gross weight, and a sales-order reference. Freight and insurance appear only when the Incoterm puts them on the seller; otherwise the invoice prints "collect" or "by buyer".
+
+Three layouts word and place the fields differently. Amounts are printed in English or continental style, and dates in five unambiguous styles. Each page is then "scanned" at one of three strengths: slight rotation, speckle, lower resolution, blur and JPEG compression. The 100 images are committed with a manifest of their hashes and ground truth ([`freight/manifest/`](freight/manifest/)). Recorded replies are keyed on exact image bytes, and font rendering can differ between Pillow builds, so the evaluation reads the committed images and checks them.
+
+```bash
+uv run python -m evals.freight.run --split validation --model extract.fast
+uv run python -m evals.freight.calibrate                    # needs the test recordings, see below
+uv run --group ocr python -m evals.ocr --dataset freight --split test
+```
+
+The validators for this document type are in `fieldwise.pipeline.validators.freight`:
+
+| Validator | Checks that |
+|---|---|
+| ISO 6346 check digit | The container number's check digit is valid |
+| Items sum | The goods lines add up to the subtotal |
+| Total | The total is the subtotal plus some of freight and insurance |
+| Incoterm and charges | The charges agree with the delivery term |
+| Currency | The currency is a known code |
+| Date | The date is a real calendar date |
+
+### First result, validation only
+
+| Scan strength | Invoices | Field accuracy | Every field right |
+|---|---|---|---|
+| light | 13 | 100% | 13 of 13 |
+| medium | 20 | 100% | 20 of 20 |
+| heavy | 17 | 90.0% | 3 of 17 |
+
+All 22 wrong fields on validation are on heavily scanned pages, and they are genuine visual confusions: `AQC869127085` for `AQCB69127085`, `OHUU3084403` for `QHUU3084403`, `1,085.05` for `1,085.65`. Identifiers suffer most: B/L numbers were wrong on 7 of 50 invoices and container numbers on 6. The ISO 6346 check digit fails on 5 of the 6 wrong container numbers. The sixth had two digits misread and still carried a valid check digit, which a single check digit cannot rule out.
+
+**The test split is not recorded yet.** The free API tier's daily request quota ran out after 8 of the 50 test invoices. The calibration and its test numbers will be published once the remaining 92 calls are recorded. Until then, no confidence result is claimed for this pack. Synthetic invoices are also easier than real ones, so their results are reported separately from CORD and never combined.

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "26303b88d663803e5ea067d49c5fdc44fb075e08d0fdb797a2fce17928666c77",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:43:39+00:00",
+  "latency_ms": 6005.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 602,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"1.42\",\n      \"amount\": \"71.00\"\n    },\n    {\n      \"description\": \"Hand tools sets\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"32.76\",\n      \"amount\": \"16,380.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"7.27\",\n      \"amount\": \"1,090.50\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminum\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"61.69\",\n      \"amount\": \"24,676.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1.30\",\n      \"amount\": \"1,300.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"25.45\",\n      \"amount\": \"15,270.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"4.65\",\n      \"amount\": \"930.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202008279\",\n  \"invoice_date\": \"18.08.2020\",\n  \"bill_of_lading_number\": \"MOZP76463280\",\n  \"container_number\": \"SVNU0840812\",\n  \"port_of_loading\": \"Savannah, United States\",\n  \"port_of_discharge\": \"Nhava Sheva, India\",\n  \"incoterm\": \"FCA Savannah\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"59,717.50\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"59,717.50\",\n  \"gross_weight_kg\": \"4,245 kg\"\n}"
+}

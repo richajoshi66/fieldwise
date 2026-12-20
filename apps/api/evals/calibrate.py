@@ -1,23 +1,29 @@
-"""Fit the field-confidence model on CORD validation and measure it on CORD test.
+"""Fit the field-confidence model on a validation split and measure it on test.
 
 From ``apps/api`` (replay only: needs the recorded replies and committed OCR)::
 
-    uv run python -m evals.calibrate
+    uv run python -m evals.calibrate [--variant mild]
 
 Steps, for every amount field of every receipt:
 
 1. Replay two readings: ``extract.fast`` (the answer) and ``extract.fast.sample``
    (a sampled second reading, for agreement).
 2. Ground the answer in independent OCR and run the arithmetic validators.
-3. Fit a logistic regression from those signals to "the field was right" on
-   the validation split, and save it as the versioned confidence model.
+3. Fit two logistic regressions from those signals to "the field was right" on
+   the validation split: one pooled over all fields, one with an offset per
+   field. Grouped cross-validation on validation picks between them; the
+   chosen one is saved as the versioned confidence model.
 4. Apply it unchanged to the test split. Pick thresholds on validation, report
-   coverage, accuracy and straight-through rate on test.
+   coverage, accuracy and straight-through rate on test, overall and per field.
+
+The functions above ``readings`` take field records from any document type;
+``evals.freight.calibrate`` uses them for the synthetic freight pack.
 
 Outputs, all committed:
 
     src/fieldwise/pipeline/calibration/<version>.json   the confidence model
-    evals/results/confidence-cord.json                  metrics and curves
+    evals/results/confidence-<benchmark>.json           metrics and curves
+    evals/results/risk-coverage-<benchmark>.svg         the chart
     evals/RESULTS.md                                    regenerated
 """
 
@@ -40,13 +46,14 @@ from fieldwise.ai.catalog import ModelCatalog
 from fieldwise.ai.gateway import ModelGateway
 from fieldwise.core.settings import Settings
 from fieldwise.pipeline.confidence import (
-    FEATURES,
+    FIELD_PREFIX,
+    SIGNALS,
     ConfidenceModel,
     FieldEvidence,
-    feature_vector,
+    feature_values,
 )
 from fieldwise.pipeline.extract import PROMPT_VERSION
-from fieldwise.pipeline.ground import ground_amount
+from fieldwise.pipeline.ground import ground_amount, page_has_amounts
 from fieldwise.pipeline.normalize import normalize_amount
 from fieldwise.pipeline.receipt import AMOUNT_FIELDS
 from fieldwise.pipeline.validators.arithmetic import field_signals, receipt_checks
@@ -54,54 +61,84 @@ from fieldwise.pipeline.validators.arithmetic import field_signals, receipt_chec
 ANSWER_MODEL = "extract.fast"
 SECOND_MODEL = "extract.fast.sample"
 TARGETS = (0.95, 0.98, 0.99, 0.995)
+CV_FOLDS = 5
 CALIBRATION_DIR = API_DIR / "src/fieldwise/pipeline/calibration"
 
 
 @dataclass(frozen=True)
 class FieldRecord:
     document: str
-    field: str
     evidence: FieldEvidence
     correct: bool
 
-
-def field_records(
-    answers: Sequence[DocumentRun], seconds: Sequence[DocumentRun], ocr_dir: Path
-) -> list[FieldRecord]:
-    records = []
-    for answer, second in zip(answers, seconds, strict=True):
-        if answer.sample.id != second.sample.id:
-            raise ValueError("readings are not aligned by document")
-        lines = ocr.load_lines(ocr_dir, answer.sample.id)
-        signals = field_signals(receipt_checks(answer.extraction), AMOUNT_FIELDS)
-        for name in AMOUNT_FIELDS:
-            value = getattr(answer.extraction, name)
-            evidence = FieldEvidence(
-                present=normalize_amount(value) is not None,
-                agrees=normalize_amount(value)
-                == normalize_amount(getattr(second.extraction, name)),
-                grounded=ground_amount(value, lines) is not None,
-                validator=signals[name],
-            )
-            outcome = answer.score.fields[name]
-            records.append(
-                FieldRecord(
-                    answer.sample.id, name, evidence, outcome in ("correct", "correctly_absent")
-                )
-            )
-    return records
+    @property
+    def field(self) -> str:
+        return self.evidence.field
 
 
-def fit(records: Sequence[FieldRecord], version: str, trained_on: str) -> ConfidenceModel:
-    x = [feature_vector(r.evidence) for r in records]
+# --- generic: any document type -------------------------------------------------------
+
+
+def feature_names(records: Sequence[FieldRecord], per_field: bool) -> list[str]:
+    names = list(SIGNALS)
+    if per_field:
+        names += sorted({f"{FIELD_PREFIX}{r.field}" for r in records})
+    return names
+
+
+def fit(
+    records: Sequence[FieldRecord], version: str, trained_on: str, *, per_field: bool = False
+) -> ConfidenceModel:
+    names = feature_names(records, per_field)
+    x = [[feature_values(r.evidence).get(name, 0.0) for name in names] for r in records]
     y = [int(r.correct) for r in records]
     regression = LogisticRegression(alpha=1.0, max_iter=1000).fit(x, y)
     return ConfidenceModel(
         version=version,
         intercept=float(regression.intercept_[0]),
-        weights=tuple(float(w) for w in regression.coef_[0]),
+        weights={name: float(w) for name, w in zip(names, regression.coef_[0], strict=True)},
         trained_on=trained_on,
     )
+
+
+def cross_validated_log_loss(
+    records: Sequence[FieldRecord], *, per_field: bool, folds: int = CV_FOLDS
+) -> float:
+    """Out-of-fold log loss, with whole documents held out together (their fields are related)."""
+    documents = sorted({r.document for r in records})
+    fold_of = {document: index % folds for index, document in enumerate(documents)}
+    confidence: list[float] = []
+    correct: list[bool] = []
+    for fold in range(folds):
+        train = [r for r in records if fold_of[r.document] != fold]
+        held = [r for r in records if fold_of[r.document] == fold]
+        if not held or len({r.correct for r in train}) < 2:
+            continue
+        model = fit(train, "cv", "cv", per_field=per_field)
+        confidence += [model.probability(r.evidence) for r in held]
+        correct += [r.correct for r in held]
+    return metrics.log_loss(confidence, correct)
+
+
+def choose_model(
+    dev: Sequence[FieldRecord], version: str, trained_on: str
+) -> tuple[ConfidenceModel, ConfidenceModel, dict[str, Any]]:
+    """Fit pooled and per-field models; keep the per-field one only if it predicts better.
+
+    Returns the chosen model, the other one, and the comparison. The choice is
+    made on validation alone, so the test split stays untouched.
+    """
+    pooled = fit(dev, version, trained_on)
+    per_field = fit(dev, version, trained_on, per_field=True)
+    losses = {
+        "pooled": cross_validated_log_loss(dev, per_field=False),
+        "per_field": cross_validated_log_loss(dev, per_field=True),
+    }
+    chosen = "per_field" if losses["per_field"] < losses["pooled"] else "pooled"
+    selection = {"cv_folds": CV_FOLDS, "cv_log_loss": losses, "chosen": chosen}
+    if chosen == "per_field":
+        return per_field, pooled, selection
+    return pooled, per_field, selection
 
 
 def signal_table(records: Sequence[FieldRecord]) -> list[dict[str, Any]]:
@@ -110,6 +147,11 @@ def signal_table(records: Sequence[FieldRecord]) -> list[dict[str, Any]]:
         ("all fields", lambda _: True),
         ("value extracted", lambda e: e.present),
         ("no value extracted", lambda e: not e.present),
+        (
+            "no value, OCR found no amount on the page",
+            lambda e: not e.present and not e.page_readable,
+        ),
+        ("no value, OCR read amounts on the page", lambda e: not e.present and e.page_readable),
         ("readings agree", lambda e: e.agrees),
         ("readings disagree", lambda e: not e.agrees),
         ("extracted and grounded in OCR", lambda e: e.present and e.grounded),
@@ -129,6 +171,23 @@ def signal_table(records: Sequence[FieldRecord]) -> list[dict[str, Any]]:
             }
         )
     return rows
+
+
+def by_field(
+    records: Sequence[FieldRecord], conf: Sequence[float], threshold: float
+) -> dict[str, dict[str, int]]:
+    """Per field: how many there were, were accepted, were wrong, and were wrong but accepted."""
+    table: dict[str, dict[str, int]] = {}
+    for record, c in zip(records, conf, strict=True):
+        row = table.setdefault(
+            record.field, {"fields": 0, "accepted": 0, "errors": 0, "accepted_errors": 0}
+        )
+        row["fields"] += 1
+        row["errors"] += not record.correct
+        if c >= threshold:
+            row["accepted"] += 1
+            row["accepted_errors"] += not record.correct
+    return table
 
 
 def operating_point(
@@ -160,6 +219,7 @@ def operating_point(
         "straight_through_documents": len(straight),
         "straight_through_rate": len(straight) / len(documents),
         "straight_through_all_right": sum(all(r.correct for r, _ in fs) for fs in straight),
+        "by_field": by_field(test_records, test_conf, threshold),
     }
 
 
@@ -170,11 +230,92 @@ def summarise(name: str, conf: Sequence[float], correct: Sequence[bool]) -> dict
         "aurc": metrics.aurc(conf, correct),
         "ece": metrics.expected_calibration_error(conf, correct),
         "brier": metrics.brier_score(conf, correct),
+        "log_loss": metrics.log_loss(conf, correct),
         "curve": [
             {"threshold": round(p.threshold, 4), "coverage": p.coverage, "risk": p.risk}
             for p in curve
         ],
     }
+
+
+def model_summary(model: ConfidenceModel) -> dict[str, Any]:
+    return {
+        "version": model.version,
+        "per_field": model.per_field,
+        "intercept": model.intercept,
+        "weights": dict(model.weights),
+    }
+
+
+def evaluate_confidence(
+    dev: Sequence[FieldRecord], test: Sequence[FieldRecord], *, version: str, trained_on: str
+) -> tuple[ConfidenceModel, dict[str, Any]]:
+    """Choose and fit the model on ``dev``; everything reported is measured on ``test``."""
+    model, other, selection = choose_model(dev, version, trained_on)
+    dev_conf = [model.probability(r.evidence) for r in dev]
+    test_conf = [model.probability(r.evidence) for r in test]
+    dev_correct = [r.correct for r in dev]
+    test_correct = [r.correct for r in test]
+    base_rate = sum(dev_correct) / len(dev_correct)
+    other_name = "pooled" if selection["chosen"] == "per_field" else "per-field"
+
+    return model, {
+        "confidence_model": model_summary(model),
+        "model_selection": {
+            **selection,
+            "not_chosen_on_test": summarise(
+                f"calibrated signals, {other_name}",
+                [other.probability(r.evidence) for r in test],
+                test_correct,
+            )
+            | {"curve": None},
+        },
+        "fields": {"validation": len(dev), "test": len(test)},
+        "errors": {
+            "validation": len(dev) - sum(dev_correct),
+            "test": len(test) - sum(test_correct),
+        },
+        "signals_on_test": signal_table(test),
+        "scorers": [
+            summarise("calibrated signals", test_conf, test_correct),
+            summarise("agreement only", [float(r.evidence.agrees) for r in test], test_correct),
+            summarise("no confidence (accept everything)", [base_rate] * len(test), test_correct),
+        ],
+        "operating_points": [
+            operating_point(t, dev_conf, dev_correct, test, test_conf) for t in TARGETS
+        ],
+    }
+
+
+# --- CORD receipts ----------------------------------------------------------------------
+
+
+def field_records(
+    answers: Sequence[DocumentRun], seconds: Sequence[DocumentRun], ocr_dir: Path
+) -> list[FieldRecord]:
+    records = []
+    for answer, second in zip(answers, seconds, strict=True):
+        if answer.sample.id != second.sample.id:
+            raise ValueError("readings are not aligned by document")
+        lines = ocr.load_lines(ocr_dir, answer.sample.id)
+        readable = page_has_amounts(lines)
+        signals = field_signals(receipt_checks(answer.extraction), AMOUNT_FIELDS)
+        for name in AMOUNT_FIELDS:
+            value = getattr(answer.extraction, name)
+            evidence = FieldEvidence(
+                field=name,
+                present=normalize_amount(value) is not None,
+                agrees=normalize_amount(value)
+                == normalize_amount(getattr(second.extraction, name)),
+                grounded=ground_amount(value, lines) is not None,
+                validator=signals[name],
+                page_readable=readable,
+            )
+            outcome = answer.score.fields[name]
+            records.append(
+                FieldRecord(answer.sample.id, evidence, outcome in ("correct", "correctly_absent"))
+            )
+    return records
 
 
 async def readings(split: str, args: argparse.Namespace) -> tuple[list[DocumentRun], ...]:
@@ -204,50 +345,39 @@ def build_confidence_result(args: argparse.Namespace) -> dict[str, Any]:
 
     version = f"{PROMPT_VERSION}-{cord.benchmark_name(args.variant)}"
     fit_split = cord.dataset_key("validation", args.variant).removeprefix("cord-")
-    model = fit(dev, version, trained_on=f"{cord.DATASET}:{fit_split}")
+    model, measured = evaluate_confidence(
+        dev, test, version=version, trained_on=f"{cord.DATASET}:{fit_split}"
+    )
     CALIBRATION_DIR.mkdir(parents=True, exist_ok=True)
     (CALIBRATION_DIR / f"{version}.json").write_text(model.to_json(), encoding="utf-8")
 
-    dev_conf = [model.probability(r.evidence) for r in dev]
-    test_conf = [model.probability(r.evidence) for r in test]
-    dev_correct = [r.correct for r in dev]
-    test_correct = [r.correct for r in test]
-    base_rate = sum(dev_correct) / len(dev_correct)
-
     return {
+        "benchmark": cord.benchmark_name(args.variant),
         "dataset": cord.DATASET,
         "variant": args.variant,
+        "document_type": "receipt",
         "fit_split": "validation",
         "report_split": "test",
         "answer_model": ANSWER_MODEL,
         "second_model": SECOND_MODEL,
         "ocr_engine": json.loads(next(test_ocr.glob("*.json")).read_text("utf-8"))["engine"],
-        "confidence_model": {
-            "version": model.version,
-            "intercept": model.intercept,
-            "weights": dict(zip(FEATURES, model.weights, strict=True)),
-        },
         "commit": git_commit(),
         "date": datetime.now(UTC).date().isoformat(),
-        "fields": {"validation": len(dev), "test": len(test)},
-        "errors": {
-            "validation": len(dev) - sum(dev_correct),
-            "test": len(test) - sum(test_correct),
-        },
-        "signals_on_test": signal_table(test),
-        "scorers": [
-            summarise("calibrated signals", test_conf, test_correct),
-            summarise(
-                "agreement only",
-                [float(r.evidence.agrees) for r in test],
-                test_correct,
-            ),
-            summarise("no confidence (accept everything)", [base_rate] * len(test), test_correct),
-        ],
-        "operating_points": [
-            operating_point(t, dev_conf, dev_correct, test, test_conf) for t in TARGETS
-        ],
+        **measured,
     }
+
+
+def write_outputs(result: dict[str, Any], results_dir: Path) -> None:
+    name = result["benchmark"]
+    out = results_dir / f"confidence-{name}.json"
+    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    report.write_all(results_dir)
+    (results_dir / f"risk-coverage-{name}.svg").write_text(
+        chart.risk_coverage_svg(result), encoding="utf-8"
+    )
+    print(json.dumps(result["model_selection"]["cv_log_loss"]), file=sys.stderr)
+    for point in result["operating_points"]:
+        print(json.dumps({k: v for k, v in point.items() if k != "by_field"}), file=sys.stderr)
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -264,16 +394,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
-    result = build_confidence_result(args)
-    name = cord.benchmark_name(args.variant)
-    out = args.results / f"confidence-{name}.json"
-    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    report.write_all(args.results)
-    (args.results / f"risk-coverage-{name}.svg").write_text(
-        chart.risk_coverage_svg(result), encoding="utf-8"
-    )
-    for point in result["operating_points"]:
-        print(json.dumps(point), file=sys.stderr)
+    write_outputs(build_confidence_result(args), args.results)
     return 0
 
 

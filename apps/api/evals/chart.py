@@ -45,6 +45,8 @@ def _step_path(curve: Sequence[dict[str, Any]], top: float) -> str:
 
 
 def _variant(confidence: dict[str, Any]) -> str:
+    if confidence.get("images"):
+        return f" ({escape(confidence['images'])})"
     variant = confidence.get("variant")
     return f" ({escape(variant)} degradation)" if variant else ""
 
@@ -56,15 +58,16 @@ def risk_coverage_svg(confidence: dict[str, Any]) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" '
         f'width="{WIDTH}" height="{HEIGHT}" font-family="system-ui, sans-serif" '
         'role="img" aria-labelledby="title desc">',
-        '<title id="title">Risk-coverage on CORD test</title>',
-        '<desc id="desc">Error rate among automatically accepted amount fields against the '
+        f'<title id="title">Risk-coverage on {escape(confidence["dataset"])} test</title>',
+        '<desc id="desc">Error rate among automatically accepted fields against the '
         "share of fields accepted, for each way of scoring confidence.</desc>",
         f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#ffffff"/>',
         f'<text x="{LEFT}" y="22" font-size="15" font-weight="600" fill="{TEXT}">'
         "Errors let through vs. fields accepted automatically</text>",
         f'<text x="{LEFT}" y="38" font-size="12" fill="{MUTED}">'
         f"{escape(confidence['dataset'])} test split{_variant(confidence)}, "
-        f"{confidence['fields']['test']} amount fields. Lower and further right is better."
+        f"{confidence['fields']['test']} {escape(confidence.get('field_kind', 'amount fields'))}. "
+        "Lower and further right is better."
         "</text>",
     ]
     for i in range(5):

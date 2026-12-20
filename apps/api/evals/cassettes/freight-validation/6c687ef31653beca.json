@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6c687ef31653beca46e6790f3189099627d26eb634ea0d3c2ab28b35986b91e2",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:36:23+00:00",
+  "latency_ms": 2613.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 327,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"13.20\",\n      \"amount\": \"3,960.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"23.31\",\n      \"amount\": \"27,972.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202639109\",\n  \"invoice_date\": \"13-Apr-2026\",\n  \"bill_of_lading_number\": \"OFHN78704821\",\n  \"container_number\": \"NZPU 540754 2\",\n  \"port_of_loading\": \"Los Angeles, United States\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"EXW Los Angeles\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"31,932.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"31,932.00\",\n  \"gross_weight_kg\": \"3,080 KG\"\n}"
+}

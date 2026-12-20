@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7ce76d46238997a422732ab635b098162bdf5dc1dbc75600378404621bc736c0",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:39:11+00:00",
+  "latency_ms": 4557.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 452,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"6.23\",\n      \"amount\": \"747.60\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"123.35\",\n      \"amount\": \"49,340.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"4.96\",\n      \"amount\": \"2,976.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"1.72\",\n      \"amount\": \"206.40\"\n    }\n  ],\n  \"invoice_number\": \"INV-202599034\",\n  \"invoice_date\": \"06.08.2025\",\n  \"bill_of_lading_number\": \"KCLZ95217365\",\n  \"container_number\": \"DBSU 946616 7\",\n  \"port_of_loading\": \"Savannah, United States\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"CPT Antwerp\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"53,270.00\",\n  \"freight_charge\": \"2,929.85\",\n  \"insurance\": null,\n  \"total_amount\": \"56,199.85\",\n  \"gross_weight_kg\": \"4,081 KG\"\n}"
+}

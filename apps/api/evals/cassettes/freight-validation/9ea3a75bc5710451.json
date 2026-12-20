@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9ea3a75bc5710451a434a513633e7b46b1ef96ae595cb5e89f71fb491433eb21",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:40:20+00:00",
+  "latency_ms": 1924.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 455,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"5,67\",\n      \"amount\": \"1.134,00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"63,56\",\n      \"amount\": \"38.136,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"4,40\",\n      \"amount\": \"5.280,00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"17,72\",\n      \"amount\": \"1.772,00\"\n    }\n  ],\n  \"invoice_number\": \"EX202670504\",\n  \"invoice_date\": \"April 21, 2026\",\n  \"bill_of_lading_number\": \"WJIA89653196\",\n  \"container_number\": \"IITU 743156 3\",\n  \"port_of_loading\": \"Genoa (ITGOA)\",\n  \"port_of_discharge\": \"Felixstowe (GBFXT)\",\n  \"incoterm\": \"DAP Felixstowe\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"46.322,00\",\n  \"freight_charge\": \"1.482,30\",\n  \"insurance\": null,\n  \"total_amount\": \"47.804,30\",\n  \"gross_weight_kg\": \"4.786 KG\"\n}"
+}

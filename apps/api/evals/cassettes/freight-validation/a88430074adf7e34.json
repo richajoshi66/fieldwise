@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a88430074adf7e34683f5b56f1dbb18113c7e8637bb36b18d1221325a66f97e7",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-20T15:36:16+00:00",
+  "latency_ms": 2270.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 388,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"134.35\",\n      \"amount\": \"13,435.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"4.03\",\n      \"amount\": \"483.60\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"3.08\",\n      \"amount\": \"154.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202517227\",\n  \"invoice_date\": \"01.04.2025\",\n  \"bill_of_lading_number\": \"QQWX11776211\",\n  \"container_number\": \"UVIU0824796\",\n  \"port_of_loading\": \"Felixstowe, United Kingdom\",\n  \"port_of_discharge\": \"Valencia, Spain\",\n  \"incoterm\": \"CFR Valencia\",\n  \"currency\": \"GBP\",\n  \"subtotal\": \"14,072.60\",\n  \"freight_charge\": \"492.54\",\n  \"insurance\": null,\n  \"total_amount\": \"14,565.14\",\n  \"gross_weight_kg\": \"1,179 kg\"\n}"
+}

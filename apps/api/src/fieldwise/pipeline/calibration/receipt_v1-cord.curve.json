@@ -1,0 +1,92 @@
+{
+ "version": "receipt_v1-cord",
+ "validation": [
+  {
+   "threshold": 0.9952,
+   "coverage": 0.01125,
+   "risk": 0.0
+  },
+  {
+   "threshold": 0.9942,
+   "coverage": 0.5425,
+   "risk": 0.004608294930875576
+  },
+  {
+   "threshold": 0.9916,
+   "coverage": 0.9375,
+   "risk": 0.005333333333333333
+  },
+  {
+   "threshold": 0.9905,
+   "coverage": 0.93875,
+   "risk": 0.005326231691078562
+  },
+  {
+   "threshold": 0.9856,
+   "coverage": 0.9475,
+   "risk": 0.005277044854881266
+  },
+  {
+   "threshold": 0.9837,
+   "coverage": 0.9975,
+   "risk": 0.006265664160401002
+  },
+  {
+   "threshold": 0.9789,
+   "coverage": 0.99875,
+   "risk": 0.006257822277847309
+  },
+  {
+   "threshold": 0.9593,
+   "coverage": 1.0,
+   "risk": 0.0075
+  }
+ ],
+ "test": [
+  {
+   "threshold": 0.9952,
+   "coverage": 0.02875,
+   "risk": 0.0
+  },
+  {
+   "threshold": 0.9942,
+   "coverage": 0.57625,
+   "risk": 0.010845986984815618
+  },
+  {
+   "threshold": 0.9916,
+   "coverage": 0.9325,
+   "risk": 0.012064343163538873
+  },
+  {
+   "threshold": 0.9905,
+   "coverage": 0.9375,
+   "risk": 0.012
+  },
+  {
+   "threshold": 0.9856,
+   "coverage": 0.9425,
+   "risk": 0.011936339522546418
+  },
+  {
+   "threshold": 0.9853,
+   "coverage": 0.94375,
+   "risk": 0.011920529801324504
+  },
+  {
+   "threshold": 0.9837,
+   "coverage": 0.9975,
+   "risk": 0.015037593984962405
+  },
+  {
+   "threshold": 0.9789,
+   "coverage": 0.99875,
+   "risk": 0.015018773466833541
+  },
+  {
+   "threshold": 0.9593,
+   "coverage": 1.0,
+   "risk": 0.01625
+  }
+ ]
+}

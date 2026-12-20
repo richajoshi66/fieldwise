@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">Risk-coverage on CORD test</title>
-<desc id="desc">Error rate among automatically accepted amount fields against the share of fields accepted, for each way of scoring confidence.</desc>
+<title id="title">Risk-coverage on naver-clova-ix/cord-v2 test</title>
+<desc id="desc">Error rate among automatically accepted fields against the share of fields accepted, for each way of scoring confidence.</desc>
 <rect width="720" height="420" fill="#ffffff"/>
 <text x="64" y="22" font-size="15" font-weight="600" fill="#191919">Errors let through vs. fields accepted automatically</text>
 <text x="64" y="38" font-size="12" fill="#666666">naver-clova-ix/cord-v2 test split, 800 amount fields. Lower and further right is better.</text>

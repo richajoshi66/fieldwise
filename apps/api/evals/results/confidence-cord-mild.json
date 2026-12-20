@@ -8,7 +8,7 @@
   "answer_model": "extract.fast",
   "second_model": "extract.fast.sample",
   "ocr_engine": "rapidocr 3.10.1",
-  "commit": "e338523",
+  "commit": "53b980c",
   "date": "2026-12-20",
   "confidence_model": {
     "version": "receipt_v1-cord-mild",
@@ -47,6 +47,88 @@
     "validation": 55,
     "test": 99
   },
+  "validation_curve": [
+    {
+      "threshold": 0.9832,
+      "coverage": 0.4725,
+      "risk": 0.007936507936507936
+    },
+    {
+      "threshold": 0.9794,
+      "coverage": 0.505,
+      "risk": 0.009900990099009901
+    },
+    {
+      "threshold": 0.9786,
+      "coverage": 0.75375,
+      "risk": 0.009950248756218905
+    },
+    {
+      "threshold": 0.9668,
+      "coverage": 0.765,
+      "risk": 0.011437908496732025
+    },
+    {
+      "threshold": 0.9346,
+      "coverage": 0.82375,
+      "risk": 0.018209408194233688
+    },
+    {
+      "threshold": 0.8676,
+      "coverage": 0.83875,
+      "risk": 0.020864381520119227
+    },
+    {
+      "threshold": 0.8631,
+      "coverage": 0.9475,
+      "risk": 0.0316622691292876
+    },
+    {
+      "threshold": 0.8006,
+      "coverage": 0.9525,
+      "risk": 0.03412073490813648
+    },
+    {
+      "threshold": 0.7737,
+      "coverage": 0.95375,
+      "risk": 0.03407601572739188
+    },
+    {
+      "threshold": 0.7347,
+      "coverage": 0.955,
+      "risk": 0.034031413612565446
+    },
+    {
+      "threshold": 0.7271,
+      "coverage": 0.95625,
+      "risk": 0.03398692810457516
+    },
+    {
+      "threshold": 0.6293,
+      "coverage": 0.9575,
+      "risk": 0.033942558746736295
+    },
+    {
+      "threshold": 0.4544,
+      "coverage": 0.95875,
+      "risk": 0.03389830508474576
+    },
+    {
+      "threshold": 0.2764,
+      "coverage": 0.96375,
+      "risk": 0.038910505836575876
+    },
+    {
+      "threshold": 0.2687,
+      "coverage": 0.99375,
+      "risk": 0.06540880503144654
+    },
+    {
+      "threshold": 0.1897,
+      "coverage": 1.0,
+      "risk": 0.06875
+    }
+  ],
   "signals_on_test": [
     {
       "signal": "all fields",

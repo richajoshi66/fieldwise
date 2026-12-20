@@ -37,6 +37,15 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     model_catalog_path: Path = Path("config/models.toml")
 
+    # Storage. The URL is a secret in deployed environments (it carries a
+    # password); locally it points at the cluster from ``scripts/dev_db.py``.
+    database_url: SecretStr | None = None
+    # A separate, disposable database for the test suite; tests empty it freely.
+    test_database_url: SecretStr | None = None
+    storage_dir: Path = Path(".data/pages")
+    # Browser origins allowed to call the API (the review workbench in development).
+    cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
+
 
 @lru_cache
 def get_settings() -> Settings:

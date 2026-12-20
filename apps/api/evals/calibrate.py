@@ -45,6 +45,7 @@ from evals.run import API_DIR, EVALS_DIR, DocumentRun, Pacer, evaluate, git_comm
 from fieldwise.ai.catalog import ModelCatalog
 from fieldwise.ai.gateway import ModelGateway
 from fieldwise.core.settings import Settings
+from fieldwise.pipeline.assess import assess_receipt
 from fieldwise.pipeline.confidence import (
     FIELD_PREFIX,
     SIGNALS,
@@ -53,10 +54,6 @@ from fieldwise.pipeline.confidence import (
     feature_values,
 )
 from fieldwise.pipeline.extract import PROMPT_VERSION
-from fieldwise.pipeline.ground import ground_amount, page_has_amounts
-from fieldwise.pipeline.normalize import normalize_amount
-from fieldwise.pipeline.receipt import AMOUNT_FIELDS
-from fieldwise.pipeline.validators.arithmetic import field_signals, receipt_checks
 
 ANSWER_MODEL = "extract.fast"
 SECOND_MODEL = "extract.fast.sample"
@@ -275,6 +272,10 @@ def evaluate_confidence(
             "validation": len(dev) - sum(dev_correct),
             "test": len(test) - sum(test_correct),
         },
+        "validation_curve": [
+            {"threshold": round(p.threshold, 4), "coverage": p.coverage, "risk": p.risk}
+            for p in metrics.risk_coverage(dev_conf, dev_correct)
+        ],
         "signals_on_test": signal_table(test),
         "scorers": [
             summarise("calibrated signals", test_conf, test_correct),
@@ -298,22 +299,13 @@ def field_records(
         if answer.sample.id != second.sample.id:
             raise ValueError("readings are not aligned by document")
         lines = ocr.load_lines(ocr_dir, answer.sample.id)
-        readable = page_has_amounts(lines)
-        signals = field_signals(receipt_checks(answer.extraction), AMOUNT_FIELDS)
-        for name in AMOUNT_FIELDS:
-            value = getattr(answer.extraction, name)
-            evidence = FieldEvidence(
-                field=name,
-                present=normalize_amount(value) is not None,
-                agrees=normalize_amount(value)
-                == normalize_amount(getattr(second.extraction, name)),
-                grounded=ground_amount(value, lines) is not None,
-                validator=signals[name],
-                page_readable=readable,
-            )
-            outcome = answer.score.fields[name]
+        assessment = assess_receipt(answer.extraction, second.extraction, lines)
+        for field in assessment.fields:
+            outcome = answer.score.fields[field.name]
             records.append(
-                FieldRecord(answer.sample.id, evidence, outcome in ("correct", "correctly_absent"))
+                FieldRecord(
+                    answer.sample.id, field.evidence, outcome in ("correct", "correctly_absent")
+                )
             )
     return records
 
@@ -367,8 +359,22 @@ def build_confidence_result(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def operating_curve(result: dict[str, Any]) -> dict[str, Any]:
+    """What the service needs to turn an accuracy target into a threshold, and to say
+    what that threshold did on test: both risk-coverage curves of the chosen model."""
+    return {
+        "version": result["confidence_model"]["version"],
+        "validation": result["validation_curve"],
+        "test": result["scorers"][0]["curve"],
+    }
+
+
 def write_outputs(result: dict[str, Any], results_dir: Path) -> None:
     name = result["benchmark"]
+    version = result["confidence_model"]["version"]
+    (CALIBRATION_DIR / f"{version}.curve.json").write_text(
+        json.dumps(operating_curve(result), indent=1) + "\n", encoding="utf-8"
+    )
     out = results_dir / f"confidence-{name}.json"
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     report.write_all(results_dir)

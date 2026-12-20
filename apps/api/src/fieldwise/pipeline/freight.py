@@ -107,3 +107,20 @@ class FreightInvoiceExtraction(BaseModel):
     gross_weight_kg: str | None = Field(
         description=f"The gross weight in kilograms, not the net weight. {_AS_PRINTED}"
     )
+
+
+LABELS: dict[str, str] = {
+    "invoice_number": "Invoice number",
+    "invoice_date": "Invoice date",
+    "bill_of_lading_number": "Bill of lading",
+    "container_number": "Container",
+    "port_of_loading": "Port of loading",
+    "port_of_discharge": "Port of discharge",
+    "incoterm": "Incoterm",
+    "currency": "Currency",
+    "subtotal": "Subtotal",
+    "freight_charge": "Freight",
+    "insurance": "Insurance",
+    "total_amount": "Total",
+    "gross_weight_kg": "Gross weight (kg)",
+}

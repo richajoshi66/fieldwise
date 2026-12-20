@@ -33,12 +33,8 @@ from evals.run import API_DIR, EVALS_DIR, Pacer, git_commit
 from fieldwise.ai.catalog import ModelCatalog
 from fieldwise.ai.gateway import ModelGateway
 from fieldwise.core.settings import Settings
-from fieldwise.pipeline.confidence import FieldEvidence
+from fieldwise.pipeline.assess import assess_freight_invoice
 from fieldwise.pipeline.extract import FREIGHT_PROMPT_VERSION
-from fieldwise.pipeline.freight import FREIGHT_FIELDS, normalize_field
-from fieldwise.pipeline.ground import ground_value, page_has_amounts
-from fieldwise.pipeline.validators.arithmetic import field_signals
-from fieldwise.pipeline.validators.freight import invoice_checks
 
 BENCHMARK = "freight"
 
@@ -51,22 +47,13 @@ def field_records(
         if answer.sample.id != second.sample.id:
             raise ValueError("readings are not aligned by document")
         lines = ocr.load_lines(ocr_dir, answer.sample.id)
-        readable = page_has_amounts(lines)
-        signals = field_signals(invoice_checks(answer.extraction), list(FREIGHT_FIELDS))
-        for name, kind in FREIGHT_FIELDS.items():
-            value = getattr(answer.extraction, name)
-            normalised = normalize_field(kind, value)
-            evidence = FieldEvidence(
-                field=name,
-                present=normalised is not None,
-                agrees=normalised == normalize_field(kind, getattr(second.extraction, name)),
-                grounded=ground_value(kind, value, lines) is not None,
-                validator=signals[name],
-                page_readable=readable,
-            )
-            outcome = answer.score.fields[name]
+        assessment = assess_freight_invoice(answer.extraction, second.extraction, lines)
+        for field in assessment.fields:
+            outcome = answer.score.fields[field.name]
             records.append(
-                FieldRecord(answer.sample.id, evidence, outcome in ("correct", "correctly_absent"))
+                FieldRecord(
+                    answer.sample.id, field.evidence, outcome in ("correct", "correctly_absent")
+                )
             )
     return records
 

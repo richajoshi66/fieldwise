@@ -19,7 +19,7 @@ from fieldwise.core.errors import AppError
 from fieldwise.pipeline.policy import OperatingCurve, load_operating_curve
 from fieldwise.store import tables
 from fieldwise.store.views import matches
-from fieldwise.store.workflow import apply_threshold, rounded
+from fieldwise.store.workflow import PENDING, apply_threshold, rounded
 
 router = APIRouter(tags=["automation"])
 DocumentType = Literal["receipt", "commercial_invoice"]
@@ -50,9 +50,22 @@ class PolicyView(BaseModel):
     validation_curve: list[CurvePointView]
     test_curve: list[CurvePointView]
     on_test: CurvePointView
+    # Confidences of the fields nobody has reviewed yet, ascending: enough for a
+    # client to show how any other threshold would split the current work.
+    open_field_confidences: list[float]
 
 
-def _view(policy: tables.Policy, curve: OperatingCurve) -> PolicyView:
+async def _open_confidences(session: Session, document_type: str) -> list[float]:
+    confidences = await session.scalars(
+        select(tables.Field.confidence)
+        .join(tables.Document, tables.Document.id == tables.Field.document_id)
+        .where(tables.Document.document_type == document_type, tables.Field.status.in_(PENDING))
+        .order_by(tables.Field.confidence)
+    )
+    return [float(c) for c in confidences]
+
+
+def _view(policy: tables.Policy, curve: OperatingCurve, open_fields: list[float]) -> PolicyView:
     threshold = float(policy.threshold)
     return PolicyView(
         document_type=policy.document_type,
@@ -63,13 +76,21 @@ def _view(policy: tables.Policy, curve: OperatingCurve) -> PolicyView:
         validation_curve=[CurvePointView(**vars(p)) for p in curve.validation],
         test_curve=[CurvePointView(**vars(p)) for p in curve.test],
         on_test=CurvePointView(**vars(curve.on_test(threshold))),
+        open_field_confidences=open_fields,
     )
 
 
 @router.get("/v1/policies")
 async def list_policies(session: Session) -> list[PolicyView]:
     policies = await session.scalars(select(tables.Policy).order_by(tables.Policy.document_type))
-    return [_view(p, load_operating_curve(p.confidence_model)) for p in policies]
+    return [
+        _view(
+            p,
+            load_operating_curve(p.confidence_model),
+            await _open_confidences(session, p.document_type),
+        )
+        for p in policies.all()
+    ]
 
 
 class TargetRequest(BaseModel):
@@ -96,7 +117,7 @@ async def set_target(
     policy.threshold = rounded(threshold)
     await apply_threshold(session, document_type, policy.threshold)
     await session.commit()
-    return _view(policy, curve)
+    return _view(policy, curve, await _open_confidences(session, document_type))
 
 
 class FieldCounts(BaseModel):

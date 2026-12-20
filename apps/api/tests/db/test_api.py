@@ -220,6 +220,16 @@ class TestPolicies:
         assert len(policy["test_curve"]) == len(CURVE.test)
         assert policy["highest_reachable_target"] == max(p.accuracy for p in CURVE.validation)
         assert policy["on_test"]["coverage"] == CURVE.on_test(0.9).coverage
+        assert policy["open_field_confidences"] == [0.3, 0.42, 0.95, 0.96, 0.97, 0.99]
+
+    def test_reviewed_fields_leave_the_open_confidences(
+        self, db_client: TestClient, empty_db: str
+    ) -> None:
+        [first, *_] = _seed_three(empty_db)
+        _review(db_client, first, "tax_price", "1", action="confirm")
+        [policy] = db_client.get("/v1/policies").json()
+        assert 0.42 not in policy["open_field_confidences"]
+        assert len(policy["open_field_confidences"]) == 5
 
     def test_a_new_target_sets_the_threshold_and_re_decides_open_fields(
         self, db_client: TestClient, empty_db: str

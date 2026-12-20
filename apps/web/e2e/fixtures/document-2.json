@@ -1,0 +1,236 @@
+{
+ "id": "6a2bc111-56ed-4b8c-8da7-c1f133033ee7",
+ "reference": "Receipt 000",
+ "document_type": "receipt",
+ "status": "needs_review",
+ "source": "cord-test-mild",
+ "created_at": "2026-12-20T16:46:49.186366Z",
+ "fields_total": 8,
+ "auto_accepted": 3,
+ "needs_review": 5,
+ "confirmed": 0,
+ "corrected": 0,
+ "lowest_confidence": 0.1897,
+ "model": "extract.fast",
+ "confidence_model": "receipt_v1-cord-mild",
+ "threshold": 0.9346,
+ "target_accuracy": 0.98,
+ "page": {
+  "number": 1,
+  "width": 216,
+  "height": 324,
+  "image_url": "/v1/documents/6a2bc111-56ed-4b8c-8da7-c1f133033ee7/pages/1/image"
+ },
+ "fields": [
+  {
+   "name": "subtotal_price",
+   "label": "Subtotal",
+   "kind": "amount",
+   "value": "-10.56",
+   "extracted_value": "-10.56",
+   "confidence": 0.1897,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": true,
+    "agrees": false,
+    "grounded": false,
+    "validator": "fail",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [
+    "60.000"
+   ],
+   "matches_answer_key": false
+  },
+  {
+   "name": "discount_price",
+   "label": "Discount",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.7737,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": false,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [
+    "-60.000"
+   ],
+   "matches_answer_key": false
+  },
+  {
+   "name": "service_price",
+   "label": "Service charge",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.7737,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": false,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "tax_price",
+   "label": "Tax",
+   "kind": "amount",
+   "value": "7.45",
+   "extracted_value": "7.45",
+   "confidence": 0.1897,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": true,
+    "agrees": false,
+    "grounded": false,
+    "validator": "fail",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [
+    "5.455"
+   ],
+   "matches_answer_key": false
+  },
+  {
+   "name": "total_price",
+   "label": "Total",
+   "kind": "amount",
+   "value": "60.000",
+   "extracted_value": "60.000",
+   "confidence": 0.8006,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": true,
+    "agrees": true,
+    "grounded": false,
+    "validator": "fail",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [
+    "60.000"
+   ],
+   "matches_answer_key": true
+  },
+  {
+   "name": "cash_price",
+   "label": "Cash tendered",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "change_price",
+   "label": "Change",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "credit_card_price",
+   "label": "Card payment",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [
+    "60.000"
+   ],
+   "matches_answer_key": false
+  }
+ ],
+ "items": [
+  {
+   "name": "MBS",
+   "price": "60.00",
+   "quantity": "1.00"
+  },
+  {
+   "name": "ZE CHE YUAN NG AUTOR",
+   "price": "10.00",
+   "quantity": null
+  }
+ ],
+ "checks": [
+  {
+   "name": "items_sum",
+   "fields": [
+    "subtotal_price",
+    "total_price"
+   ],
+   "status": "fail"
+  },
+  {
+   "name": "total_from_subtotal",
+   "fields": [
+    "subtotal_price",
+    "total_price",
+    "tax_price"
+   ],
+   "status": "fail"
+  },
+  {
+   "name": "change_from_cash",
+   "fields": [
+    "cash_price",
+    "total_price",
+    "change_price"
+   ],
+   "status": "skip"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "document_type": "receipt",
+  "documents": 100,
+  "documents_completed": 43,
+  "straight_through": 43,
+  "straight_through_rate": 0.43,
+  "fields": {
+   "auto_accepted": 631,
+   "needs_review": 169,
+   "confirmed": 0,
+   "corrected": 0
+  },
+  "reviews": 0,
+  "median_review_seconds": null,
+  "answer_key": {
+   "auto_accepted_checked": 631,
+   "auto_accepted_right": 612,
+   "auto_accepted_accuracy": 0.9698890649762282
+  }
+ }
+]

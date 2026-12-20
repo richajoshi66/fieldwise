@@ -1,0 +1,237 @@
+{
+ "id": "c5ce28e3-11c3-4ff0-8e08-525f3bca29c9",
+ "reference": "Receipt 011",
+ "document_type": "receipt",
+ "status": "needs_review",
+ "source": "cord-test-mild",
+ "created_at": "2026-12-20T16:46:49.186366Z",
+ "fields_total": 8,
+ "auto_accepted": 6,
+ "needs_review": 2,
+ "confirmed": 0,
+ "corrected": 0,
+ "lowest_confidence": 0.7271,
+ "model": "extract.fast",
+ "confidence_model": "receipt_v1-cord-mild",
+ "threshold": 0.9346,
+ "target_accuracy": 0.98,
+ "page": {
+  "number": 1,
+  "width": 288,
+  "height": 432,
+  "image_url": "/v1/documents/c5ce28e3-11c3-4ff0-8e08-525f3bca29c9/pages/1/image"
+ },
+ "fields": [
+  {
+   "name": "subtotal_price",
+   "label": "Subtotal",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "discount_price",
+   "label": "Discount",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "service_price",
+   "label": "Service charge",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "tax_price",
+   "label": "Tax",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  },
+  {
+   "name": "total_price",
+   "label": "Total",
+   "kind": "amount",
+   "value": "230,000",
+   "extracted_value": "230,000",
+   "confidence": 0.9786,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": true,
+    "agrees": true,
+    "grounded": true,
+    "validator": "pass",
+    "page_readable": true
+   },
+   "provenance": {
+    "box": [
+     0.4896,
+     0.4699,
+     0.7083,
+     0.5324
+    ],
+    "ocr_score": 0.9327,
+    "occurrences": 1
+   },
+   "answer_key": [
+    "230,000"
+   ],
+   "matches_answer_key": true
+  },
+  {
+   "name": "cash_price",
+   "label": "Cash tendered",
+   "kind": "amount",
+   "value": "230,000",
+   "extracted_value": "230,000",
+   "confidence": 0.7271,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": true,
+    "agrees": false,
+    "grounded": true,
+    "validator": "pass",
+    "page_readable": true
+   },
+   "provenance": {
+    "box": [
+     0.4896,
+     0.4699,
+     0.7083,
+     0.5324
+    ],
+    "ocr_score": 0.9327,
+    "occurrences": 1
+   },
+   "answer_key": [
+    "230,000"
+   ],
+   "matches_answer_key": true
+  },
+  {
+   "name": "change_price",
+   "label": "Change",
+   "kind": "amount",
+   "value": "0",
+   "extracted_value": "0",
+   "confidence": 0.8631,
+   "status": "needs_review",
+   "version": 1,
+   "signals": {
+    "present": true,
+    "agrees": true,
+    "grounded": false,
+    "validator": "pass",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [
+    "0"
+   ],
+   "matches_answer_key": true
+  },
+  {
+   "name": "credit_card_price",
+   "label": "Card payment",
+   "kind": "amount",
+   "value": null,
+   "extracted_value": null,
+   "confidence": 0.9832,
+   "status": "auto_accepted",
+   "version": 1,
+   "signals": {
+    "present": false,
+    "agrees": true,
+    "grounded": false,
+    "validator": "none",
+    "page_readable": true
+   },
+   "provenance": null,
+   "answer_key": [],
+   "matches_answer_key": true
+  }
+ ],
+ "items": [],
+ "checks": [
+  {
+   "name": "items_sum",
+   "fields": [
+    "total_price"
+   ],
+   "status": "skip"
+  },
+  {
+   "name": "total_from_subtotal",
+   "fields": [
+    "subtotal_price",
+    "total_price"
+   ],
+   "status": "skip"
+  },
+  {
+   "name": "change_from_cash",
+   "fields": [
+    "cash_price",
+    "total_price",
+    "change_price"
+   ],
+   "status": "pass"
+  }
+ ]
+}

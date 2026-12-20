@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from evals import cord
+from evals import cord, report
 from evals.cassette import CassetteModel
-from evals.run import Pacer, build_result, evaluate, render_report, write_summary
+from evals.run import Pacer, build_result, evaluate
 from fieldwise.ai.catalog import ModelCatalog
 from fieldwise.ai.gateway import ModelGateway
 
@@ -50,8 +50,7 @@ async def test_replayed_evaluation_scores_every_receipt(
     results_dir = tmp_path / "results"
     (results_dir / "cord-test").mkdir(parents=True)
     (results_dir / "cord-test" / "extract.fast.json").write_text(json.dumps(result))
-    write_summary(results_dir, results_dir / "summary.json")
-    report = render_report(results_dir)
+    report.write_all(results_dir)
 
     summary = json.loads((results_dir / "summary.json").read_text())
     assert {m["metric"] for m in summary["metrics"]} == {
@@ -59,7 +58,8 @@ async def test_replayed_evaluation_scores_every_receipt(
         "field_accuracy",
         "invented_values",
     }
-    assert "| total_price | 3 |" in report
+    assert "| total_price | 3 |" in (tmp_path / "RESULTS.md").read_text()
+    assert "## Field confidence" not in (tmp_path / "RESULTS.md").read_text()
 
 
 async def test_a_receipt_without_a_recording_counts_as_failed(gateway: ModelGateway) -> None:

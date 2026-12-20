@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1951d06ec0f44dee9cbb729d3394ba3b7c96e92e3555cf7928391d3dc1d9ae1c",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:36:27+00:00",
+  "latency_ms": 3994.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 181,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"GRAINS PAN BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"20,500\"\n    },\n    {\n      \"name\": \"ICED HIBISCUS LYCHEE TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"37,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"57,500\",\n  \"cash_price\": \"7,500\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

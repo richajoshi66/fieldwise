@@ -1,0 +1,15 @@
+{
+  "request_sha256": "95a318097e2857e02efef788dfb7a50351b186b765a53332b59072317c3f9ca6",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:42:40+00:00",
+  "latency_ms": 4866.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 191,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SAYAP\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    },\n    {\n      \"name\": \"PAHA BAWAH\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    }\n  ],\n  \"subtotal_price\": \"27,272\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2,700\",\n  \"total_price\": \"30,000\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"20,000\",\n  \"credit_card_price\": null\n}"
+}

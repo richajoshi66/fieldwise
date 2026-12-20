@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6de716a019819db04cee23d842942df466b32391b4409ce534dc232ba7b748d6",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:44:41+00:00",
+  "latency_ms": 3649.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1252,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Arem Arem\",\n      \"quantity\": \"2x\",\n      \"price\": \"24.000\"\n    },\n    {\n      \"name\": \"Kroket\",\n      \"quantity\": \"1x\",\n      \"price\": \"12.000\"\n    }\n  ],\n  \"subtotal_price\": \"Rp 36.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"Rp 3.600\",\n  \"total_price\": \"Rp 39.600\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

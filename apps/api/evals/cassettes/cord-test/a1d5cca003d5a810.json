@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a1d5cca003d5a8103dd017070f79b4eaa636e69142e3e13e0e7bbcafe5c79148",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:32:01+00:00",
+  "latency_ms": 2065.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1250,
+    "output_tokens": 210,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BUBUR GO\",\n      \"quantity\": \"2\",\n      \"price\": \"40.000\"\n    },\n    {\n      \"name\": \"PUYUH GO\",\n      \"quantity\": null,\n      \"price\": \"6.000\"\n    },\n    {\n      \"name\": \"SATEZATIZGO\",\n      \"quantity\": \"3\",\n      \"price\": \"9.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"55.000\",\n  \"cash_price\": \"55.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

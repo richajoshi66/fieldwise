@@ -1,0 +1,15 @@
+{
+  "request_sha256": "28c589db1cd67d5e85f84caba489f6d242d112ed99cf221e9ae30be4ea211787",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:28:17+00:00",
+  "latency_ms": 5952.4,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 465,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Tahu Isi\",\n      \"quantity\": \"2\",\n      \"price\": \"78,000\"\n    },\n    {\n      \"name\": \"Tea\",\n      \"quantity\": \"5\",\n      \"price\": \"30,000\"\n    },\n    {\n      \"name\": \"Kepiting 7-8.4ons - Chilly 0.7\",\n      \"quantity\": \"1\",\n      \"price\": \"297,490\"\n    },\n    {\n      \"name\": \"Udang Telur Asin - Regular\",\n      \"quantity\": \"1\",\n      \"price\": \"47,500\"\n    },\n    {\n      \"name\": \"Kailan 2 Rasa\",\n      \"quantity\": \"1\",\n      \"price\": \"45,000\"\n    },\n    {\n      \"name\": \"Mantau - 2 pcs\",\n      \"quantity\": \"1\",\n      \"price\": \"25,000\"\n    },\n    {\n      \"name\": \"Sweet Tea\",\n      \"quantity\": \"2\",\n      \"price\": \"16,000\"\n    },\n    {\n      \"name\": \"Nasi Putih\",\n      \"quantity\": \"7\",\n      \"price\": \"42,000\"\n    },\n    {\n      \"name\": \"Mantau - 3 pcs\",\n      \"quantity\": \"1\",\n      \"price\": \"37,500\"\n    }\n  ],\n  \"subtotal_price\": \"618,490\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"61,849\",\n  \"total_price\": \"680,500\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

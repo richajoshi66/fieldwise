@@ -1,0 +1,15 @@
+{
+  "request_sha256": "76fa94c73ed8ee12f19273261bd8d7b82c7e71cb48efd4101da6249bdae288fd",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:45:56+00:00",
+  "latency_ms": 12165.3,
+  "attempts": 3,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 396,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1Prs Sop Sui Jiao\",\n      \"quantity\": null,\n      \"price\": \"33,000\"\n    },\n    {\n      \"name\": \"1Prs Ha Kaou Udng\",\n      \"quantity\": null,\n      \"price\": \"28,000\"\n    },\n    {\n      \"name\": \"1Prs Sio May Kpting\",\n      \"quantity\": null,\n      \"price\": \"23,500\"\n    },\n    {\n      \"name\": \"1Prs Siomay Kmbinasi\",\n      \"quantity\": null,\n      \"price\": \"23,000\"\n    },\n    {\n      \"name\": \"1Prs Leng Hong Kien\",\n      \"quantity\": null,\n      \"price\": \"30,000\"\n    },\n    {\n      \"name\": \"1Prs Mie Kokung Trsi\",\n      \"quantity\": null,\n      \"price\": \"35,500\"\n    },\n    {\n      \"name\": \"1Glsl Es Teh Tawar\",\n      \"quantity\": null,\n      \"price\": \"7,000\"\n    }\n  ],\n  \"subtotal_price\": \"180,000\",\n  \"discount_price\": null,\n  \"service_price\": \"9,000\",\n  \"tax_price\": \"18,900\",\n  \"total_price\": \"207,900\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

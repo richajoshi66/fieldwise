@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c1f543516ee95ed22546211807a2f63bbfd88772ca1bf6e72a1f7522112c9a33",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:46:54+00:00",
+  "latency_ms": 3906.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 160,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Soft Ori 3 Top\\nTop Oreo\\nTop Oreo\\nTop Banana\",\n      \"quantity\": \"1\",\n      \"price\": \"17,272\"\n    }\n  ],\n  \"subtotal_price\": \"17,272\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,727\",\n  \"total_price\": \"18,999\",\n  \"cash_price\": \"18,999\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

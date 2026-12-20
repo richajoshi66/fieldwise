@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9415e745764ece147063788d77f0c9fe8109b25fb0d73f8bd48bd581a6a3b69f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:49:36+00:00",
+  "latency_ms": 4326.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 192,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"ISI CAMPUR\",\n      \"quantity\": \"1\",\n      \"price\": \"43.636\"\n    },\n    {\n      \"name\": \"A.MINERAL BOTOL\",\n      \"quantity\": \"1\",\n      \"price\": \"8.000\"\n    }\n  ],\n  \"subtotal_price\": \"51.636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"5.164\",\n  \"total_price\": \"56.800\",\n  \"cash_price\": \"110.000\",\n  \"change_price\": \"53.200\",\n  \"credit_card_price\": null\n}"
+}

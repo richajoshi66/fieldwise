@@ -1,0 +1,15 @@
+{
+  "request_sha256": "491764c1db3aecc7f55a9fd21d13fb5d68eea7b1b0a8b6c2d8855aa8c8c13d1f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:51:43+00:00",
+  "latency_ms": 5245.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 239,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"HAZELNUT CHOCO MT ( R )\\nPEARL ( R )\",\n      \"quantity\": \"1\",\n      \"price\": \"24,000\"\n    },\n    {\n      \"name\": \"PEARL ( R )\",\n      \"quantity\": null,\n      \"price\": \"4,000\"\n    },\n    {\n      \"name\": \"HAZELNUT CHOCO MT ( R )\",\n      \"quantity\": \"1\",\n      \"price\": \"24,000\"\n    }\n  ],\n  \"subtotal_price\": \"52,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"52,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"52,000\"\n}"
+}

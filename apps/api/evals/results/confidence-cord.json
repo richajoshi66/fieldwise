@@ -1,0 +1,203 @@
+{
+  "dataset": "naver-clova-ix/cord-v2",
+  "fit_split": "validation",
+  "report_split": "test",
+  "answer_model": "extract.fast",
+  "second_model": "extract.fast.sample",
+  "ocr_engine": "rapidocr 3.10.1",
+  "confidence_model": {
+    "version": "receipt_v1-cord",
+    "intercept": 4.204873728929568,
+    "weights": {
+      "present": -0.49611806900927236,
+      "agrees": 0.9400290652514085,
+      "present_and_grounded": -0.5479954923624889,
+      "validator_pass": 0.6754464724210669,
+      "validator_fail": 0.12471832947757697
+    }
+  },
+  "commit": "980fdc0",
+  "date": "2026-12-20",
+  "fields": {
+    "validation": 800,
+    "test": 800
+  },
+  "errors": {
+    "validation": 6,
+    "test": 13
+  },
+  "signals_on_test": [
+    {
+      "signal": "all fields",
+      "fields": 800,
+      "errors": 13,
+      "accuracy": 0.98375
+    },
+    {
+      "signal": "value extracted",
+      "fields": 361,
+      "errors": 8,
+      "accuracy": 0.9778393351800554
+    },
+    {
+      "signal": "no value extracted",
+      "fields": 439,
+      "errors": 5,
+      "accuracy": 0.9886104783599089
+    },
+    {
+      "signal": "readings agree",
+      "fields": 797,
+      "errors": 12,
+      "accuracy": 0.9849435382685069
+    },
+    {
+      "signal": "readings disagree",
+      "fields": 3,
+      "errors": 1,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "signal": "extracted and grounded in OCR",
+      "fields": 334,
+      "errors": 8,
+      "accuracy": 0.9760479041916168
+    },
+    {
+      "signal": "extracted, not found in OCR",
+      "fields": 27,
+      "errors": 0,
+      "accuracy": 1.0
+    },
+    {
+      "signal": "a validator passed",
+      "fields": 309,
+      "errors": 4,
+      "accuracy": 0.9870550161812298
+    },
+    {
+      "signal": "validators failed",
+      "fields": 4,
+      "errors": 0,
+      "accuracy": 1.0
+    }
+  ],
+  "scorers": [
+    {
+      "scorer": "calibrated signals",
+      "aurc": 0.01121803912958693,
+      "ece": 0.00886979427170742,
+      "brier": 0.01593273072145371,
+      "curve": [
+        {
+          "threshold": 0.9952,
+          "coverage": 0.02875,
+          "risk": 0.0
+        },
+        {
+          "threshold": 0.9942,
+          "coverage": 0.57625,
+          "risk": 0.010845986984815618
+        },
+        {
+          "threshold": 0.9916,
+          "coverage": 0.9325,
+          "risk": 0.012064343163538873
+        },
+        {
+          "threshold": 0.9905,
+          "coverage": 0.9375,
+          "risk": 0.012
+        },
+        {
+          "threshold": 0.9856,
+          "coverage": 0.9425,
+          "risk": 0.011936339522546418
+        },
+        {
+          "threshold": 0.9853,
+          "coverage": 0.94375,
+          "risk": 0.011920529801324504
+        },
+        {
+          "threshold": 0.9837,
+          "coverage": 0.9975,
+          "risk": 0.015037593984962405
+        },
+        {
+          "threshold": 0.9789,
+          "coverage": 0.99875,
+          "risk": 0.015018773466833541
+        },
+        {
+          "threshold": 0.9593,
+          "coverage": 1.0,
+          "risk": 0.01625
+        }
+      ]
+    },
+    {
+      "scorer": "agreement only",
+      "aurc": 0.0150609375,
+      "ece": 0.01750000000000001,
+      "brier": 0.0175,
+      "curve": [
+        {
+          "threshold": 1.0,
+          "coverage": 0.99625,
+          "risk": 0.015056461731493099
+        },
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "risk": 0.01625
+        }
+      ]
+    },
+    {
+      "scorer": "no confidence (accept everything)",
+      "aurc": 0.01625,
+      "ece": 0.008750000000000036,
+      "brier": 0.0160625,
+      "curve": [
+        {
+          "threshold": 0.9925,
+          "coverage": 1.0,
+          "risk": 0.01625
+        }
+      ]
+    }
+  ],
+  "operating_points": [
+    {
+      "target_accuracy": 0.99,
+      "threshold": 0.9593,
+      "fields_accepted": 800,
+      "coverage": 1.0,
+      "accepted_accuracy": 0.98375,
+      "accepted_accuracy_95ci": [
+        0.9723969873287378,
+        0.9904792808315565
+      ],
+      "accepted_errors": 13,
+      "straight_through_documents": 100,
+      "straight_through_rate": 1.0,
+      "straight_through_all_right": 90
+    },
+    {
+      "target_accuracy": 0.995,
+      "threshold": 0.9942,
+      "fields_accepted": 461,
+      "coverage": 0.57625,
+      "accepted_accuracy": 0.9891540130151844,
+      "accepted_accuracy_95ci": [
+        0.9748643146831624,
+        0.9953586601968827
+      ],
+      "accepted_errors": 5,
+      "straight_through_documents": 2,
+      "straight_through_rate": 0.02,
+      "straight_through_all_right": 2
+    }
+  ]
+}

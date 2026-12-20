@@ -1,0 +1,15 @@
+{
+  "request_sha256": "bdf9250eff61d9d489446b86743812619ba70a62a46365d085c163f551f2135a",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:38:05+00:00",
+  "latency_ms": 5509.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 177,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Nasi CampurBali\",\n      \"quantity\": \"1\",\n      \"price\": \"52.000\"\n    },\n    {\n      \"name\": \"Lemon\",\n      \"quantity\": \"1\",\n      \"price\": \"22.000\"\n    }\n  ],\n  \"subtotal_price\": \"74.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"7.400\",\n  \"total_price\": null,\n  \"cash_price\": \"81.400\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

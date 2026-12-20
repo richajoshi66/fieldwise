@@ -1,0 +1,15 @@
+{
+  "request_sha256": "2f6ffcc96d894dd8fa884fcd19ddf2348fe9c7f1126fb4e7424e04641d5c7b67",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:27:00+00:00",
+  "latency_ms": 6908.1,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 178,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"S-Bubble Milk Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"20,000\"\n    },\n    {\n      \"name\": \"S-Caramel Milk Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"20,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"40,000\",\n  \"cash_price\": \"40,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

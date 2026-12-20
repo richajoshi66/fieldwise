@@ -6,6 +6,9 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
+- Field confidence: grounding of amounts in independent OCR (RapidOCR, outputs committed), receipt arithmetic validators with a rounding tolerance, a sampled second reading for agreement, and a logistic-regression confidence model fitted on CORD validation and stored as versioned JSON.
+- Confidence metrics on CORD test: risk-coverage curve and chart, AURC, expected calibration error, Brier score, straight-through rate at thresholds chosen on validation, with Wilson intervals.
+- Gemini adapter accepts `temperature` and `seed` options and rejects unknown ones.
 - Model layer: logical model names in `config/models.toml`, a gateway, and a Gemini adapter with schema-constrained JSON and bounded, hint-aware retries.
 - Receipt extraction validated against a Pydantic schema; amount normalisation with property tests.
 - Evaluation harness for the CORD receipt dataset with record-and-replay of model replies, a replay smoke test in CI, and a first baseline with a manual review of every imperfect receipt.

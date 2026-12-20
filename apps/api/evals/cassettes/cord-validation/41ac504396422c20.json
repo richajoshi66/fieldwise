@@ -1,0 +1,15 @@
+{
+  "request_sha256": "41ac504396422c205601bf4079a1d0ed462fe2229f367731ae804d36b653e385",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:37:27+00:00",
+  "latency_ms": 4411.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"ROTI UNYIL\",\n      \"quantity\": \"170\",\n      \"price\": \"272.000\"\n    },\n    {\n      \"name\": \"PAPER BAG BESAR\",\n      \"quantity\": \"1\",\n      \"price\": \"6.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"278.000\",\n  \"cash_price\": \"300.000\",\n  \"change_price\": \"22.000\",\n  \"credit_card_price\": null\n}"
+}

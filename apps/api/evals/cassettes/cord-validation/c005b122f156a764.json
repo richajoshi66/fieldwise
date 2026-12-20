@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c005b122f156a764e31fb7cc98f4076f53948bf750a99f55f704143ce2b879ff",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:33:21+00:00",
+  "latency_ms": 3927.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 160,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"S-Ovaltine\\n50%\",\n      \"quantity\": \"1\",\n      \"price\": \"20,000\"\n    }\n  ],\n  \"subtotal_price\": \"18,181\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,818\",\n  \"total_price\": \"20,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"80,000\",\n  \"credit_card_price\": null\n}"
+}

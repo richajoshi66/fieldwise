@@ -1,0 +1,15 @@
+{
+  "request_sha256": "60496200eaf560673fb52f3dba67342f782c70c9acda7a1a570255be51ca3143",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:49:23+00:00",
+  "latency_ms": 3306.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1223,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Populaire Chocolate\",\n      \"quantity\": \"1\",\n      \"price\": \"4,500\"\n    },\n    {\n      \"name\": \"Paddle Pop Choco Magma\",\n      \"quantity\": \"1\",\n      \"price\": \"3,000\"\n    }\n  ],\n  \"subtotal_price\": \"7,500\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"750\",\n  \"total_price\": \"8,250\",\n  \"cash_price\": \"10,000\",\n  \"change_price\": \"1,800\",\n  \"credit_card_price\": null\n}"
+}

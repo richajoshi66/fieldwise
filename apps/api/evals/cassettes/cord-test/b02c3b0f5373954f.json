@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b02c3b0f5373954f1bead1005bafa1caf94948fe4e01a93cdb111473ab9323ab",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:25:32+00:00",
+  "latency_ms": 3013.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 150,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"THAI ICED GREEN TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"24.000\"\n    }\n  ],\n  \"subtotal_price\": \"24.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"24.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"26.000\",\n  \"credit_card_price\": null\n}"
+}

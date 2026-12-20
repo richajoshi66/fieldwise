@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ed8a73b1a71d776176ae54445c885dcfd6fa62dac52421556ec48804e5fbc3d8",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:43:36+00:00",
+  "latency_ms": 3855.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 161,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"M-Caramel Black Tea @28,000\\n70%\\nLess Ice\",\n      \"quantity\": \"1\",\n      \"price\": \"28,000\"\n    }\n  ],\n  \"subtotal_price\": \"28,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"0\",\n  \"total_price\": \"28,000\",\n  \"cash_price\": \"28,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

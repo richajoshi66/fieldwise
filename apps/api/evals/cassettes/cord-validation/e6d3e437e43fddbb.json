@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e6d3e437e43fddbba2e7df5fa1536f2123aa2972fc370c14d380be6d15c045e0",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:53:10+00:00",
+  "latency_ms": 2103.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 201,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Giant Squid\\nC.Finishing - Cut Rp. 0\\nB.Spicy Level - Extreme Hot Rp. 0\\nA.Flavour - Salt & Pepper Rp. 0\",\n      \"quantity\": \"x1\",\n      \"price\": \"Rp. 39.000\"\n    }\n  ],\n  \"subtotal_price\": \"Rp. 39.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"Rp. 39.000\",\n  \"cash_price\": \"Rp. 50.000\",\n  \"change_price\": \"Rp. 11.000\",\n  \"credit_card_price\": null\n}"
+}

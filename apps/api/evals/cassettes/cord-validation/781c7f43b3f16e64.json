@@ -1,0 +1,15 @@
+{
+  "request_sha256": "781c7f43b3f16e6490e6fcc0abca63ac487e679a8a2ec9f024de7f8e51e86a5e",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:44:25+00:00",
+  "latency_ms": 5355.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1240,
+    "output_tokens": 279,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Se'I Sapi Sambal Matah ( R )\",\n      \"quantity\": \"1\",\n      \"price\": \"20.000\"\n    },\n    {\n      \"name\": \"Se'I Sapi Lada Hitam (J)\",\n      \"quantity\": \"1\",\n      \"price\": \"35.000\"\n    },\n    {\n      \"name\": \"Nasi Putih\",\n      \"quantity\": \"2\",\n      \"price\": \"10.000\"\n    },\n    {\n      \"name\": \"Milk Shake Coklat\",\n      \"quantity\": \"1\",\n      \"price\": \"16.000\"\n    }\n  ],\n  \"subtotal_price\": \"81.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"8.100\",\n  \"total_price\": \"89.100\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"89.100\"\n}"
+}

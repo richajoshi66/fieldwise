@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7c688f23b57d41f7e968723c94e5838cc89cf5cd601bb4160a79bcc9edfdafe7",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:52:11+00:00",
+  "latency_ms": 3281.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 187,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1023-Chocochip & Walnut\",\n      \"quantity\": \"1\",\n      \"price\": \"29.000\"\n    },\n    {\n      \"name\": \"6001-Plastic Bag Small\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"29.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"71.000\",\n  \"credit_card_price\": null\n}"
+}

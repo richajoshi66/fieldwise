@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c7de13a424e5369b2958336181b80448e25419acacc0cb0e240a1e44cc887ae2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:23:07+00:00",
+  "latency_ms": 1864.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 219,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"[REG] BLACK SAKURA\",\n      \"quantity\": \"1\",\n      \"price\": \"45,455\"\n    },\n    {\n      \"name\": \"COOKIE DOH SAUCES\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"NATA DE COCO\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"45,455\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4,545\",\n  \"total_price\": \"50,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"50,000\"\n}"
+}

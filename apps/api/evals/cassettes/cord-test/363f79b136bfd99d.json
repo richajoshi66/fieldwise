@@ -1,0 +1,15 @@
+{
+  "request_sha256": "363f79b136bfd99d9ae06ef78d294120e6e176663140c18960ca47ad245f0571",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:30:02+00:00",
+  "latency_ms": 3430.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 148,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TRIPPLE CHEESE\",\n      \"quantity\": \"1\",\n      \"price\": \"17,000\"\n    }\n  ],\n  \"subtotal_price\": \"17,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"17,000\",\n  \"cash_price\": \"22,000\",\n  \"change_price\": \"5,000\",\n  \"credit_card_price\": null\n}"
+}

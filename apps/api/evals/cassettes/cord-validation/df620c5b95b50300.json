@@ -1,0 +1,15 @@
+{
+  "request_sha256": "df620c5b95b503007271efd5cb9f1bc243df76de6e0966e6616376af7c9eaae0",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:44:06+00:00",
+  "latency_ms": 4695.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 216,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TALAM UNGU\",\n      \"quantity\": \"3X\",\n      \"price\": \"19,500\"\n    },\n    {\n      \"name\": \"AMOUNT\",\n      \"quantity\": null,\n      \"price\": \"-7,800\"\n    },\n    {\n      \"name\": \"MIKA KECIL\",\n      \"quantity\": \"1X\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"11,700\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"11,700\",\n  \"cash_price\": \"20,000\",\n  \"change_price\": \"8,300\",\n  \"credit_card_price\": null\n}"
+}

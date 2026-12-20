@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3419fc1a6fa938894dcfb18829021914c0efcc8dd645051aa65002535de571da",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:26:36+00:00",
+  "latency_ms": 1396.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"6 Pcs Cheese Tart\\nBox of 6\\nPP Carrier\",\n      \"quantity\": null,\n      \"price\": \"165000.00\"\n    }\n  ],\n  \"subtotal_price\": \"Rp165000.00\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"Rp15000.00\",\n  \"total_price\": \"Rp165000.00\",\n  \"cash_price\": \"Rp200000.00\",\n  \"change_price\": \"Rp35000.00\",\n  \"credit_card_price\": null\n}"
+}

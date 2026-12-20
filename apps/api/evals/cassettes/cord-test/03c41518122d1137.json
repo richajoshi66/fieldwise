@@ -1,0 +1,15 @@
+{
+  "request_sha256": "03c41518122d11378684cc1c1e120fadf81864a55704dd6ba1284147f4011726",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:24:46+00:00",
+  "latency_ms": 10878.0,
+  "attempts": 3,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 180,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TWIST DONUT\",\n      \"quantity\": \"6\",\n      \"price\": \"54,000\"\n    },\n    {\n      \"name\": \"REDBEAN BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"9,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"63,000\",\n  \"cash_price\": \"70,000\",\n  \"change_price\": \"7,000\",\n  \"credit_card_price\": null\n}"
+}

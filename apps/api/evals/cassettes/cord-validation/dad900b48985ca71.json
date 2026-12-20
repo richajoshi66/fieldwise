@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dad900b48985ca71800ef6b37631d07494150b173d09a7016a4176a7f1103503",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:46:27+00:00",
+  "latency_ms": 1408.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 134,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Nasi (MLY)\",\n      \"quantity\": \"1\",\n      \"price\": \"6.000\"\n    }\n  ],\n  \"subtotal_price\": \"6.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"6.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

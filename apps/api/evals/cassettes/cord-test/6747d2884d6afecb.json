@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6747d2884d6afecb3db10be9c7c9ac921a1198dd4c3b78ecbc85020d1095217f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:22:40+00:00",
+  "latency_ms": 5315.5,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 143,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"DONAT GULA\",\n      \"quantity\": \"1X\",\n      \"price\": \"11,000\"\n    }\n  ],\n  \"subtotal_price\": \"11,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"11,000\",\n  \"cash_price\": \"11,000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

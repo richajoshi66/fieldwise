@@ -1,0 +1,15 @@
+{
+  "request_sha256": "05bce4d8f39b85f9b76a665f523149c3e61b3db4b554f4d1e5a0cdf29f4ea4d6",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:23:36+00:00",
+  "latency_ms": 1412.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 189,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BASO KUAH\",\n      \"quantity\": \"1\",\n      \"price\": \"43.636\"\n    },\n    {\n      \"name\": \"A.MINERAL GELAS\",\n      \"quantity\": \"1\",\n      \"price\": \"3.000\"\n    }\n  ],\n  \"subtotal_price\": \"46.636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4.664\",\n  \"total_price\": \"51.300\",\n  \"cash_price\": \"52.000\",\n  \"change_price\": \"700\",\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "77fd9ec7f5c95c5b684db69146a098299e50f284fdb802d7ca7ef5fb4f5c0e55",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:24:01+00:00",
+  "latency_ms": 2342.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 329,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Goblin's Mace\",\n      \"quantity\": \"1\",\n      \"price\": \"25,000\"\n    },\n    {\n      \"name\": \"Mozarella Hot Dog\",\n      \"quantity\": \"2\",\n      \"price\": \"38,000\"\n    },\n    {\n      \"name\": \"Chili Pepper Croquette\",\n      \"quantity\": \"1\",\n      \"price\": \"14,000\"\n    },\n    {\n      \"name\": \"Cheese Croquette\",\n      \"quantity\": \"1\",\n      \"price\": \"14,000\"\n    },\n    {\n      \"name\": \"Plastik Amook\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"Plastik Putih Take Away\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"91,000\",\n  \"discount_price\": \"(0)\",\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"91,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"91,000\"\n}"
+}

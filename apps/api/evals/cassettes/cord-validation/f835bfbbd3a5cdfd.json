@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f835bfbbd3a5cdfdb4f780c6435e5aa0122f89453c1d4e66457c8783b586b941",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:52:51+00:00",
+  "latency_ms": 1582.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 156,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Choco Cheese\\nExclusive Member Car\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    }\n  ],\n  \"subtotal_price\": \"13,636\",\n  \"discount_price\": \"-2,045\",\n  \"service_price\": null,\n  \"tax_price\": \"1,159\",\n  \"total_price\": \"12,750\",\n  \"cash_price\": \"12,750\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

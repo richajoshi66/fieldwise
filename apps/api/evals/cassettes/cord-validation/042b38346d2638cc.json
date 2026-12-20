@@ -1,0 +1,15 @@
+{
+  "request_sha256": "042b38346d2638cce2015ce3b88066bf178acfe6b4f76832d865321c4074caac",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:50:23+00:00",
+  "latency_ms": 3547.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 154,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Dum Dum Thai Coffee\\n■ 1 Ice\",\n      \"quantity\": \"1\",\n      \"price\": \"19.000\"\n    }\n  ],\n  \"subtotal_price\": \"20.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"20.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"30.000\",\n  \"credit_card_price\": null\n}"
+}

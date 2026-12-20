@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ea9c8572549f2486bd9aad6706f518804ceb21d6de107fdcbd93e14dfc1b851f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:30:13+00:00",
+  "latency_ms": 2498.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 177,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1001-Choco Bun\",\n      \"quantity\": \"1\",\n      \"price\": \"22.000\"\n    },\n    {\n      \"name\": \"6001-Plastic Bag Small\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"22.000\",\n  \"cash_price\": \"22.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

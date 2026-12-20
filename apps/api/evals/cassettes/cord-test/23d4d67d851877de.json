@@ -1,0 +1,15 @@
+{
+  "request_sha256": "23d4d67d851877de69f77db172050b2026a8eaf5fca60f15171d82399a06021c",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:24:55+00:00",
+  "latency_ms": 1680.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 231,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Cap Cay Nasi Cap Cay Porsi B besar\",\n      \"quantity\": \"1\",\n      \"price\": \"65.000\"\n    },\n    {\n      \"name\": \"Minuman Teh Tawar\",\n      \"quantity\": \"2\",\n      \"price\": \"8.000\"\n    },\n    {\n      \"name\": \"Lain-lain Fu Yung Hai\",\n      \"quantity\": \"1\",\n      \"price\": \"65.000\"\n    }\n  ],\n  \"subtotal_price\": \"138.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"138.000\",\n  \"cash_price\": \"138.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

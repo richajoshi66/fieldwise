@@ -1,0 +1,15 @@
+{
+  "request_sha256": "da116f68d4ccc9f011644f297275228ae9bba9ec50149c9e83d809780b630152",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:42:16+00:00",
+  "latency_ms": 4649.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 193,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"K7 1217\",\n      \"quantity\": null,\n      \"price\": \"39,091\"\n    },\n    {\n      \"name\": \"ADD CHICKEN BOX\",\n      \"quantity\": null,\n      \"price\": \"909\"\n    }\n  ],\n  \"subtotal_price\": \"40,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4,000\",\n  \"total_price\": \"44,000\",\n  \"cash_price\": \"Rp.50,000\",\n  \"change_price\": \"Rp.6,000\",\n  \"credit_card_price\": null\n}"
+}

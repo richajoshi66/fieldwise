@@ -1,0 +1,15 @@
+{
+  "request_sha256": "809288c351f4f74970b8b6a16aaf1d90b419c376b2feff97167aac57447383b1",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:52:37+00:00",
+  "latency_ms": 4871.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 525,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PAKET BER4\",\n      \"quantity\": \"1\",\n      \"price\": \"138,182\"\n    },\n    {\n      \"name\": \"BREAD N CHEESE DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"BREAD N CHEESE DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"CRABSTICK FUSILLI DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"LIME SQUASH DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"LIME SQUASH DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"P/P SPICY TUNA DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"P/P THOUSAND ISL DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"P/P BEEF CORN\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"SUNRISE ITALIAN SODA\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"LIPTON ICE TEA DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"50% CHICKEN ROYAL\",\n      \"quantity\": \"1\",\n      \"price\": \"18,182\"\n    }\n  ],\n  \"subtotal_price\": \"156,364\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"15,636\",\n  \"total_price\": \"172,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

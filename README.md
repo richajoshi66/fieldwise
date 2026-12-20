@@ -2,7 +2,7 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** A baseline extractor and its evaluation harness are in place. Confidence calibration and the review workbench, which are the point of the project, are not built yet.
+> **Status: early development.** A baseline extractor, its evaluation harness, and a first field-confidence model are in place. The confidence model is not yet shown to work: see below. The review workbench is not built yet.
 
 ## Baseline result
 
@@ -15,6 +15,14 @@ Receipt photos from the public [CORD](https://huggingface.co/datasets/naver-clov
 Reproduce with `uv run python -m evals.run --model extract.fast` from `apps/api`. It replays the committed model replies, so it needs no API key. Method and definitions: [apps/api/evals/README.md](apps/api/evals/README.md).
 
 Reading all ten imperfect receipts by eye found **no misread value**. Two were labelling gaps in the dataset, and eight were disagreements about which field a printed amount belongs to (["Sub Total" printed with no total line](apps/api/evals/reviews/cord-test-extract-fast.md), a per-item discount, a printed zero). That is the kind of error the confidence work has to catch, and it is why "which fields can I trust?" is the question this project is built around.
+
+## Field confidence: first result
+
+Each amount field gets a probability of being right from three signals the code can check: a second sampled reading by the model, grounding of the value in independent OCR, and arithmetic between fields. A small logistic regression is fitted on CORD's validation split; thresholds are chosen there and applied unchanged to test.
+
+![Risk-coverage curve on CORD test](apps/api/evals/results/risk-coverage-cord.svg)
+
+**The honest result is that CORD cannot test it.** The signals rank fields slightly better than accepting everything, but neither accuracy target held on test. The reason: almost every remaining error is a labelling convention, where the printed value is on the page and page-based checks confirm it. The few real mistakes are about which field a value belongs to (an e-wallet payment filed as card), and the model made no misreadings at all. The next benchmark uses degraded copies of the receipts and synthetic freight documents with exact ground truth. Details: [evaluation README](apps/api/evals/README.md#field-confidence), [decision record 3](docs/adr/0003-field-confidence-from-independent-signals.md).
 
 ## Why this exists
 
@@ -29,6 +37,7 @@ The design is in [docs/DESIGN.md](docs/DESIGN.md).
 - A provider-neutral model layer: logical model names mapped by configuration, a Gemini adapter with schema-constrained output and bounded retries.
 - Receipt extraction validated against a Pydantic schema, with amounts normalised in code and property-tested.
 - An evaluation harness that records model replies and replays them, so results reproduce without a key. See [decision record 2](docs/adr/0002-transcribe-as-printed-record-and-replay.md).
+- Field confidence from checkable signals: grounding in independent OCR, arithmetic validators with a written rounding rule, agreement between two readings, and a logistic regression served from a versioned JSON file without an ML library at runtime. Risk-coverage, calibration error and straight-through rate are measured on held-out data.
 - A FastAPI service with one endpoint, `GET /health`.
 - One error envelope for every failure, a correlation id on every request and log line, and structured JSON logs.
 - Architecture rules enforced by a checker, with canary tests that prove each rule still catches a violation. See [AGENTS.md](AGENTS.md) and [the decision record](docs/adr/0001-enforce-architecture-rules-in-code.md).
@@ -61,7 +70,8 @@ Run from `apps/api`. CI runs exactly these.
 
 - [x] API foundation, architecture rules, CI
 - [x] Baseline extractor with schema-enforced output; first results table
-- [ ] Evidence grounding, validators, agreement between runs, calibrated confidence
+- [x] Evidence grounding, validators, agreement between runs, a first confidence model and its metrics
+- [ ] A benchmark with real extraction errors (degraded receipts, synthetic freight documents), where confidence can be shown to work
 - [ ] Review workbench, queue, webhooks
 - [ ] Model leaderboard, cost cascade, public demo
 

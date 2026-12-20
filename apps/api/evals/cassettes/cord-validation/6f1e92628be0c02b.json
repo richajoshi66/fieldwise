@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6f1e92628be0c02b2a809592b5ec3b68b5bb79c6f03387b4a821aac865a64c40",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:35:25+00:00",
+  "latency_ms": 7668.5,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 213,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"RedVelvet Nutella\",\n      \"quantity\": \"1\",\n      \"price\": \"280,000\"\n    },\n    {\n      \"name\": \"Free Mini Candle\",\n      \"quantity\": \".5\",\n      \"price\": null\n    },\n    {\n      \"name\": \"Large Box\",\n      \"quantity\": \"1\",\n      \"price\": null\n    }\n  ],\n  \"subtotal_price\": \"280,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"28,000\",\n  \"total_price\": \"308,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"308,000\"\n}"
+}

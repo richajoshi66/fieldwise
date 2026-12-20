@@ -1,0 +1,15 @@
+{
+  "request_sha256": "74ace6d40625ea7b00361244af023b572d72da331e2d9c17b4d42023c255d46a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:51:52+00:00",
+  "latency_ms": 2659.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 140,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"LEMONADE 22OZ\",\n      \"quantity\": \"1\",\n      \"price\": \"26,000\"\n    }\n  ],\n  \"subtotal_price\": \"26,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"26,000\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

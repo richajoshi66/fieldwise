@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6d4bd06faa47336b9ecef3c579433df251343e405025f6a814a1a62aa62b5057",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:50:52+00:00",
+  "latency_ms": 2385.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Enting2 Dua Bandeng Ori\",\n      \"quantity\": \"1\",\n      \"price\": \"31.000\"\n    },\n    {\n      \"name\": \"TAHU BAKSO Grg Ayam VC [biji\",\n      \"quantity\": \"10\",\n      \"price\": \"68.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"99.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"99.000\"\n}"
+}

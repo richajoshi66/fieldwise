@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7b8a5a1e7bf7e94d6c36169ecda7b68a1549f2a04a5aae853d3efd3feb04d03e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:39:20+00:00",
+  "latency_ms": 3393.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 223,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"French Fries\",\n      \"quantity\": \"1\",\n      \"price\": \"10,909\"\n    },\n    {\n      \"name\": \"Cheese Burger\",\n      \"quantity\": \"2\",\n      \"price\": \"36,364\"\n    },\n    {\n      \"name\": \"Milo\",\n      \"quantity\": \"1\",\n      \"price\": \"9,091\"\n    }\n  ],\n  \"subtotal_price\": \"56,364\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"5,636\",\n  \"total_price\": \"62,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"38,000\",\n  \"credit_card_price\": null\n}"
+}

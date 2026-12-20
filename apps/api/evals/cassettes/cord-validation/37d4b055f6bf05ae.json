@@ -1,0 +1,15 @@
+{
+  "request_sha256": "37d4b055f6bf05ae806b9f845f147f9432d002213de9075c57841025a728c75b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:49:42+00:00",
+  "latency_ms": 3821.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 146,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"WHOLE WHEAT PAN BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"20,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"20,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"80,000\",\n  \"credit_card_price\": null\n}"
+}

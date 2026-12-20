@@ -1,0 +1,15 @@
+{
+  "request_sha256": "83d786ce4e84dd22277966404ee827b53f82b8353692509f595ff97dc3a968cd",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:31:52+00:00",
+  "latency_ms": 5389.5,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 188,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BASO TAHU\",\n      \"quantity\": \"1\",\n      \"price\": \"43,181\"\n    },\n    {\n      \"name\": \"ES JERUK\",\n      \"quantity\": \"1\",\n      \"price\": \"13,000\"\n    }\n  ],\n  \"subtotal_price\": \"56,181\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"5,618\",\n  \"total_price\": \"61,799\",\n  \"cash_price\": \"62,000\",\n  \"change_price\": \"201\",\n  \"credit_card_price\": null\n}"
+}

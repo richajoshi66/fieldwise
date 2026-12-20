@@ -1,0 +1,15 @@
+{
+  "request_sha256": "5ab76b4578f5963fde52a9cf6f3eb63d10531a6eec8950409729f3ab733717ea",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:23:19+00:00",
+  "latency_ms": 1716.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 148,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"CINNAMON SUGAR\",\n      \"quantity\": \"1\",\n      \"price\": \"17,000\"\n    }\n  ],\n  \"subtotal_price\": \"17,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"17,000\",\n  \"cash_price\": \"20,000\",\n  \"change_price\": \"3,000\",\n  \"credit_card_price\": null\n}"
+}

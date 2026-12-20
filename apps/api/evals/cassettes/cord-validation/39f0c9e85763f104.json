@@ -1,0 +1,15 @@
+{
+  "request_sha256": "39f0c9e85763f1042808ee9d24291bebd1fde271cf85ee60a08fe88d625a6425",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:37:41+00:00",
+  "latency_ms": 6238.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 262,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"AOP Seafood\",\n      \"quantity\": \"1\",\n      \"price\": \"85,000\"\n    },\n    {\n      \"name\": \"Omurice Katsu Curry\",\n      \"quantity\": \"1\",\n      \"price\": \"95,000\"\n    },\n    {\n      \"name\": \"Earl Gray Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"35,000\"\n    },\n    {\n      \"name\": \"Hot Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"25,000\"\n    }\n  ],\n  \"subtotal_price\": \"240,000\",\n  \"discount_price\": null,\n  \"service_price\": \"21,600\",\n  \"tax_price\": \"26,160\",\n  \"total_price\": \"287,760\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

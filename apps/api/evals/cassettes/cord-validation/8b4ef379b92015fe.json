@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8b4ef379b92015fe27b0318991293bb904afc114a5e6067b5587dcb8c196105b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:51:06+00:00",
+  "latency_ms": 4356.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 263,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Mineral Water\",\n      \"quantity\": \"2\",\n      \"price\": \"18.000\"\n    },\n    {\n      \"name\": \"Teh Tawar Dingin\",\n      \"quantity\": \"1\",\n      \"price\": \"11.000\"\n    },\n    {\n      \"name\": \"Soto Betawi\",\n      \"quantity\": \"2\",\n      \"price\": \"116.000\"\n    },\n    {\n      \"name\": \"NASI PUTIH\",\n      \"quantity\": \"1\",\n      \"price\": \"9.000\"\n    }\n  ],\n  \"subtotal_price\": \"154 000\",\n  \"discount_price\": null,\n  \"service_price\": \"7 700\",\n  \"tax_price\": \"16 170\",\n  \"total_price\": \"177.870\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

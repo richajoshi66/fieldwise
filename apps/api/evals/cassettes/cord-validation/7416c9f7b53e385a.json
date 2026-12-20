@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7416c9f7b53e385ae442f8d075e86f536dde8822c752043036873c14fe56e55d",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:41:57+00:00",
+  "latency_ms": 4339.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 484,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 PAKET BER4 UP3\",\n      \"quantity\": null,\n      \"price\": \"154,545\"\n    },\n    {\n      \"name\": \"1 BREAD N CHEESE DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 TUNA DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 CRABSTICK FUSILLI DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 LEMON TEA HANGAT DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 BLACKCURRANT DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 SC/P THOUSAND IS DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 SCSC/P BBQ BEEF DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 CR/P BEEF MAYO DEL\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 SUNRISE ITALIAN SODA\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 SUNRISE ITALIAN SODA\",\n      \"quantity\": null,\n      \"price\": null\n    }\n  ],\n  \"subtotal_price\": \"154,545\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"15,455\",\n  \"total_price\": \"170,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

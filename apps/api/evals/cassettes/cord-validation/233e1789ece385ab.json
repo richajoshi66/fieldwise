@@ -1,0 +1,15 @@
+{
+  "request_sha256": "233e1789ece385abbf90256c005ed7edbde058fdd08993355c87ed24322e9f9c",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:51:12+00:00",
+  "latency_ms": 4238.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 363,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Crab Stick\",\n      \"quantity\": \"1\",\n      \"price\": \"9.000\"\n    },\n    {\n      \"name\": \"Bakso Lobster\",\n      \"quantity\": \"1\",\n      \"price\": \"10.000\"\n    },\n    {\n      \"name\": \"Sawi Putih\",\n      \"quantity\": \"1\",\n      \"price\": \"7.000\"\n    },\n    {\n      \"name\": \"Jamur Enoki\",\n      \"quantity\": \"1\",\n      \"price\": \"8.000\"\n    },\n    {\n      \"name\": \"Jamur Kuping\",\n      \"quantity\": \"1\",\n      \"price\": \"8.000\"\n    },\n    {\n      \"name\": \"Maling\",\n      \"quantity\": \"2\",\n      \"price\": \"24.000\"\n    },\n    {\n      \"name\": \"Nasi (MLY)\",\n      \"quantity\": \"1\",\n      \"price\": \"6.000\"\n    }\n  ],\n  \"subtotal_price\": \"72.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"72.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"72.000\"\n}"
+}

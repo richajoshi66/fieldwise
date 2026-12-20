@@ -1,0 +1,15 @@
+{
+  "request_sha256": "343104147231d9c311d738946037786e252ab1368c99e239afc30c85e6e60284",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:22:59+00:00",
+  "latency_ms": 5743.8,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 222,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"EGG TART\",\n      \"quantity\": \"1\",\n      \"price\": \"13,000\"\n    },\n    {\n      \"name\": \"CHOCO CUSTARD PASTRY\",\n      \"quantity\": \"2\",\n      \"price\": \"24,000\"\n    },\n    {\n      \"name\": \"REDBEAN BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"9,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"46,000\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"4,000\",\n  \"credit_card_price\": null\n}"
+}

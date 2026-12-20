@@ -1,0 +1,15 @@
+{
+  "request_sha256": "532c609f02c0a478cd22a27cce9843c752f65982a2a4ff23626a844e070143f2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:27:19+00:00",
+  "latency_ms": 1845.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 156,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Spl.Price Cadburry\",\n      \"quantity\": \"1\",\n      \"price\": \"17,727\"\n    }\n  ],\n  \"subtotal_price\": \"17,727\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,773\",\n  \"total_price\": \"19,500\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"80,500\",\n  \"credit_card_price\": null\n}"
+}

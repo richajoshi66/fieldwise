@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a97d2170d46468ba90f4d0a3644dacd589657b119fe825c706a782cabc0f1dd5",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:42:59+00:00",
+  "latency_ms": 5572.0,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 141,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Hulk Topper Package\",\n      \"quantity\": \"1\",\n      \"price\": \"100.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"100.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

@@ -8,6 +8,7 @@ import pytest
 
 from fieldwise.ai.adapters.gemini import GeminiAdapter, build_body, parse_reply, retry_delay
 from fieldwise.ai.port import (
+    ConfigurationError,
     ImagePart,
     InvalidResponseError,
     ModelSpec,
@@ -97,6 +98,30 @@ def test_thinking_level_is_sent_only_when_configured() -> None:
     assert build_body(spec, REQUEST)["generationConfig"]["thinkingConfig"] == {
         "thinkingLevel": "low"
     }
+
+
+def test_sampling_options_are_sent_as_numbers() -> None:
+    spec = ModelSpec("extract.fast.sample", "gemini", "m", {"temperature": "1.0", "seed": "17"})
+
+    config = build_body(spec, REQUEST)["generationConfig"]
+
+    assert config["temperature"] == 1.0
+    assert config["seed"] == 17
+
+
+@pytest.mark.parametrize(
+    ("options", "message"),
+    [
+        ({"top_k": "5"}, "unsupported Gemini option"),
+        ({"temperature": "warm"}, "invalid option value"),
+        ({"seed": "1.5"}, "invalid option value"),
+    ],
+)
+def test_bad_options_are_configuration_errors(options: dict[str, str], message: str) -> None:
+    spec = ModelSpec("extract.odd", "gemini", "m", options)
+
+    with pytest.raises(ConfigurationError, match=message):
+        build_body(spec, REQUEST)
 
 
 def test_reply_text_skips_thought_parts_and_reports_usage() -> None:

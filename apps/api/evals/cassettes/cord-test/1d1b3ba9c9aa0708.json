@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1d1b3ba9c9aa0708e0c72360e82fe46292b6411d1827083e678235acfb5a92b5",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:31:46+00:00",
+  "latency_ms": 11665.6,
+  "attempts": 3,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 144,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"THAI ICED TEA (L)\",\n      \"quantity\": \"1\",\n      \"price\": \"16,363\"\n    }\n  ],\n  \"subtotal_price\": \"16,363\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,636\",\n  \"total_price\": \"17,999\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

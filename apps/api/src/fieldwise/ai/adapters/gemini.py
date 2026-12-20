@@ -22,6 +22,7 @@ from typing import Any
 import httpx2
 
 from fieldwise.ai.port import (
+    ConfigurationError,
     ImagePart,
     InvalidResponseError,
     ModelSpec,
@@ -39,6 +40,28 @@ _DURATION = re.compile(r"^(\d+(?:\.\d+)?)s$")
 Sleep = Callable[[float], Awaitable[None]]
 
 
+SUPPORTED_OPTIONS = frozenset({"thinking_level", "temperature", "seed"})
+
+
+def _generation_options(spec: ModelSpec) -> dict[str, Any]:
+    unknown = sorted(set(spec.options) - SUPPORTED_OPTIONS)
+    if unknown:
+        raise ConfigurationError(
+            f"{spec.logical_name}: unsupported Gemini option(s) {', '.join(unknown)}"
+        )
+    options: dict[str, Any] = {"temperature": 0.0}
+    try:
+        if "temperature" in spec.options:
+            options["temperature"] = float(spec.options["temperature"])
+        if "seed" in spec.options:
+            options["seed"] = int(spec.options["seed"])
+    except ValueError as exc:
+        raise ConfigurationError(f"{spec.logical_name}: invalid option value: {exc}") from None
+    if "thinking_level" in spec.options:
+        options["thinkingConfig"] = {"thinkingLevel": spec.options["thinking_level"]}
+    return options
+
+
 def build_body(spec: ModelSpec, request: StructuredRequest) -> dict[str, Any]:
     """Translate a provider-neutral request into a ``generateContent`` body."""
     parts: list[dict[str, Any]] = []
@@ -52,10 +75,8 @@ def build_body(spec: ModelSpec, request: StructuredRequest) -> dict[str, Any]:
     generation_config: dict[str, Any] = {
         "responseMimeType": "application/json",
         "responseJsonSchema": dict(request.json_schema),
-        "temperature": 0,
+        **_generation_options(spec),
     }
-    if "thinking_level" in spec.options:
-        generation_config["thinkingConfig"] = {"thinkingLevel": spec.options["thinking_level"]}
 
     return {
         "systemInstruction": {"parts": [{"text": request.instructions}]},

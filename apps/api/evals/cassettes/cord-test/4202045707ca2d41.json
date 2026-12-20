@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4202045707ca2d41cb9ed433da9f1847afe653049a748238ef493b8159e309b1",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:26:00+00:00",
+  "latency_ms": 1661.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 143,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Popcorn Salt (S)\",\n      \"quantity\": \"1\",\n      \"price\": \"20.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"20.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"30.000\",\n  \"credit_card_price\": null\n}"
+}

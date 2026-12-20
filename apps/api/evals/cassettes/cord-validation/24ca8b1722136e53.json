@@ -1,0 +1,15 @@
+{
+  "request_sha256": "24ca8b1722136e53614914a8d51b86150c0afe2751ba409106bd63deb00e953b",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:37:09+00:00",
+  "latency_ms": 4199.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 230,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Gojek Chicken Chilli Sauce H\",\n      \"quantity\": \"1\",\n      \"price\": \"95,000\"\n    },\n    {\n      \"name\": \"Gojek Chicken Soy Sauce F\",\n      \"quantity\": \"1\",\n      \"price\": \"180,000\"\n    },\n    {\n      \"name\": \"Gojek French Fries\",\n      \"quantity\": \"1\",\n      \"price\": \"70,000\"\n    }\n  ],\n  \"subtotal_price\": \"345,000\",\n  \"discount_price\": \"0\",\n  \"service_price\": \"0\",\n  \"tax_price\": \"34,500\",\n  \"total_price\": \"379,500\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

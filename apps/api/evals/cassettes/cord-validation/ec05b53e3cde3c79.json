@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ec05b53e3cde3c79efc2a8411422d32bfbc032928d101082fb3338516b0e61e3",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:34:19+00:00",
+  "latency_ms": 2378.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 140,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"ES KOPI SUSU 4\",\n      \"quantity\": null,\n      \"price\": \"72.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"72.000\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"72.000\"\n}"
+}

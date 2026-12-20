@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3990ca7727d6d7376278e634e4b51de3da1e6fa4a71c91a00d1593ac431a3e5c",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:38:07+00:00",
+  "latency_ms": 2240.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 139,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"CHOCOLATE ECLAIR\",\n      \"quantity\": \"2\",\n      \"price\": \"26,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"26,000\",\n  \"cash_price\": \"26,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

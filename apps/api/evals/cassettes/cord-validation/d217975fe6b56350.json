@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d217975fe6b5635010c1c51ecf4546d76ed5876f98ba630710ecda6fd508e361",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:47:24+00:00",
+  "latency_ms": 4309.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1252,
+    "output_tokens": 568,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SOGOGI JAPCHAE\",\n      \"quantity\": \"1\",\n      \"price\": \"150,000\"\n    },\n    {\n      \"name\": \"GONG GIBAB\",\n      \"quantity\": \"7\",\n      \"price\": \"105,000\"\n    },\n    {\n      \"name\": \"CHULPAN CHEESE DAK GALBI\",\n      \"quantity\": \"1\",\n      \"price\": \"230,000\"\n    },\n    {\n      \"name\": \"CREAM TEOK PO KI\",\n      \"quantity\": \"1\",\n      \"price\": \"95,000\"\n    },\n    {\n      \"name\": \"EL KEUN HWANGTAE SUNDUBU(TUKBEGI)\",\n      \"quantity\": \"1\",\n      \"price\": \"120,000\"\n    },\n    {\n      \"name\": \"CHAM KKOT SAL\",\n      \"quantity\": \"2\",\n      \"price\": \"620,000\"\n    },\n    {\n      \"name\": \"U SAM GYEOP\",\n      \"quantity\": \"2\",\n      \"price\": \"290,000\"\n    },\n    {\n      \"name\": \"U SEOL\",\n      \"quantity\": \"2\",\n      \"price\": \"390,000\"\n    },\n    {\n      \"name\": \"U SAM GYEOP\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"ICE COFFE MIX\",\n      \"quantity\": \"3\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"ICE BLACK COFFE\",\n      \"quantity\": \"3\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"2,000,000\",\n  \"discount_price\": \"0\",\n  \"service_price\": \"140,000\",\n  \"tax_price\": \"212,460\",\n  \"total_price\": \"2,352,460\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"2,352,460\"\n}"
+}

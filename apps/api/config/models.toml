@@ -5,6 +5,16 @@
 provider = "gemini"
 model = "gemini-3.5-flash-lite"
 
+# A second, sampled reading by the same model. Agreement between it and
+# extract.fast is one of the confidence signals (self-consistency).
+[models."extract.fast.sample"]
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+
+[models."extract.fast.sample".options]
+temperature = "1.0"
+seed = "17"
+
 [models."extract.strong"]
 provider = "gemini"
 model = "gemini-3.8-flash"

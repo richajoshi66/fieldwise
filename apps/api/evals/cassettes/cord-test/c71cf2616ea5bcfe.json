@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c71cf2616ea5bcfe7d61e7534b7adca4e249fd7f72506d2c1865386a5b239970",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:29:17+00:00",
+  "latency_ms": 5665.9,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 227,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"[MD] SOFT MORNING ROLL\",\n      \"quantity\": \"1\",\n      \"price\": \"18,000\"\n    },\n    {\n      \"name\": \"REAL HONEY PANCAKE BREAD\",\n      \"quantity\": \"2\",\n      \"price\": \"20,000\"\n    },\n    {\n      \"name\": \"CUSTARD BRIOCHE\",\n      \"quantity\": \"4\",\n      \"price\": \"36,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"74,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"26,000\",\n  \"credit_card_price\": null\n}"
+}

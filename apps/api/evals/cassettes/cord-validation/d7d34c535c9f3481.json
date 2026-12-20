@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d7d34c535c9f3481a1b2eff2de42d9d9b99c5063a9f0e6448df9199ca6463044",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:45:06+00:00",
+  "latency_ms": 4062.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 181,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"beef c roll 3pcs\",\n      \"quantity\": \"1\",\n      \"price\": \"10,000\"\n    },\n    {\n      \"name\": \"kaya bred\",\n      \"quantity\": \"1\",\n      \"price\": \"15,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"25,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"75,000\",\n  \"credit_card_price\": null\n}"
+}

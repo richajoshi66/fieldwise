@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b438c44dd9bfa48c7ea00c19ea8aa23723010b67f880288e6810cf0905de78bb",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:24:25+00:00",
+  "latency_ms": 1744.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 188,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"NASI GOR SFD TLR\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp35.000\"\n    },\n    {\n      \"name\": \"ES TEH TAWAR\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp3.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"Rp38.000\",\n  \"cash_price\": \"Rp50.000\",\n  \"change_price\": \"Rp12.000\",\n  \"credit_card_price\": null\n}"
+}

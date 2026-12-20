@@ -1,0 +1,15 @@
+{
+  "request_sha256": "904d431a58db006b5d695ef2ecfb59fac643f7e5471fe4e2dd62c91f66bbb744",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:52:05+00:00",
+  "latency_ms": 3210.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 255,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 PAKET BER4 UP3\\n  1 BREAD N CHEESE DEL\\n  1 TUNA DEL\\n  1 CRABSTICK FUSILLI DEL\\n  1 LEMON TEA HANGAT DEL\\n  1 BLACKCURRANT DEL\\n  1 SC/P THOUSAND IS DEL\\n  1 SCSC/P BBQ BEEF DEL\\n  1 CR/P BEEF MAYO DEL\\n  1 SUNRISE ITALIAN SODA\\n  1 SUNRISE ITALIAN SODA\",\n      \"quantity\": \"1\",\n      \"price\": \"154,545\"\n    }\n  ],\n  \"subtotal_price\": \"154,545\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"15,455\",\n  \"total_price\": \"170,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

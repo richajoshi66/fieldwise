@@ -12,8 +12,8 @@
     ]
   },
   "prompt_version": "receipt_v1",
-  "commit": "a31750a",
-  "date": "2026-12-19",
+  "commit": "980fdc0",
+  "date": "2026-12-20",
   "aggregate": {
     "documents_all_amounts_right": 0.9,
     "field_accuracy": 0.98375,

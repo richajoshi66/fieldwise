@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cef1d5d14585e72d0822ce527abe56c8720420404f3d8e45acda9e2d09a9f544",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:51:22+00:00",
+  "latency_ms": 2724.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 307,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SURIMI\",\n      \"quantity\": \"1\",\n      \"price\": \"29,091\"\n    },\n    {\n      \"name\": \"CREAMY CHK CLS FTC\",\n      \"quantity\": \"1\",\n      \"price\": \"42,727\"\n    },\n    {\n      \"name\": \"MIX 4FUN CHOCOLATE\",\n      \"quantity\": \"1\",\n      \"price\": \"19,091\"\n    },\n    {\n      \"name\": \"GREEN ITSODA PITCHER\",\n      \"quantity\": \"1\",\n      \"price\": \"60,909\"\n    },\n    {\n      \"name\": \"SC/R GRILLED STEAK\",\n      \"quantity\": \"1\",\n      \"price\": \"99,091\"\n    }\n  ],\n  \"subtotal_price\": \"250,909\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"25,091\",\n  \"total_price\": \"276,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

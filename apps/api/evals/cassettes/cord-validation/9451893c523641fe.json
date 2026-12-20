@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9451893c523641fe8f44e163edd2330e47290b6c707dece3aef9ad1a8c54a987",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:46:17+00:00",
+  "latency_ms": 3770.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 183,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"REDBEAN BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"9,000\"\n    },\n    {\n      \"name\": \"FRANKFRUT SAUSAGE ROLL\",\n      \"quantity\": \"1\",\n      \"price\": \"12,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"21,000\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"29,000\",\n  \"credit_card_price\": null\n}"
+}

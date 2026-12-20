@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7e988a9bcac286105d1324fa5a0bd94d24555a54fbc2644c7a866acaab9838b3",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T06:35:40+00:00",
+  "latency_ms": 5253.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 397,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Sop Sui Jiao\",\n      \"quantity\": \"1Prs\",\n      \"price\": \"33,000\"\n    },\n    {\n      \"name\": \"Ha Kaou Udng\",\n      \"quantity\": \"1Prs\",\n      \"price\": \"28,000\"\n    },\n    {\n      \"name\": \"Sio May Kpting\",\n      \"quantity\": \"1Prs\",\n      \"price\": \"23,500\"\n    },\n    {\n      \"name\": \"Siomay Kmbinasi\",\n      \"quantity\": \"1Prs\",\n      \"price\": \"23,000\"\n    },\n    {\n      \"name\": \"Leng Hong Kien\",\n      \"quantity\": \"1Prs\",\n      \"price\": \"30,000\"\n    },\n    {\n      \"name\": \"Mie Kakung Trsi\",\n      \"quantity\": \"1Prs\",\n      \"price\": \"35,500\"\n    },\n    {\n      \"name\": \"Es Teh Tawar\",\n      \"quantity\": \"1Glis\",\n      \"price\": \"7,000\"\n    }\n  ],\n  \"subtotal_price\": \"180,000\",\n  \"discount_price\": null,\n  \"service_price\": \"9,000\",\n  \"tax_price\": \"18,900\",\n  \"total_price\": \"207,900\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

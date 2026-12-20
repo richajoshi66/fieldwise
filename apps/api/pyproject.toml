@@ -82,11 +82,16 @@ dev = [
 evals = [
     "pillow>=13.0.0",
     "pyarrow>=26.0.1",
+    "scikit-learn>=1.10.0",
+]
+ocr = [
+    "onnxruntime>=1.32.0",
+    "rapidocr>=3.10.1",
 ]
 
 [tool.uv]
 default-groups = ["dev", "evals"]
 
 [[tool.mypy.overrides]]
-module = ["pyarrow", "pyarrow.*"]
+module = ["pyarrow", "pyarrow.*", "rapidocr", "rapidocr.*", "sklearn", "sklearn.*"]
 ignore_missing_imports = true

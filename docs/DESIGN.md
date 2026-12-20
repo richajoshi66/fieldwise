@@ -30,7 +30,7 @@ flowchart TB
 Four ideas carry the design:
 
 1. **Evidence as a correctness check.** Every value comes with a quoted span and a page. The quote is located in the page text to get a bounding box. A value whose evidence cannot be found on the page is treated as suspect.
-2. **Confidence from independent signals.** Agreement between independent extractions, grounding success, deterministic validators and OCR quality feed a small calibrated classifier that outputs the probability a field is correct. A model's own statement of confidence is not used.
+2. **Confidence from independent signals.** Agreement between independent extractions, grounding success, deterministic validators and OCR quality feed a small calibrated classifier that outputs the probability a field is correct. A model's own statement of confidence is not used. The signals implemented so far, and the first result, are in [decision record 3](adr/0003-field-confidence-from-independent-signals.md).
 3. **Deterministic validators.** Line items must sum to the total. Dates must be plausible. Container numbers (ISO 6346) and IBANs carry check digits. These are exact, cheap, and catch what language models miss.
 4. **Selective prediction.** Thresholds are chosen per field on held-out data to meet an accuracy target, and the trade-off is reported as a risk-coverage curve.
 

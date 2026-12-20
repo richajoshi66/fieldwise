@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f5fa7c04108cdf890644f0f3437f2de61208a3c9eb81b6d4e1a8b21942213a30",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:14:20+00:00",
+  "latency_ms": 2168.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 190,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"WOK\",\n      \"quantity\": \"1\",\n      \"price\": \"60.00\"\n    },\n    {\n      \"name\": \"- ZIC CHI HOUA 50.- WOKP\",\n      \"quantity\": null,\n      \"price\": \"50.00\"\n    }\n  ],\n  \"subtotal_price\": \"62.00\",\n  \"discount_price\": \"-2.00\",\n  \"service_price\": \"5.45\",\n  \"tax_price\": \"67.45\",\n  \"total_price\": \"60.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

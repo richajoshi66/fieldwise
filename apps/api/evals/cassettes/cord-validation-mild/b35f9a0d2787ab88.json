@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b35f9a0d2787ab8817eeda70540fec11b2261554dfd3451b8917d5e6f41d7439",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:29:13+00:00",
+  "latency_ms": 2270.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 260,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 ADF Seafood\",\n      \"quantity\": null,\n      \"price\": \"65,000\"\n    },\n    {\n      \"name\": \"1 Neurice Katsu Curry\",\n      \"quantity\": null,\n      \"price\": \"85,000\"\n    },\n    {\n      \"name\": \"1 Earl Grey Tea\",\n      \"quantity\": null,\n      \"price\": \"15,000\"\n    },\n    {\n      \"name\": \"1 Hot Tea\",\n      \"quantity\": null,\n      \"price\": \"25,000\"\n    }\n  ],\n  \"subtotal_price\": \"240,000\",\n  \"discount_price\": null,\n  \"service_price\": \"21,600\",\n  \"tax_price\": \"26,160\",\n  \"total_price\": \"287,760\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

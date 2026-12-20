@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4de0443c73e0d536d73953e0d37d808f212bf16a34a03da8d3aaefe3944f062a",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:28:55+00:00",
+  "latency_ms": 2371.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 223,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"STIX CINNAMON\",\n      \"quantity\": \"1\",\n      \"price\": \"19.000\"\n    },\n    {\n      \"name\": \"CINNAMON SUGAR\",\n      \"quantity\": \"1\",\n      \"price\": \"17.000\"\n    },\n    {\n      \"name\": \"TRUFFLE CHEESE\",\n      \"quantity\": \"1\",\n      \"price\": \"17.000\"\n    }\n  ],\n  \"subtotal_price\": \"53.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"53.000\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"53.000\"\n}"
+}

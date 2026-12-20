@@ -1,0 +1,15 @@
+{
+  "request_sha256": "15a1fa0bfafef4208039d721bdb8ac9e5e9fe00f3e49e77633b727f93c7a1abf",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:34:30+00:00",
+  "latency_ms": 1295.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 141,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"YUK Topper Package\",\n      \"quantity\": \"1\",\n      \"price\": \"100.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"100.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

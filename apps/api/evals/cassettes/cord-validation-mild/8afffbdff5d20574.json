@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8afffbdff5d20574de1006daa700b13c300620a8a34a5994b31d7397f4329b17",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:01:27+00:00",
+  "latency_ms": 3403.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 295,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"KFC Winger HC\",\n      \"quantity\": \"2\",\n      \"price\": \"40.000\"\n    },\n    {\n      \"name\": \"Ori Bento\",\n      \"quantity\": \"1\",\n      \"price\": \"13.636\"\n    },\n    {\n      \"name\": \"Mango Float\",\n      \"quantity\": \"1\",\n      \"price\": \"5.909\"\n    },\n    {\n      \"name\": \"F.Wngr GES-HC\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"CHARGE TA\",\n      \"quantity\": \"1\",\n      \"price\": \"909\"\n    }\n  ],\n  \"subtotal_price\": \"60.454\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"6.046\",\n  \"total_price\": \"66.500\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"33.500\",\n  \"credit_card_price\": null\n}"
+}

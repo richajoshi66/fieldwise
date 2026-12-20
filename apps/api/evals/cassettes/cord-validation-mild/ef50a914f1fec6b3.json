@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ef50a914f1fec6b3fe22775eb8483a73a10827c2a6362195d23bd161baaf0275",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:00:32+00:00",
+  "latency_ms": 2434.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 130,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"AIR MINERAL\",\n      \"quantity\": null,\n      \"price\": \"7.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"7.000\",\n  \"cash_price\": \"7.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

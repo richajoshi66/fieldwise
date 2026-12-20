@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4498af8a0cdc3a60a7ff9c4c326fbfca2956d892e166fe225d135b08427141cd",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:39:06+00:00",
+  "latency_ms": 2145.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 179,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"COW SANDWICHES\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 * 35.00\",\n      \"quantity\": \"1\",\n      \"price\": \"35.00\"\n    }\n  ],\n  \"subtotal_price\": \"35.00\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"35.00\",\n  \"cash_price\": \"50.00\",\n  \"change_price\": \"15.00\",\n  \"credit_card_price\": null\n}"
+}

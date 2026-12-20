@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b9f7afdfb97d9a8ec43c661b93f3e616e4da2793aedd11fb789d6538c2d5b557",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:07:26+00:00",
+  "latency_ms": 3283.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 238,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"GRILLED BABY POTATO (R\",\n      \"quantity\": \"1\",\n      \"price\": \"50,500\"\n    },\n    {\n      \"name\": \"HOT TUNA\",\n      \"quantity\": \"1\",\n      \"price\": \"87,000\"\n    },\n    {\n      \"name\": \"HOT TUNA\\nDisc -100%(TMOB)\",\n      \"quantity\": \"1\",\n      \"price\": \"-87,000\"\n    }\n  ],\n  \"subtotal_price\": \"117,500\",\n  \"discount_price\": null,\n  \"service_price\": \"11,750\",\n  \"tax_price\": \"18,877\",\n  \"total_price\": \"148,127\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "440b027c45e521f92c73e3ffdaa2abb03de6f76404c18e4ece4fc58dc2dab7e3",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:00:38+00:00",
+  "latency_ms": 2363.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 142,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 PAKET BER2\",\n      \"quantity\": \"1\",\n      \"price\": \"69,091\"\n    }\n  ],\n  \"subtotal_price\": \"69,091\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"6,909\",\n  \"total_price\": \"76,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cda059fcca21746030264ac55208bb344e80c0c56bf249b476deae68eafcbfe4",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:02:14+00:00",
+  "latency_ms": 2814.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 147,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"ROAST PORK BANH MI\",\n      \"quantity\": \"1\",\n      \"price\": \"17,000\"\n    }\n  ],\n  \"subtotal_price\": \"17,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"0\",\n  \"total_price\": \"17,000\",\n  \"cash_price\": \"17,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

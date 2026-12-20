@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c365c13bc7956668df5a2379d19ab47bac642ddf27fca79eed7cd15f3f201343",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:33:31+00:00",
+  "latency_ms": 2273.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 147,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PAKET BER4 UP3\",\n      \"quantity\": \"1\",\n      \"price\": \"154,545\"\n    }\n  ],\n  \"subtotal_price\": \"154,545\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"15,455\",\n  \"total_price\": \"170,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

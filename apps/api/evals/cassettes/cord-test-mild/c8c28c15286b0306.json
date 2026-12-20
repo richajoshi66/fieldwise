@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c8c28c15286b03068ca59693089c4464576849fd988b42e61e515b37d58d1884",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:11:15+00:00",
+  "latency_ms": 2446.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 149,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Celana Apas Tales 1\",\n      \"quantity\": null,\n      \"price\": \"140000\"\n    }\n  ],\n  \"subtotal_price\": \"140000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"140000\",\n  \"cash_price\": \"200000\",\n  \"change_price\": \"60000\",\n  \"credit_card_price\": null\n}"
+}

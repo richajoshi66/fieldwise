@@ -1,0 +1,15 @@
+{
+  "request_sha256": "02b4c408b1b5fea369f8c97eb658ea7902785ad354ea739048a70f2f7ef9cebf",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:11:34+00:00",
+  "latency_ms": 3466.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 356,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BLACKCURRANT\",\n      \"quantity\": \"1\",\n      \"price\": \"32,000\"\n    },\n    {\n      \"name\": \"SPRITE\",\n      \"quantity\": \"1\",\n      \"price\": \"32,000\"\n    },\n    {\n      \"name\": \"** BEVERAGE\",\n      \"quantity\": null,\n      \"price\": \"64,000\"\n    },\n    {\n      \"name\": \"GRILLED CALAMARI\",\n      \"quantity\": \"1\",\n      \"price\": \"85,000\"\n    },\n    {\n      \"name\": \"DINE FOR 2\\n* DANISH FISH & CHIPS DF\\n* NEW YORK FISH & CHIPS\",\n      \"quantity\": \"1\",\n      \"price\": \"129,000\"\n    },\n    {\n      \"name\": \"** FOOD\",\n      \"quantity\": null,\n      \"price\": \"214,000\"\n    }\n  ],\n  \"subtotal_price\": \"278,000\",\n  \"discount_price\": null,\n  \"service_price\": \"22,240\",\n  \"tax_price\": \"30,024\",\n  \"total_price\": \"330,264\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "369d2c9a3aed85aacf5edfa64ff9e3c23c7af04d89d8fc0feb2554a73d706a2f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:30:13+00:00",
+  "latency_ms": 2112.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 221,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Cha Keaw L... x2\",\n      \"quantity\": null,\n      \"price\": \"60.000\"\n    },\n    {\n      \"name\": \"Cha Keaw L... x2\",\n      \"quantity\": null,\n      \"price\": \"60.000\"\n    },\n    {\n      \"name\": \"BCA PAY... (100%)\",\n      \"quantity\": null,\n      \"price\": \"60.000)\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"60.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"60.000\"\n}"
+}

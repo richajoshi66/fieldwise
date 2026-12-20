@@ -1,0 +1,19 @@
+{
+  "version": "receipt_v1-cord-mild",
+  "trained_on": "naver-clova-ix/cord-v2:validation-mild",
+  "features": [
+    "present",
+    "agrees",
+    "present_and_grounded",
+    "validator_pass",
+    "validator_fail"
+  ],
+  "intercept": 0.9323623198652324,
+  "weights": {
+    "present": -1.967669598236874,
+    "agrees": 2.856786389611871,
+    "present_and_grounded": 1.9949574930038576,
+    "validator_pass": 0.018951451750277175,
+    "validator_fail": -0.44636332465049705
+  }
+}

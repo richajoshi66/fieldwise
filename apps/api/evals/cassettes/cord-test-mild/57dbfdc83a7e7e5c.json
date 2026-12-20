@@ -1,0 +1,15 @@
+{
+  "request_sha256": "57dbfdc83a7e7e5ca488434314e186e5c5669e4689e72319959e0b8faa290d2f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:05:32+00:00",
+  "latency_ms": 3218.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 349,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"RedVelvet Cheese Slc\",\n      \"quantity\": \"1\",\n      \"price\": \"38,000\"\n    },\n    {\n      \"name\": \"Chicken Baked Rice\",\n      \"quantity\": \"1\",\n      \"price\": \"52,000\"\n    },\n    {\n      \"name\": \"Fish n Chips\",\n      \"quantity\": \"1\",\n      \"price\": \"65,000\"\n    },\n    {\n      \"name\": \"Mushroom Soup\",\n      \"quantity\": \"1\",\n      \"price\": \"35,000\"\n    },\n    {\n      \"name\": \"Chamomile\",\n      \"quantity\": \"1\",\n      \"price\": \"25,000\"\n    },\n    {\n      \"name\": \"Iced Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"20,000\"\n    }\n  ],\n  \"subtotal_price\": \"235,000\",\n  \"discount_price\": null,\n  \"service_price\": \"11,750\",\n  \"tax_price\": \"24,685\",\n  \"total_price\": \"281,435\",\n  \"cash_price\": \"300,000\",\n  \"change_price\": \"18,565\",\n  \"credit_card_price\": null\n}"
+}

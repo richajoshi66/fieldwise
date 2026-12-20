@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a68172f9e4e87d0d95476a3d6489298f2e7a3d9739aa49e9c080b06146ca3aff",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:06:31+00:00",
+  "latency_ms": 2588.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 234,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"3001-Corn Flakes Cookies\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp.76.000\"\n    },\n    {\n      \"name\": \"3993-Chabata Cookies\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp.42.000\"\n    },\n    {\n      \"name\": \"4002-Plastic Bag Medium\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp.0\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"Rp.118.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"Rp.118.000\"\n}"
+}

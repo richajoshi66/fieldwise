@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d1524d1a3e0428f33dbe67b7f56918af7b8a54cdc680069aaa79ea036df94192",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:03:03+00:00",
+  "latency_ms": 3230.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 193,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"CHICKEN\",\n      \"quantity\": null,\n      \"price\": \"39,000\"\n    },\n    {\n      \"name\": \"NASI PUTIH 1X\",\n      \"quantity\": null,\n      \"price\": \"5,000\"\n    }\n  ],\n  \"subtotal_price\": \"44,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4,400\",\n  \"total_price\": \"48,400\",\n  \"cash_price\": \"Rp.50,000\",\n  \"change_price\": \"Rp.1,600\",\n  \"credit_card_price\": null\n}"
+}

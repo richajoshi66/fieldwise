@@ -27,7 +27,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from evals import cord, report
+from evals import cord, degrade, report
 from evals.cassette import CassetteModel, Mode
 from evals.scoring import (
     OUTCOMES,
@@ -146,7 +146,12 @@ def git_commit() -> str:
 
 
 def build_result(
-    runs: Sequence[DocumentRun], *, model: str, spec_model: str, split: str
+    runs: Sequence[DocumentRun],
+    *,
+    model: str,
+    spec_model: str,
+    split: str,
+    variant: str | None = None,
 ) -> dict[str, Any]:
     scores = [r.score for r in runs]
     fields = summarise_fields(scores)
@@ -159,7 +164,12 @@ def build_result(
     versions = sorted({r.provider_model for r in ok if r.provider_model})
 
     return {
-        "dataset": {"name": cord.DATASET, "split": split, "documents": len(runs)},
+        "dataset": {
+            "name": cord.DATASET,
+            "split": split,
+            "variant": variant,
+            "documents": len(runs),
+        },
         "model": {"logical": model, "configured": spec_model, "reported_versions": versions},
         "prompt_version": PROMPT_VERSION,
         "commit": git_commit(),
@@ -223,12 +233,12 @@ async def main_async(args: argparse.Namespace) -> int:
     settings = Settings()
     catalog = ModelCatalog.from_file(API_DIR / settings.model_catalog_path)
     spec = catalog.resolve(args.model)
-    dataset_key = f"cord-{args.split}"
+    dataset_key = cord.dataset_key(args.split, args.variant)
     inner = make_inner(args.mode, settings)
     cassette = CassetteModel(args.cassettes / dataset_key, args.mode, inner)
     gateway = ModelGateway(catalog, {spec.provider: cassette})
 
-    samples = list(cord.load(args.split, args.cache, args.limit))
+    samples = list(cord.load(args.split, args.cache, args.limit, args.variant))
     try:
         pacer = Pacer(0 if args.mode == "replay" else args.rpm)  # replays call nothing
         runs = await evaluate(samples, gateway, args.model, args.concurrency, pacer)
@@ -236,7 +246,9 @@ async def main_async(args: argparse.Namespace) -> int:
         if isinstance(inner, GeminiAdapter):
             await inner.aclose()
 
-    result = build_result(runs, model=args.model, spec_model=spec.model, split=args.split)
+    result = build_result(
+        runs, model=args.model, spec_model=spec.model, split=args.split, variant=args.variant
+    )
     out = args.results / dataset_key / f"{args.model}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -256,6 +268,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0] if __doc__ else None)
     parser.add_argument("--model", default="extract.fast", help="logical model name")
     parser.add_argument("--split", default="test", choices=["test", "validation"])
+    parser.add_argument(
+        "--variant", choices=sorted(degrade.PROFILES), default=None, help="degraded images"
+    )
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--mode", choices=["replay", "record", "live"], default="replay")
     parser.add_argument("--concurrency", type=int, default=2)

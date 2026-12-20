@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b6c82d2fb9381fab4a32ed0bd033ba1005c5e6fc1589fa93b70f90c0f513ccfb",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:35:04+00:00",
+  "latency_ms": 1293.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 155,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"M-Macchiato\",\n      \"quantity\": \"1\",\n      \"price\": \"20.000\"\n    }\n  ],\n  \"subtotal_price\": \"18.181\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1.819\",\n  \"total_price\": \"20.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"80.000\",\n  \"credit_card_price\": null\n}"
+}

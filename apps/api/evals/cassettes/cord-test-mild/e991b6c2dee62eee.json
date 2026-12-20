@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e991b6c2dee62eeee22e5bdfd15501ffd0c271c38594330c60e1ac2e268c0502",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:17:09+00:00",
+  "latency_ms": 2620.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 229,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SAMGYOPSAL\",\n      \"quantity\": \"2\",\n      \"price\": \"194,000\"\n    },\n    {\n      \"name\": \"SUL LUNG TANG\",\n      \"quantity\": \"1\",\n      \"price\": \"75,000\"\n    },\n    {\n      \"name\": \"MAKOLI\",\n      \"quantity\": \"1\",\n      \"price\": \"100,000\"\n    }\n  ],\n  \"subtotal_price\": \"369,000\",\n  \"discount_price\": \"0\",\n  \"service_price\": \"18,450\",\n  \"tax_price\": \"38,745\",\n  \"total_price\": \"426,195\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

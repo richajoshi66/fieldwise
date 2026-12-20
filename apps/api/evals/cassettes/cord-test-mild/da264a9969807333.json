@@ -1,0 +1,15 @@
+{
+  "request_sha256": "da264a99698073339c229cd741dd2d051bdf8d5965bcaf0c95d41b46c6e063b7",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:15:16+00:00",
+  "latency_ms": 4160.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 137,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Numbas Kaldia Ayam 1\",\n      \"quantity\": \"1\",\n      \"price\": \"36000\"\n    }\n  ],\n  \"subtotal_price\": \"36000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"36000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "229ce28448738761a71e9e97df03d572f5949c230cd33c571da3b9c261d93530",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:24:07+00:00",
+  "latency_ms": 1338.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1237,
+    "output_tokens": 231,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BLACK PEPPER MEATBALL PAS\",\n      \"quantity\": \"1\",\n      \"price\": \"79,000\"\n    },\n    {\n      \"name\": \"TRUFFLE CREAM\",\n      \"quantity\": \"1\",\n      \"price\": \"77,000\"\n    },\n    {\n      \"name\": \"EARL GREY MILK TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"59,000\"\n    }\n  ],\n  \"subtotal_price\": \"215,000\",\n  \"discount_price\": null,\n  \"service_price\": \"12,900\",\n  \"tax_price\": \"22,790\",\n  \"total_price\": \"250,690\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

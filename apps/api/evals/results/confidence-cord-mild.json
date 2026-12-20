@@ -1,0 +1,227 @@
+{
+  "dataset": "naver-clova-ix/cord-v2",
+  "variant": "mild",
+  "fit_split": "validation",
+  "report_split": "test",
+  "answer_model": "extract.fast",
+  "second_model": "extract.fast.sample",
+  "ocr_engine": "rapidocr 3.10.1",
+  "confidence_model": {
+    "version": "receipt_v1-cord-mild",
+    "intercept": 0.9323623198652324,
+    "weights": {
+      "present": -1.967669598236874,
+      "agrees": 2.856786389611871,
+      "present_and_grounded": 1.9949574930038576,
+      "validator_pass": 0.018951451750277175,
+      "validator_fail": -0.44636332465049705
+    }
+  },
+  "commit": "13755c2",
+  "date": "2026-12-20",
+  "fields": {
+    "validation": 800,
+    "test": 800
+  },
+  "errors": {
+    "validation": 55,
+    "test": 99
+  },
+  "signals_on_test": [
+    {
+      "signal": "all fields",
+      "fields": 800,
+      "errors": 99,
+      "accuracy": 0.87625
+    },
+    {
+      "signal": "value extracted",
+      "fields": 357,
+      "errors": 79,
+      "accuracy": 0.7787114845938375
+    },
+    {
+      "signal": "no value extracted",
+      "fields": 443,
+      "errors": 20,
+      "accuracy": 0.9548532731376975
+    },
+    {
+      "signal": "readings agree",
+      "fields": 728,
+      "errors": 32,
+      "accuracy": 0.9560439560439561
+    },
+    {
+      "signal": "readings disagree",
+      "fields": 72,
+      "errors": 67,
+      "accuracy": 0.06944444444444445
+    },
+    {
+      "signal": "extracted and grounded in OCR",
+      "fields": 198,
+      "errors": 5,
+      "accuracy": 0.9747474747474747
+    },
+    {
+      "signal": "extracted, not found in OCR",
+      "fields": 159,
+      "errors": 74,
+      "accuracy": 0.5345911949685535
+    },
+    {
+      "signal": "a validator passed",
+      "fields": 300,
+      "errors": 54,
+      "accuracy": 0.82
+    },
+    {
+      "signal": "validators failed",
+      "fields": 16,
+      "errors": 12,
+      "accuracy": 0.25
+    }
+  ],
+  "scorers": [
+    {
+      "scorer": "calibrated signals",
+      "aurc": 0.03385321134602845,
+      "ece": 0.028111046311287042,
+      "brier": 0.04696674954082539,
+      "curve": [
+        {
+          "threshold": 0.9789,
+          "coverage": 0.21375,
+          "risk": 0.011695906432748537
+        },
+        {
+          "threshold": 0.9785,
+          "coverage": 0.24375,
+          "risk": 0.02564102564102564
+        },
+        {
+          "threshold": 0.9779,
+          "coverage": 0.78625,
+          "risk": 0.030206677265500796
+        },
+        {
+          "threshold": 0.9668,
+          "coverage": 0.78875,
+          "risk": 0.030110935023771792
+        },
+        {
+          "threshold": 0.863,
+          "coverage": 0.89875,
+          "risk": 0.043115438108484005
+        },
+        {
+          "threshold": 0.8607,
+          "coverage": 0.9075,
+          "risk": 0.0440771349862259
+        },
+        {
+          "threshold": 0.7982,
+          "coverage": 0.91,
+          "risk": 0.04395604395604396
+        },
+        {
+          "threshold": 0.7268,
+          "coverage": 0.91125,
+          "risk": 0.0438957475994513
+        },
+        {
+          "threshold": 0.7176,
+          "coverage": 0.9225,
+          "risk": 0.051490514905149054
+        },
+        {
+          "threshold": 0.2657,
+          "coverage": 0.9725,
+          "risk": 0.10025706940874037
+        },
+        {
+          "threshold": 0.2621,
+          "coverage": 0.985,
+          "risk": 0.11040609137055837
+        },
+        {
+          "threshold": 0.1852,
+          "coverage": 1.0,
+          "risk": 0.12375
+        }
+      ]
+    },
+    {
+      "scorer": "agreement only",
+      "aurc": 0.0511375,
+      "ece": 0.04624999999999996,
+      "brier": 0.04625,
+      "curve": [
+        {
+          "threshold": 1.0,
+          "coverage": 0.91,
+          "risk": 0.04395604395604396
+        },
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "risk": 0.12375
+        }
+      ]
+    },
+    {
+      "scorer": "no confidence (accept everything)",
+      "aurc": 0.12375,
+      "ece": 0.05500000000000005,
+      "brier": 0.11146093750000001,
+      "curve": [
+        {
+          "threshold": 0.9313,
+          "coverage": 1.0,
+          "risk": 0.12375
+        }
+      ]
+    }
+  ],
+  "operating_points": [
+    {
+      "target_accuracy": 0.95,
+      "threshold": 0.6256,
+      "fields_accepted": 738,
+      "coverage": 0.9225,
+      "accepted_accuracy": 0.948509485094851,
+      "accepted_accuracy_95ci": [
+        0.9301149728038459,
+        0.9622588169647518
+      ],
+      "accepted_errors": 38,
+      "straight_through_documents": 79,
+      "straight_through_rate": 0.79,
+      "straight_through_all_right": 67
+    },
+    {
+      "target_accuracy": 0.98,
+      "threshold": 0.9668,
+      "fields_accepted": 631,
+      "coverage": 0.78875,
+      "accepted_accuracy": 0.9698890649762282,
+      "accepted_accuracy_95ci": [
+        0.9534512244444542,
+        0.9806400512375426
+      ],
+      "accepted_errors": 19,
+      "straight_through_documents": 43,
+      "straight_through_rate": 0.43,
+      "straight_through_all_right": 37
+    },
+    {
+      "target_accuracy": 0.99,
+      "threshold": null
+    },
+    {
+      "target_accuracy": 0.995,
+      "threshold": null
+    }
+  ]
+}

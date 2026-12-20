@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e6dfcdd1f5cb293426d828626e9798f190abd5f78b82c03c65ff1fb609c9ca96",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:28:07+00:00",
+  "latency_ms": 2660.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 274,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"GRILLED BABY POTATO GR\",\n      \"quantity\": \"1\",\n      \"price\": \"50,500\"\n    },\n    {\n      \"name\": \"TRUFFLE CREAM\",\n      \"quantity\": \"1\",\n      \"price\": \"76,000\"\n    },\n    {\n      \"name\": \"CARBONARA\",\n      \"quantity\": \"1\",\n      \"price\": \"70,500\"\n    },\n    {\n      \"name\": \"ORIGINAL BREWED TEA\",\n      \"quantity\": \"2\",\n      \"price\": \"46,000\"\n    }\n  ],\n  \"subtotal_price\": \"243,000\",\n  \"discount_price\": null,\n  \"service_price\": \"14,580\",\n  \"tax_price\": \"25,758\",\n  \"total_price\": \"283,338\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"283,338\"\n}"
+}

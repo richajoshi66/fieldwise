@@ -1,0 +1,15 @@
+{
+  "request_sha256": "077f9b36553dffdaa3c8e1acae49a1a9bbf68af9694c2b4676d919d77fa9c9fb",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:27:49+00:00",
+  "latency_ms": 2616.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 140,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PREMIUM TOAST PAN BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"24,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"24,000\",\n  \"cash_price\": \"24,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

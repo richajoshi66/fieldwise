@@ -1,0 +1,15 @@
+{
+  "request_sha256": "595234368eefc02645ab31b73ef6fa4f949b7f367bebc0092cd85e16fc4654e5",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:02:09+00:00",
+  "latency_ms": 3175.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1229,
+    "output_tokens": 256,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PEARL CHEESE TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"17.000\"\n    },\n    {\n      \"name\": \"GREEN TEA LYCHEE\",\n      \"quantity\": \"1\",\n      \"price\": \"18.000\"\n    },\n    {\n      \"name\": \"TOTOP SEAL\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"CUP 14 OZ\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"35.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"35.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"15.000\",\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "5ba9f0be17662464943065ac9b27980a77ddf19a174a031661e12493ad3aaba6",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:36:25+00:00",
+  "latency_ms": 3988.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 202,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Arem Arem\",\n      \"quantity\": \"2\",\n      \"price\": \"24.000\"\n    },\n    {\n      \"name\": \"Pepenero Pastel\",\n      \"quantity\": \"2\",\n      \"price\": \"30.000\"\n    }\n  ],\n  \"subtotal_price\": \"Rp 54.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"Rp 5.400\",\n  \"total_price\": \"Rp 59.400\",\n  \"cash_price\": \"Rp 100.000\",\n  \"change_price\": \"Rp 40.600\",\n  \"credit_card_price\": null\n}"
+}

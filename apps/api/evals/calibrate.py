@@ -33,7 +33,7 @@ from typing import Any
 
 from sklearn.linear_model import LogisticRegression
 
-from evals import chart, cord, metrics, ocr, report
+from evals import chart, cord, degrade, metrics, ocr, report
 from evals.cassette import CassetteModel
 from evals.run import API_DIR, EVALS_DIR, DocumentRun, Pacer, evaluate, git_commit
 from fieldwise.ai.catalog import ModelCatalog
@@ -53,7 +53,7 @@ from fieldwise.pipeline.validators.arithmetic import field_signals, receipt_chec
 
 ANSWER_MODEL = "extract.fast"
 SECOND_MODEL = "extract.fast.sample"
-TARGETS = (0.99, 0.995)
+TARGETS = (0.95, 0.98, 0.99, 0.995)
 CALIBRATION_DIR = API_DIR / "src/fieldwise/pipeline/calibration"
 
 
@@ -180,9 +180,9 @@ def summarise(name: str, conf: Sequence[float], correct: Sequence[bool]) -> dict
 async def readings(split: str, args: argparse.Namespace) -> tuple[list[DocumentRun], ...]:
     settings = Settings()
     catalog = ModelCatalog.from_file(API_DIR / settings.model_catalog_path)
-    cassette = CassetteModel(args.cassettes / f"cord-{split}", "replay")
+    cassette = CassetteModel(args.cassettes / cord.dataset_key(split, args.variant), "replay")
     gateway = ModelGateway(catalog, {"gemini": cassette})
-    samples = list(cord.load(split, args.cache))
+    samples = list(cord.load(split, args.cache, variant=args.variant))
     no_wait = Pacer(0)
     return (
         await evaluate(samples, gateway, ANSWER_MODEL, 8, no_wait),
@@ -197,11 +197,14 @@ def build_confidence_result(args: argparse.Namespace) -> dict[str, Any]:
     if failed:
         raise SystemExit(f"answer readings failed for {len(failed)} documents: {failed[:5]}")
 
-    dev = field_records(dev_answers, dev_seconds, args.ocr / "cord-validation")
-    test = field_records(test_answers, test_seconds, args.ocr / "cord-test")
+    dev_ocr = args.ocr / cord.dataset_key("validation", args.variant)
+    test_ocr = args.ocr / cord.dataset_key("test", args.variant)
+    dev = field_records(dev_answers, dev_seconds, dev_ocr)
+    test = field_records(test_answers, test_seconds, test_ocr)
 
-    version = f"{PROMPT_VERSION}-cord"
-    model = fit(dev, version, trained_on=f"{cord.DATASET}:validation")
+    version = f"{PROMPT_VERSION}-{cord.benchmark_name(args.variant)}"
+    fit_split = cord.dataset_key("validation", args.variant).removeprefix("cord-")
+    model = fit(dev, version, trained_on=f"{cord.DATASET}:{fit_split}")
     CALIBRATION_DIR.mkdir(parents=True, exist_ok=True)
     (CALIBRATION_DIR / f"{version}.json").write_text(model.to_json(), encoding="utf-8")
 
@@ -213,13 +216,12 @@ def build_confidence_result(args: argparse.Namespace) -> dict[str, Any]:
 
     return {
         "dataset": cord.DATASET,
+        "variant": args.variant,
         "fit_split": "validation",
         "report_split": "test",
         "answer_model": ANSWER_MODEL,
         "second_model": SECOND_MODEL,
-        "ocr_engine": json.loads(next((args.ocr / "cord-test").glob("*.json")).read_text("utf-8"))[
-            "engine"
-        ],
+        "ocr_engine": json.loads(next(test_ocr.glob("*.json")).read_text("utf-8"))["engine"],
         "confidence_model": {
             "version": model.version,
             "intercept": model.intercept,
@@ -254,16 +256,20 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--cassettes", type=Path, default=EVALS_DIR / "cassettes")
     parser.add_argument("--ocr", type=Path, default=ocr.OCR_DIR)
     parser.add_argument("--results", type=Path, default=EVALS_DIR / "results")
+    parser.add_argument(
+        "--variant", choices=sorted(degrade.PROFILES), default=None, help="degraded images"
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     result = build_confidence_result(args)
-    out = args.results / "confidence-cord.json"
+    name = cord.benchmark_name(args.variant)
+    out = args.results / f"confidence-{name}.json"
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     report.write_all(args.results)
-    (args.results / "risk-coverage-cord.svg").write_text(
+    (args.results / f"risk-coverage-{name}.svg").write_text(
         chart.risk_coverage_svg(result), encoding="utf-8"
     )
     for point in result["operating_points"]:

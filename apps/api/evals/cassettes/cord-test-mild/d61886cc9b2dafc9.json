@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d61886cc9b2dafc9676358cb4c0f6511182ae54b2b840f3b0ba0f1ed8c98b983",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:13:09+00:00",
+  "latency_ms": 2204.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 149,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"CIRENG PANDAWA\",\n      \"quantity\": \"1\",\n      \"price\": \"26,818\"\n    }\n  ],\n  \"subtotal_price\": \"26,818\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2,681\",\n  \"total_price\": \"29,500\",\n  \"cash_price\": \"29,500\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

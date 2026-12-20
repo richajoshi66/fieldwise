@@ -1,0 +1,15 @@
+{
+  "request_sha256": "37419bffcc77fb0e2a2759cb988190b38bdabcd83372a6b5367f926c514d0493",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:30:43+00:00",
+  "latency_ms": 2757.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 143,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"VANILLA CHOCO HEART CAKE\",\n      \"quantity\": \"1\",\n      \"price\": \"180,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"180,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"180,000\"\n}"
+}

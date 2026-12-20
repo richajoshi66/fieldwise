@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f64ebc84b8cdba14c9279b02e2c2a74bdb1f20ec2711ff94b7bf56f1539d501b",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:29:49+00:00",
+  "latency_ms": 2107.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"118 Round Wagyu (1gr)\",\n      \"quantity\": null,\n      \"price\": \"47.200\"\n    },\n    {\n      \"name\": \"1 Wagyu Rice Box\",\n      \"quantity\": null,\n      \"price\": \"10.000\"\n    }\n  ],\n  \"subtotal_price\": \"57.200\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"57.200\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"57.200\"\n}"
+}

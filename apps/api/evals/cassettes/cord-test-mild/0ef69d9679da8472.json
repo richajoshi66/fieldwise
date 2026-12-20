@@ -1,0 +1,15 @@
+{
+  "request_sha256": "0ef69d9679da84729b25421e94a0d6a01d58defa3b67cc53a52ffe9f53ac56b2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:16:02+00:00",
+  "latency_ms": 1729.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 323,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Tapioca Black\",\n      \"quantity\": \"1\",\n      \"price\": \"26.000\"\n    },\n    {\n      \"name\": \"Mozzarella Hot Dog\",\n      \"quantity\": \"2\",\n      \"price\": \"36.000\"\n    },\n    {\n      \"name\": \"Chili Pepper Croquette\",\n      \"quantity\": \"1\",\n      \"price\": \"14.000\"\n    },\n    {\n      \"name\": \"Cheese Croquette\",\n      \"quantity\": \"1\",\n      \"price\": \"14.000\"\n    },\n    {\n      \"name\": \"Peggie Annatt\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"Peppin Puff\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"87.000\",\n  \"discount_price\": \"0\",\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"81.000\",\n  \"cash_price\": \"81.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

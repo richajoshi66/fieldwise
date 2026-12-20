@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dea43c7c08f51aad78f0402f717ac1585d7fab52f03170cf9749fb235b207cc0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:29:24+00:00",
+  "latency_ms": 1802.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 151,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Seaweed Chicken\\n - Sedang\",\n      \"quantity\": \"1\",\n      \"price\": \"42.000\"\n    }\n  ],\n  \"subtotal_price\": \"42.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"42.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"8.000\",\n  \"credit_card_price\": null\n}"
+}

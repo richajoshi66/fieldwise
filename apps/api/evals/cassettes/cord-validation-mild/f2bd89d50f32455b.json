@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f2bd89d50f32455b8f2ca56b5ae9db97bb1e2f9be3f4864e06de6febcbf1772d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:38:28+00:00",
+  "latency_ms": 1588.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 147,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Soft Drink Tap\",\n      \"quantity\": \"1\",\n      \"price\": \"11,000\"\n    }\n  ],\n  \"subtotal_price\": \"11,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,100\",\n  \"total_price\": \"12,100\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"12,100\"\n}"
+}

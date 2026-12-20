@@ -36,3 +36,7 @@ Several choices had reasonable alternatives.
 ## Outcome on CORD (2026-12-20)
 
 The machinery works end to end, but CORD cannot show whether the confidence is useful. Almost every remaining error on both splits is a labelling convention or gap, where the value is printed on the page and the checks confirm it. The three real model errors on validation are assignment errors (e-wallet payments filed as card, a voucher read as cash), and the signals flagged only one. No threshold chosen on validation met its target on test. The numbers and the reasoning are in [the evaluation README](../../apps/api/evals/README.md#first-result-nothing-to-catch). This decision stands; what changes is the benchmark, which needs documents with real, verifiable extraction errors.
+
+## Outcome on degraded CORD (2026-12-20)
+
+On the same receipts degraded to poor-photo quality (`evals/degrade.py`), the model makes real misreadings and the signals separate them: disagreeing readings are right 7% of the time, values missing from the OCR 54%, values found in it 97.5%. At a threshold chosen on validation, 21% of test fields go to review and 80 of 99 errors are caught. Thresholds are slightly optimistic on test because the degraded test split is harder than validation. A signal for fields the model left empty is the clearest gap.

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "5f1b4bf94b04a5e8947223c3aa344baba98f08a8f22116edf3e51c2b92d94f3f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:22:38+00:00",
+  "latency_ms": 1402.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 152,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"COOKIES AND CREAM\",\n      \"quantity\": \"1\",\n      \"price\": \"20.909\"\n    }\n  ],\n  \"subtotal_price\": \"20.909\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2.091\",\n  \"total_price\": \"23.000\",\n  \"cash_price\": \"25.000\",\n  \"change_price\": \"2.000\",\n  \"credit_card_price\": null\n}"
+}

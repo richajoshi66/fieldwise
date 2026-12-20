@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e5620a8d45a043cbad1226bdd10afbdebf38f62c3689dc0413165cb98884d7c1",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:29:33+00:00",
+  "latency_ms": 4349.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 229,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SB 1 OR\",\n      \"quantity\": \"1\",\n      \"price\": \"28,636\"\n    },\n    {\n      \"name\": \"Cokocha Flt\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    },\n    {\n      \"name\": \"Bbq Bento\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    }\n  ],\n  \"subtotal_price\": \"55,908\",\n  \"discount_price\": null,\n  \"service_price\": \"5,592\",\n  \"tax_price\": null,\n  \"total_price\": \"61,500\",\n  \"cash_price\": \"70,000\",\n  \"change_price\": \"8,500\",\n  \"credit_card_price\": null\n}"
+}

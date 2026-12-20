@@ -1,0 +1,15 @@
+{
+  "request_sha256": "908cdb76799a228db8b5e67893e0098eae6ec8941b06ff1c433a43d201277acd",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:32:24+00:00",
+  "latency_ms": 1405.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 179,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Cheese Tart\\nBag-S\\nPS Carrier\",\n      \"quantity\": \"2\",\n      \"price\": \"Rp58000.00\"\n    }\n  ],\n  \"subtotal_price\": \"Rp58000.00\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"Rp5272.73\",\n  \"total_price\": \"Rp58000.00\",\n  \"cash_price\": \"Rp100000.00\",\n  \"change_price\": \"Rp42000.00\",\n  \"credit_card_price\": null\n}"
+}

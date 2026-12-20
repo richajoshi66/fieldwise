@@ -1,0 +1,15 @@
+{
+  "request_sha256": "95f32efae13fd6041dd0d73f13cc0101c95ca743efcd433b5659cbbab35d60bf",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:13:16+00:00",
+  "latency_ms": 3040.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 180,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BUNGA PAPIER\",\n      \"quantity\": \"1\",\n      \"price\": \"10.000\"\n    },\n    {\n      \"name\": \"KARUNG BERAS\",\n      \"quantity\": \"1\",\n      \"price\": \"5.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"15.000\",\n  \"cash_price\": \"20.000\",\n  \"change_price\": \"5.000\",\n  \"credit_card_price\": null\n}"
+}

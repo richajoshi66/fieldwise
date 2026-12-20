@@ -1,0 +1,15 @@
+{
+  "request_sha256": "931125a98d1f4f782923801593ba5cf1401ed9e3d405da079d67d82ab14afecb",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:30:07+00:00",
+  "latency_ms": 2377.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"0003-Bluederry Fuji\",\n      \"quantity\": \"1\",\n      \"price\": \"40,000\"\n    },\n    {\n      \"name\": \"0001-Plastic Bag Kecil\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"40,000\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"10,000\",\n  \"credit_card_price\": null\n}"
+}

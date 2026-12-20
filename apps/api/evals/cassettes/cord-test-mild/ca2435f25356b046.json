@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ca2435f25356b046932b7489a35a9ecaea9cf4d8546b500edaafc609d966e40a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:15:01+00:00",
+  "latency_ms": 1327.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 184,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BLACK TEA\",\n      \"quantity\": null,\n      \"price\": \"20,000\"\n    },\n    {\n      \"name\": \"ICE LYCHEE TEA\",\n      \"quantity\": null,\n      \"price\": \"N/A\"\n    }\n  ],\n  \"subtotal_price\": \"100,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"11,000\",\n  \"total_price\": \"111,000\",\n  \"cash_price\": \"Rp115,000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cb2e05772e3e8098dd07859915e759700de322b8fa9faf2190de1205e30a21b9",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:03:50+00:00",
+  "latency_ms": 2764.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 162,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Giant Squid\",\n      \"quantity\": \"x1\",\n      \"price\": \"Rp. 39.000\"\n    }\n  ],\n  \"subtotal_price\": \"Rp. 39.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"Rp. 39.000\",\n  \"cash_price\": \"Rp. 50.000\",\n  \"change_price\": \"Rp. 11.000\",\n  \"credit_card_price\": null\n}"
+}

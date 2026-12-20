@@ -7,7 +7,7 @@ ONNX Runtime) reads the same JPEG the model saw.
 
 From ``apps/api``::
 
-    uv run --group ocr python -m evals.ocr --split test
+    uv run --group ocr python -m evals.ocr --split test [--variant mild]
 
 The engine is an optional dependency group: replays read the committed JSON.
 """
@@ -24,7 +24,7 @@ from typing import Any
 
 from PIL import Image
 
-from evals import cord
+from evals import cord, degrade
 from fieldwise.pipeline.page import Box, OcrLine
 
 EVALS_DIR = Path(__file__).resolve().parent
@@ -76,13 +76,14 @@ def run_engine(image_jpeg: bytes) -> list[OcrLine]:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run OCR over a CORD split")
     parser.add_argument("--split", default="test", choices=["test", "validation"])
+    parser.add_argument("--variant", choices=sorted(degrade.PROFILES), default=None)
     parser.add_argument("--cache", type=Path, default=EVALS_DIR.parent / ".cache/datasets/cord-v2")
     args = parser.parse_args(argv)
 
     engine = f"rapidocr {metadata.version('rapidocr')}"
-    out_dir = OCR_DIR / f"cord-{args.split}"
+    out_dir = OCR_DIR / cord.dataset_key(args.split, args.variant)
     out_dir.mkdir(parents=True, exist_ok=True)
-    for sample in cord.load(args.split, args.cache):
+    for sample in cord.load(args.split, args.cache, variant=args.variant):
         target = out_dir / f"{sample.id}.json"
         if target.exists():
             continue

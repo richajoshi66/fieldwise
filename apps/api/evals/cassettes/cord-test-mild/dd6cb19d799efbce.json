@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dd6cb19d799efbceec289f667e475f59c5affd0a6f1ac9434c98a51fbb58a4ba",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:10:51+00:00",
+  "latency_ms": 2164.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 131,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"CHANGE W\",\n      \"quantity\": null,\n      \"price\": \"2,246.00\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"2,246.00\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

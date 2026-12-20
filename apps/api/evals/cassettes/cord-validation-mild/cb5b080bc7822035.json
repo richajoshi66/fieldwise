@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cb5b080bc7822035662e32112b4624d9e88cf34a947e4c4a23d50fda8f100bc0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:33:25+00:00",
+  "latency_ms": 2009.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 165,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"M-Passion Fruit Mac @29,000\\n25%\\nLess Ice\",\n      \"quantity\": \"1X\",\n      \"price\": \"29,000\"\n    }\n  ],\n  \"subtotal_price\": \"29,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"0\",\n  \"total_price\": \"29,000\",\n  \"cash_price\": \"30,000\",\n  \"change_price\": \"1,000\",\n  \"credit_card_price\": null\n}"
+}

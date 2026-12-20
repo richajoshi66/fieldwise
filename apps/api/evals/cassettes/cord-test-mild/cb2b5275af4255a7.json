@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cb2b5275af4255a71f06e42becd613d2f8cedb61134e3e1c0cb2aeb06628c434",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:20:26+00:00",
+  "latency_ms": 1835.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 526,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"KULINER TRADISI\",\n      \"quantity\": \"1\",\n      \"price\": \"5.000\"\n    },\n    {\n      \"name\": \"STEAL ITEM\",\n      \"quantity\": null,\n      \"price\": \"45.000\"\n    },\n    {\n      \"name\": \"AMOUNT\",\n      \"quantity\": null,\n      \"price\": \"-3.750\"\n    },\n    {\n      \"name\": \"AIR MINERAL\",\n      \"quantity\": \"1\",\n      \"price\": \"6.000\"\n    },\n    {\n      \"name\": \"STEAL ITEM\",\n      \"quantity\": null,\n      \"price\": \"45.000\"\n    },\n    {\n      \"name\": \"AMOUNT\",\n      \"quantity\": null,\n      \"price\": \"-3.750\"\n    },\n    {\n      \"name\": \"LUMPIR\",\n      \"quantity\": \"1\",\n      \"price\": \"18.000\"\n    },\n    {\n      \"name\": \"STEAL ITEM\",\n      \"quantity\": null,\n      \"price\": \"45.000\"\n    },\n    {\n      \"name\": \"AMOUNT\",\n      \"quantity\": null,\n      \"price\": \"-3.750\"\n    },\n    {\n      \"name\": \"NASI PUTIH\",\n      \"quantity\": \"1\",\n      \"price\": \"5\"\n    },\n    {\n      \"name\": \"PLASTIK KECIL\",\n      \"quantity\": \"1\",\n      \"price\": \"5\"\n    },\n    {\n      \"name\": \"TIP BOX\",\n      \"quantity\": \"1\",\n      \"price\": \"5.000\"\n    }\n  ],\n  \"subtotal_price\": \"78.500\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"78.500\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"78.500\"\n}"
+}

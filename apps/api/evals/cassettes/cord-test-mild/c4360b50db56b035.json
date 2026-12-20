@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c4360b50db56b035aec87a4188426996d2003e22c9958907002b0f6193caab6b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:17:15+00:00",
+  "latency_ms": 2598.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 368,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"COLD OCHA\",\n      \"quantity\": \"1\",\n      \"price\": \"10,909\"\n    },\n    {\n      \"name\": \"BCA PROMO\\n-ABURA UDON SPICY\\n-KAKE UDON\",\n      \"quantity\": \"1\",\n      \"price\": \"54,455\"\n    },\n    {\n      \"name\": \"SKEWERED SHUMAI\",\n      \"quantity\": \"1\",\n      \"price\": \"12,727\"\n    },\n    {\n      \"name\": \"SKEWERED TOFU ROLL\",\n      \"quantity\": \"1\",\n      \"price\": \"12,727\"\n    },\n    {\n      \"name\": \"EBI TEMPURA\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    },\n    {\n      \"name\": \"KITSUNE UDON (KIDS)\",\n      \"quantity\": \"1\",\n      \"price\": \"28,182\"\n    }\n  ],\n  \"subtotal_price\": \"132,636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"13,264\",\n  \"total_price\": \"145,900\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"145,900\"\n}"
+}

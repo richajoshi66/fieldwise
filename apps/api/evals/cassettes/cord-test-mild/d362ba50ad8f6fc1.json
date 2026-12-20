@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d362ba50ad8f6fc146ad33cb3e7883f310133e6e641d4f1f5526dd14c963272f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:08:33+00:00",
+  "latency_ms": 4230.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 141,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Combo 1\",\n      \"quantity\": \"1\",\n      \"price\": \"30.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"30.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"20.000\",\n  \"credit_card_price\": null\n}"
+}

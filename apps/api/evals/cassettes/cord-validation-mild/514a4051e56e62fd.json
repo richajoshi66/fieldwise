@@ -1,0 +1,15 @@
+{
+  "request_sha256": "514a4051e56e62fd1f6868f890adfc68d796d733cd3ce26b1215b8cd0c2906ec",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:37:05+00:00",
+  "latency_ms": 2375.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 156,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 Spatulas 9x16\",\n      \"quantity\": null,\n      \"price\": \"299,000\"\n    }\n  ],\n  \"subtotal_price\": \"299,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"29,900\",\n  \"total_price\": \"328,900\",\n  \"cash_price\": \"328,900\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

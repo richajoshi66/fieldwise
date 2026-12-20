@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6fc4c43b20d7ae2452885fb83c6b01dae8289e06163effa2de3a1270268170c2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:03:33+00:00",
+  "latency_ms": 3346.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 153,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Choco Choco Jr\\nExclusive Member Pr\",\n      \"quantity\": \"2\",\n      \"price\": \"14,450\"\n    }\n  ],\n  \"subtotal_price\": \"14,450\",\n  \"discount_price\": \"-2,100\",\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"12,350\",\n  \"cash_price\": \"12,750\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c09bdadac9b09d89bbaede0c8f8753e76b777ea31357e2dd8feb532ce7c85bd0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:12:58+00:00",
+  "latency_ms": 3581.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 184,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"STIX ECLAIRS\",\n      \"quantity\": \"1\",\n      \"price\": \"19.000\"\n    },\n    {\n      \"name\": \"ALMOND CREAM CHEESE\",\n      \"quantity\": \"1\",\n      \"price\": \"28.000\"\n    }\n  ],\n  \"subtotal_price\": \"47.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"47.000\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"47.000\"\n}"
+}

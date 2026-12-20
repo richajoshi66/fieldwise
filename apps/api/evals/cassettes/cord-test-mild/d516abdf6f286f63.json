@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d516abdf6f286f63e6cc7d740257e463897ed96553e2692c0f5c4b467dbdfec0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:04:20+00:00",
+  "latency_ms": 2869.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 195,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"ASHIBIKI MT ( L )\",\n      \"quantity\": \"1\",\n      \"price\": \"24.000\"\n    },\n    {\n      \"name\": \"COCONUT JELLY ( L )\",\n      \"quantity\": \"1\",\n      \"price\": \"4.000\"\n    }\n  ],\n  \"subtotal_price\": \"28.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"28.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"72.000\",\n  \"credit_card_price\": null\n}"
+}

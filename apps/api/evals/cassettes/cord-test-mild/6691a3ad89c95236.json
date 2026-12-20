@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6691a3ad89c95236e2d2eb9575034f4bcbec7e966d0b7dbc8cca15a1cd579f00",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:10:40+00:00",
+  "latency_ms": 2941.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 138,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Bubur Polos + Telur\",\n      \"quantity\": null,\n      \"price\": \"13.000\"\n    }\n  ],\n  \"subtotal_price\": \"13.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"13.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

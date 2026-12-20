@@ -1,0 +1,15 @@
+{
+  "request_sha256": "096ea2948d3fcbb34e67a7cea79acb20563179aa374e40d185c4642d51f64fb8",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:18:08+00:00",
+  "latency_ms": 2283.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 458,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"XLB Org Pork 10x\",\n      \"quantity\": \"1\",\n      \"price\": \"78,000\"\n    },\n    {\n      \"name\": \"Sicito Babi\",\n      \"quantity\": \"1\",\n      \"price\": \"65,000\"\n    },\n    {\n      \"name\": \"Hotplate Tahu\",\n      \"quantity\": \"1\",\n      \"price\": \"58,000\"\n    },\n    {\n      \"name\": \"DF Fish Fillet Garlic\",\n      \"quantity\": \"2\",\n      \"price\": \"108,000\"\n    },\n    {\n      \"name\": \"LM Pork Belly\",\n      \"quantity\": \"1\",\n      \"price\": \"88,000\"\n    },\n    {\n      \"name\": \"Siew Mai\",\n      \"quantity\": \"1\",\n      \"price\": \"38,800\"\n    },\n    {\n      \"name\": \"Kwan Yin Cup\",\n      \"quantity\": \"5\",\n      \"price\": \"50,000\"\n    },\n    {\n      \"name\": \"Herbal Jelly\",\n      \"quantity\": \"1\",\n      \"price\": \"38,000\"\n    },\n    {\n      \"name\": \"Onde-Onde\",\n      \"quantity\": \"1\",\n      \"price\": \"38,000\"\n    }\n  ],\n  \"subtotal_price\": \"561,800\",\n  \"discount_price\": null,\n  \"service_price\": \"42,135\",\n  \"tax_price\": \"60,394\",\n  \"total_price\": \"664,329\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

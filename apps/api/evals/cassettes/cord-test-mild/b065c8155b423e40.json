@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b065c8155b423e4019124dd563314b8115495d1a4667a515640f0984285bba86",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:23:01+00:00",
+  "latency_ms": 1270.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 150,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 PHO TAI CHIN\",\n      \"quantity\": null,\n      \"price\": \"36,500\"\n    }\n  ],\n  \"subtotal_price\": \"36,500\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"3,650\",\n  \"total_price\": \"40,150\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"40,150\"\n}"
+}

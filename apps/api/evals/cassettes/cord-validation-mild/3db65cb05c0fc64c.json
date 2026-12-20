@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3db65cb05c0fc64ca5e1d683af3c1f8e352f28cc706cf3afcd74ce652114e8dd",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:44:04+00:00",
+  "latency_ms": 2696.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 280,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Mango Lemon Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp29,090\"\n    },\n    {\n      \"name\": \"Sliders Set\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp113,636\"\n    },\n    {\n      \"name\": \"Chicken Vege Rice Bowl\",\n      \"quantity\": \"1\",\n      \"price\": \"Rp86,363\"\n    },\n    {\n      \"name\": \"Discount BCA 15%\",\n      \"quantity\": \"1\",\n      \"price\": \"-Rp34,363\"\n    }\n  ],\n  \"subtotal_price\": \"Rp194,726\",\n  \"discount_price\": null,\n  \"service_price\": \"Rp9,736\",\n  \"tax_price\": \"Rp20,446\",\n  \"total_price\": \"Rp224,908\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"Rp224,908\"\n}"
+}

@@ -44,6 +44,11 @@ def _step_path(curve: Sequence[dict[str, Any]], top: float) -> str:
     return " ".join(commands)
 
 
+def _variant(confidence: dict[str, Any]) -> str:
+    variant = confidence.get("variant")
+    return f" ({escape(variant)} degradation)" if variant else ""
+
+
 def risk_coverage_svg(confidence: dict[str, Any]) -> str:
     scorers = confidence["scorers"]
     top = _nice_top(max(p["risk"] for s in scorers for p in s["curve"]) * 1.15)
@@ -58,7 +63,7 @@ def risk_coverage_svg(confidence: dict[str, Any]) -> str:
         f'<text x="{LEFT}" y="22" font-size="15" font-weight="600" fill="{TEXT}">'
         "Errors let through vs. fields accepted automatically</text>",
         f'<text x="{LEFT}" y="38" font-size="12" fill="{MUTED}">'
-        f"{escape(confidence['dataset'])} test split, "
+        f"{escape(confidence['dataset'])} test split{_variant(confidence)}, "
         f"{confidence['fields']['test']} amount fields. Lower and further right is better."
         "</text>",
     ]

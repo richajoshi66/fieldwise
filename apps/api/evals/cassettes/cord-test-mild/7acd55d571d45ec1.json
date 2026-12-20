@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7acd55d571d45ec17b8c67e15a2060641ed35de5e1ff0840dfb7103c9e9bdd05",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:17:27+00:00",
+  "latency_ms": 2732.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 206,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SALMON PESTO\",\n      \"quantity\": \"1\",\n      \"price\": \"85,500\"\n    },\n    {\n      \"name\": \"SALMON PESTO\\nDisc -100%(ITH06)\",\n      \"quantity\": \"1\",\n      \"price\": \"85,500\"\n    }\n  ],\n  \"subtotal_price\": \"85,500\",\n  \"discount_price\": \"-85,600\",\n  \"service_price\": \"10,260\",\n  \"tax_price\": \"18,126\",\n  \"total_price\": \"113,886\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

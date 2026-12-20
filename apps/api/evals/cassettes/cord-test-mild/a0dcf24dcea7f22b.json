@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a0dcf24dcea7f22b6d9f2ee2825be5588162fca01695e6e076bfbdefffbbb4c2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:22:19+00:00",
+  "latency_ms": 1351.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 143,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 Iced Milk Coffee\",\n      \"quantity\": null,\n      \"price\": \"25.000\"\n    }\n  ],\n  \"subtotal_price\": \"25.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"25.000\",\n  \"cash_price\": \"25.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

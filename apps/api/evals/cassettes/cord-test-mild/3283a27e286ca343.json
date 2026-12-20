@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3283a27e286ca3435b2336f165cdd1770640f08f39e408f107c4f75319ca7516",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:19:50+00:00",
+  "latency_ms": 1517.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 179,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"APPLE CINNAMON PASTRY\",\n      \"quantity\": \"1\",\n      \"price\": \"22,000\"\n    },\n    {\n      \"name\": \"ROYAL CHEESE TART\",\n      \"quantity\": \"2\",\n      \"price\": \"32,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"54,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"54,000\"\n}"
+}

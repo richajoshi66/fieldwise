@@ -1,0 +1,15 @@
+{
+  "request_sha256": "bbd2cab41c87a2c7624e154797d44e0b4da72c9c63858007d777266c7e80317b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:23:55+00:00",
+  "latency_ms": 1107.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 146,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BBQ Chicken\\n- Tidak Pedas\",\n      \"quantity\": \"1\",\n      \"price\": \"41,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"41,000\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"9,000\",\n  \"credit_card_price\": null\n}"
+}

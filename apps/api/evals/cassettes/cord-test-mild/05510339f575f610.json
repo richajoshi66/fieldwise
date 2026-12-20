@@ -1,0 +1,15 @@
+{
+  "request_sha256": "05510339f575f6107196e271de20ab0b7bb50e4967c97760231f5b3e58160dbe",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:18:38+00:00",
+  "latency_ms": 1882.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 170,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"6 Pcs Cheese Tart\",\n      \"quantity\": null,\n      \"price\": \"165000.00\"\n    }\n  ],\n  \"subtotal_price\": \"165000.00\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"15000.00\",\n  \"total_price\": \"165000.00\",\n  \"cash_price\": \"200000.00\",\n  \"change_price\": \"35000.00\",\n  \"credit_card_price\": null\n}"
+}

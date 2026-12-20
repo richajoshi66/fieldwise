@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e3ae60920023ce06fa775964c517281ce35559ded2f126ba0597279cc2582d31",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:04:52+00:00",
+  "latency_ms": 5179.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 193,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"WATER 1L\",\n      \"quantity\": null,\n      \"price\": \"35,000\"\n    },\n    {\n      \"name\": \"HOT CHICKEN W/R\",\n      \"quantity\": null,\n      \"price\": \"155,000\"\n    }\n  ],\n  \"subtotal_price\": \"190,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"19,000\",\n  \"total_price\": \"209,000\",\n  \"cash_price\": \"Rp.220,000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

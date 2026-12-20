@@ -1,0 +1,15 @@
+{
+  "request_sha256": "eaa160a0ae766473ecd409859ec66a0ee895dac64751d1015ece09ee444c0d39",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:34:08+00:00",
+  "latency_ms": 3337.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 148,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 Emily's Shrimp Scampi Fettucine\",\n      \"quantity\": \"1\",\n      \"price\": \"69.000\"\n    }\n  ],\n  \"subtotal_price\": \"69.000\",\n  \"discount_price\": \"0\",\n  \"service_price\": \"7.280\",\n  \"tax_price\": null,\n  \"total_price\": \"80.100\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

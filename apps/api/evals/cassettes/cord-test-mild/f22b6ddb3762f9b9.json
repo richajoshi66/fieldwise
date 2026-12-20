@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f22b6ddb3762f9b937e178a6dcd3e971ab115d908273583ab3292f1eb32d17ca",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:18:51+00:00",
+  "latency_ms": 2413.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 252,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Lemon Tea (L)\",\n      \"quantity\": \"1\",\n      \"price\": \"25.000\"\n    },\n    {\n      \"name\": \"Mike & Ike Original\",\n      \"quantity\": \"1\",\n      \"price\": \"28.000\"\n    },\n    {\n      \"name\": \"Mike & Berry\",\n      \"quantity\": \"1\",\n      \"price\": \"28.000\"\n    },\n    {\n      \"name\": \"Roti Keju Manis\",\n      \"quantity\": \"1\",\n      \"price\": \"7.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"88.000\",\n  \"cash_price\": \"88.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

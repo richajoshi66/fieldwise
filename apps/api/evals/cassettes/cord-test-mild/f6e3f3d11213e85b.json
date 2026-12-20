@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f6e3f3d11213e85b1600884ed6660c8c679c8a00d4258800f6e37621e8e7a924",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:04:12+00:00",
+  "latency_ms": 7029.2,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 179,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"MBS\",\n      \"quantity\": \"1.00\",\n      \"price\": \"60.00\"\n    },\n    {\n      \"name\": \"ZE CHE YUAN NG AUTOR\",\n      \"quantity\": null,\n      \"price\": \"10.00\"\n    }\n  ],\n  \"subtotal_price\": \"-10.56\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"7.45\",\n  \"total_price\": \"60.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

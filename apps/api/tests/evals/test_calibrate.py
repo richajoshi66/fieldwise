@@ -135,15 +135,21 @@ def test_signal_table_and_report_section(tmp_path: Path) -> None:
     (tmp_path / "results" / "confidence-cord.json").write_text(
         json.dumps(confidence), encoding="utf-8"
     )
+    degraded = {**confidence, "variant": "mild"}
+    (tmp_path / "results" / "confidence-cord-mild.json").write_text(
+        json.dumps(degraded), encoding="utf-8"
+    )
 
     report.write_all(tmp_path / "results")
 
     text = (tmp_path / "RESULTS.md").read_text(encoding="utf-8")
-    assert "## Field confidence" in text
+    assert "## Field confidence: cord, clean images" in text
+    assert "## Field confidence: cord, mild degradation" in text
     assert "not reachable on validation" in text
     assert "| calibrated signals | 0.2500 |" in text
     metrics = (tmp_path / "results" / "summary.json").read_text(encoding="utf-8")
     assert "straight_through_rate_at_99pct" in metrics
+    assert '"dataset": "cord:test-mild"' in metrics
 
     svg = chart.risk_coverage_svg(confidence)
     assert svg.startswith("<svg")
@@ -151,3 +157,4 @@ def test_signal_table_and_report_section(tmp_path: Path) -> None:
     assert "calibrated signals" in svg
     assert "threshold for 99%" in svg
     assert "threshold for 99.9%" not in svg  # unreachable targets are not drawn
+    assert "(mild degradation)" in chart.risk_coverage_svg(degraded)

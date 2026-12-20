@@ -6,6 +6,8 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
+- Degraded variant of CORD (`--variant mild`: half resolution, greyscale, blur, JPEG quality 20) so the extractor makes real misreadings; recordings, OCR, results and a risk-coverage chart for it. Confidence on this variant catches 80 of 99 test errors by reviewing 21% of fields.
+- 95% and 98% accuracy targets alongside 99% and 99.5%.
 - Field confidence: grounding of amounts in independent OCR (RapidOCR, outputs committed), receipt arithmetic validators with a rounding tolerance, a sampled second reading for agreement, and a logistic-regression confidence model fitted on CORD validation and stored as versioned JSON.
 - Confidence metrics on CORD test: risk-coverage curve and chart, AURC, expected calibration error, Brier score, straight-through rate at thresholds chosen on validation, with Wilson intervals.
 - Gemini adapter accepts `temperature` and `seed` options and rejects unknown ones.

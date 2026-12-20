@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cd1e398786212edc06626ff3c87fc86bcbcbaac97a2b801be67fc1660d47a3fa",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:23:43+00:00",
+  "latency_ms": 1329.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 273,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TAHU GORENG\",\n      \"quantity\": \"1\",\n      \"price\": \"28,000\"\n    },\n    {\n      \"name\": \"CAKWE\",\n      \"quantity\": \"1\",\n      \"price\": \"17,000\"\n    },\n    {\n      \"name\": \"PHO TAI CHIN ( R )\",\n      \"quantity\": \"1\",\n      \"price\": \"63,000\"\n    },\n    {\n      \"name\": \"TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"11,000\"\n    }\n  ],\n  \"subtotal_price\": \"119,000\",\n  \"discount_price\": null,\n  \"service_price\": \"8,330\",\n  \"tax_price\": \"12,733\",\n  \"total_price\": \"140,063\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"140,063\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "87c393fac8f933410db31e8f03aa241d1e52707170e10ef8d8e918be729407c2",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:19:02+00:00",
+  "latency_ms": 1469.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 278,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"COPIA 1 /GB\\n2100252000358\",\n      \"quantity\": \"1\",\n      \"price\": \"45,000.00\"\n    },\n    {\n      \"name\": \"PLASTIC BAG RED CENTRAL SI\\n9100544260074\",\n      \"quantity\": \"1\",\n      \"price\": \"0.00\"\n    },\n    {\n      \"name\": \"COPIA 1 /GB\\n2100252000358\",\n      \"quantity\": \"1\",\n      \"price\": \"18,000.00\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": \"0.00\",\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"63,000.00\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"63,000.00\"\n}"
+}

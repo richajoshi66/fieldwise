@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d90b210b43a4d0b2a7ad61d1c2f97c6bef6557d8243dc9cae477369a8fd2220c",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:11:57+00:00",
+  "latency_ms": 2393.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 174,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Lemon Tea (L)\",\n      \"quantity\": \"1\",\n      \"price\": \"25.000\"\n    },\n    {\n      \"name\": \"Extra Jelly Lychee\",\n      \"quantity\": \"1\",\n      \"price\": \"5.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"30.000\",\n  \"cash_price\": \"30.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

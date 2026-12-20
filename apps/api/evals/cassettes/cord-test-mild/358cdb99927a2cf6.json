@@ -1,0 +1,15 @@
+{
+  "request_sha256": "358cdb99927a2cf6ccb11a0763abdf11167055136f1a20232510a109db75824a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:14:44+00:00",
+  "latency_ms": 1460.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 236,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"HOT HAZELNUT\",\n      \"quantity\": \"1\",\n      \"price\": \"45.000\"\n    },\n    {\n      \"name\": \"AVOCADO LATTE\",\n      \"quantity\": \"1\",\n      \"price\": \"60.000\"\n    },\n    {\n      \"name\": \"CARAMEL MACCHIATO\",\n      \"quantity\": \"1\",\n      \"price\": \"55.000\"\n    }\n  ],\n  \"subtotal_price\": \"160.000\",\n  \"discount_price\": \"-16.000\",\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"144.000\",\n  \"cash_price\": \"200.000\",\n  \"change_price\": \"56.000\",\n  \"credit_card_price\": null\n}"
+}

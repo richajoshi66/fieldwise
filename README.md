@@ -2,7 +2,7 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** A baseline extractor, its evaluation harness, and a first field-confidence model are in place. The confidence model is not yet shown to work: see below. The review workbench is not built yet.
+> **Status: early development.** A baseline extractor, its evaluation harness, and a first field-confidence model are in place. The confidence model works on degraded receipts but misses its accuracy targets by a little: see below. The review workbench is not built yet.
 
 ## Baseline result
 
@@ -20,9 +20,13 @@ Reading all ten imperfect receipts by eye found **no misread value**. Two were l
 
 Each amount field gets a probability of being right from three signals the code can check: a second sampled reading by the model, grounding of the value in independent OCR, and arithmetic between fields. A small logistic regression is fitted on CORD's validation split; thresholds are chosen there and applied unchanged to test.
 
-![Risk-coverage curve on CORD test](apps/api/evals/results/risk-coverage-cord.svg)
+**On clean receipts there is nothing to catch.** The model made no misreadings; almost every remaining error is a labelling convention, where the printed value is on the page and page-based checks confirm it.
 
-**The honest result is that CORD cannot test it.** The signals rank fields slightly better than accepting everything, but neither accuracy target held on test. The reason: almost every remaining error is a labelling convention, where the printed value is on the page and page-based checks confirm it. The few real mistakes are about which field a value belongs to (an e-wallet payment filed as card), and the model made no misreadings at all. The next benchmark uses degraded copies of the receipts and synthetic freight documents with exact ground truth. Details: [evaluation README](apps/api/evals/README.md#field-confidence), [decision record 3](docs/adr/0003-field-confidence-from-independent-signals.md).
+**On degraded copies of the same receipts the signals work.** With images at the quality of a poor phone photo, field accuracy falls to 87.6% and the errors become real misreadings. At a threshold chosen on validation, sending 21% of fields to review catches 80 of the 99 wrong ones; the accepted fields are 97.0% right against a 98% target. Fields where the two readings disagree are right 7% of the time; values not found in the OCR, 54%.
+
+![Risk-coverage curve on degraded CORD test](apps/api/evals/results/risk-coverage-cord-mild.svg)
+
+The gaps are documented, not hidden: targets fall slightly short on test, "not printed" answers need a signal of their own, and CORD's label noise makes 99% unreachable. Details: [evaluation README](apps/api/evals/README.md#field-confidence), [decision record 3](docs/adr/0003-field-confidence-from-independent-signals.md).
 
 ## Why this exists
 
@@ -71,7 +75,8 @@ Run from `apps/api`. CI runs exactly these.
 - [x] API foundation, architecture rules, CI
 - [x] Baseline extractor with schema-enforced output; first results table
 - [x] Evidence grounding, validators, agreement between runs, a first confidence model and its metrics
-- [ ] A benchmark with real extraction errors (degraded receipts, synthetic freight documents), where confidence can be shown to work
+- [x] A benchmark with real extraction errors (degraded receipts), where the confidence signals can be shown to work
+- [ ] A signal for missed fields, per-field calibration, and synthetic freight documents with exact ground truth
 - [ ] Review workbench, queue, webhooks
 - [ ] Model leaderboard, cost cascade, public demo
 

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9fc9d3a5addcf072d91f286411a67f9970eac0b6bc8a9c855f2c3c0db7dd2152",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:06:02+00:00",
+  "latency_ms": 3232.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 106,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [],\n  \"subtotal_price\": \"146.50\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"9.52\",\n  \"total_price\": \"156.02\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"156.02\"\n}"
+}

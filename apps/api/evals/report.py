@@ -13,6 +13,15 @@ def pct(value: float | None, digits: int = 1) -> str:
     return "n/a" if value is None else f"{value * 100:.{digits}f}%"
 
 
+def _split(dataset: dict[str, Any]) -> str:
+    variant = dataset.get("variant")
+    return dataset["split"] if not variant else f"{dataset['split']}, {variant} degradation"
+
+
+def _key(split: str, variant: str | None) -> str:
+    return split if not variant else f"{split}-{variant}"
+
+
 def _extraction_results(results_dir: Path) -> list[dict[str, Any]]:
     return [
         json.loads(path.read_text(encoding="utf-8"))
@@ -20,9 +29,17 @@ def _extraction_results(results_dir: Path) -> list[dict[str, Any]]:
     ]
 
 
-def _confidence_result(results_dir: Path) -> dict[str, Any] | None:
-    path = results_dir / "confidence-cord.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+def _confidence_results(results_dir: Path) -> list[dict[str, Any]]:
+    """One per benchmark: ``confidence-cord.json``, ``confidence-cord-mild.json``."""
+    return [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(results_dir.glob("confidence-*.json"))
+    ]
+
+
+def _images(c: dict[str, Any]) -> str:
+    variant = c.get("variant")
+    return "clean images" if not variant else f"{variant} degradation"
 
 
 def render_extraction(results: list[dict[str, Any]]) -> list[str]:
@@ -36,7 +53,7 @@ def render_extraction(results: list[dict[str, Any]]) -> list[str]:
     for r in results:
         a = r["aggregate"]
         lines.append(
-            f"| {r['dataset']['name']} ({r['dataset']['split']}) "
+            f"| {r['dataset']['name']} ({_split(r['dataset'])}) "
             f"| `{r['model']['logical']}` ({r['model']['configured']}) "
             f"| {r['dataset']['documents']} | {pct(a['documents_all_amounts_right'])} "
             f"| {pct(a['field_accuracy'])} | {a['invented_values']} "
@@ -46,7 +63,7 @@ def render_extraction(results: list[dict[str, Any]]) -> list[str]:
     for r in results:
         lines += [
             "",
-            f"### {r['model']['logical']} on {r['dataset']['name']} ({r['dataset']['split']})",
+            f"### {r['model']['logical']} on {r['dataset']['name']} ({_split(r['dataset'])})",
             "",
             "| Field | Printed on | Accuracy | Accuracy when printed | Wrong | Missed | Invented |",
             "|---|---|---|---|---|---|---|",
@@ -62,7 +79,7 @@ def render_extraction(results: list[dict[str, Any]]) -> list[str]:
 
 def render_confidence(c: dict[str, Any]) -> list[str]:
     lines = [
-        "## Field confidence",
+        f"## Field confidence: {c['dataset']}, {_images(c)}",
         "",
         f"Fitted on {c['dataset']} validation ({c['fields']['validation']} fields, "
         f"{c['errors']['validation']} wrong); reported on test ({c['fields']['test']} fields, "
@@ -118,8 +135,7 @@ def render(results_dir: Path) -> str:
         "",
         *render_extraction(_extraction_results(results_dir)),
     ]
-    confidence = _confidence_result(results_dir)
-    if confidence is not None:
+    for confidence in _confidence_results(results_dir):
         lines += ["", *render_confidence(confidence)]
     return "\n".join(lines) + "\n"
 
@@ -128,9 +144,10 @@ def summary(results_dir: Path) -> dict[str, Any]:
     metrics: list[dict[str, Any]] = []
     for r in _extraction_results(results_dir):
         a = r["aggregate"]
+        split = _key(r["dataset"]["split"], r["dataset"].get("variant"))
         common = {
             "model": r["model"]["configured"],
-            "dataset": f"{r['dataset']['name']}:{r['dataset']['split']}",
+            "dataset": f"{r['dataset']['name']}:{split}",
             "date": r["date"],
             "commit": r["commit"],
         }
@@ -144,10 +161,10 @@ def summary(results_dir: Path) -> dict[str, Any]:
             {"metric": "field_accuracy", "value": a["field_accuracy"], "unit": "ratio", **common},
             {"metric": "invented_values", "value": a["invented_values"], "unit": "count", **common},
         ]
-    confidence = _confidence_result(results_dir)
-    if confidence is not None:
+    for confidence in _confidence_results(results_dir):
+        split = _key(confidence["report_split"], confidence.get("variant"))
         common = {
-            "dataset": f"{confidence['dataset']}:{confidence['report_split']}",
+            "dataset": f"{confidence['dataset']}:{split}",
             "date": confidence["date"],
             "commit": confidence["commit"],
         }

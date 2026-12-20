@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8cfac1b75536f1897cc76b16ef93cfbeee3a454e13af6541c8d6c1be5faf53d6",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:20:08+00:00",
+  "latency_ms": 1412.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 154,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"tra da dac\",\n      \"quantity\": \"1\",\n      \"price\": \"67,000\"\n    }\n  ],\n  \"subtotal_price\": \"67,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"6,700\",\n  \"total_price\": \"73,700\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"26,300\",\n  \"credit_card_price\": null\n}"
+}

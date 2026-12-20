@@ -1,0 +1,15 @@
+{
+  "request_sha256": "6d69738a16a1edc07e5c4e8412b6121fd0e8c10bb02c1e80c189fee5c4241ea5",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:38:22+00:00",
+  "latency_ms": 1533.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 274,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BLACK PEPPER MEATBALL\",\n      \"quantity\": \"1\",\n      \"price\": \"76,500\"\n    },\n    {\n      \"name\": \"QUARTO FORMANGGI PASTA\",\n      \"quantity\": \"1\",\n      \"price\": \"82,500\"\n    },\n    {\n      \"name\": \"GREEN TEA WITH CRUMBLE\",\n      \"quantity\": \"1\",\n      \"price\": \"56,000\"\n    },\n    {\n      \"name\": \"ORIGINAL BREWED TEA\",\n      \"quantity\": \"2\",\n      \"price\": \"46,000\"\n    }\n  ],\n  \"subtotal_price\": \"261,000\",\n  \"discount_price\": null,\n  \"service_price\": \"15,660\",\n  \"tax_price\": \"27,666\",\n  \"total_price\": \"304,326\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

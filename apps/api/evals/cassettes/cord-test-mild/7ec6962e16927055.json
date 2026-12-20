@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7ec6962e16927055a2e963a1af94249ca6e21e1a5cfc85c79c4c5666e6d5b023",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:18:32+00:00",
+  "latency_ms": 2143.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 156,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Chicken HCC, 1 Pcs\",\n      \"quantity\": \"1\",\n      \"price\": \"15,000\"\n    }\n  ],\n  \"subtotal_price\": \"15,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,500\",\n  \"total_price\": \"16,500\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"33,500\",\n  \"credit_card_price\": null\n}"
+}

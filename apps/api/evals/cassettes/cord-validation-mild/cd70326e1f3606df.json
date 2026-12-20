@@ -1,0 +1,15 @@
+{
+  "request_sha256": "cd70326e1f3606df3437db83cf0eaf2b46ee02ff3ccdc208ed3f6b48991ffc1b",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:38:06+00:00",
+  "latency_ms": 2913.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 207,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"LEMON MINT\",\n      \"quantity\": \"1\",\n      \"price\": \"52,500\"\n    },\n    {\n      \"name\": \"78 300 0029 3206\",\n      \"quantity\": null,\n      \"price\": \"-5,250\"\n    }\n  ],\n  \"subtotal_price\": \"47,250\",\n  \"discount_price\": \"-5,250\",\n  \"service_price\": \"5,250\",\n  \"tax_price\": null,\n  \"total_price\": \"52,500\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"47,500\",\n  \"credit_card_price\": null\n}"
+}

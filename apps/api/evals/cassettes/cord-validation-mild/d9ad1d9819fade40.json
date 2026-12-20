@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d9ad1d9819fade401ae0854044f61c652ac62f77722653858bec3cd8942eabe6",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:38:35+00:00",
+  "latency_ms": 2105.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 183,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Ice Lemon Tea\",\n      \"quantity\": null,\n      \"price\": \"17,636\"\n    },\n    {\n      \"name\": \"Gyro Platter - Regular\",\n      \"quantity\": null,\n      \"price\": \"50,000\"\n    }\n  ],\n  \"subtotal_price\": \"67,636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"6,364\",\n  \"total_price\": \"74,000\",\n  \"cash_price\": \"74,000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

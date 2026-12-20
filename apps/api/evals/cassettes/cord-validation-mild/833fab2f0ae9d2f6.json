@@ -1,0 +1,15 @@
+{
+  "request_sha256": "833fab2f0ae9d2f6d8eab5bc3c46a383e85922dedf25edb3ea57b93b0e057437",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:35:17+00:00",
+  "latency_ms": 1913.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 145,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BBQ Chicken\\n - Sedang\",\n      \"quantity\": \"1\",\n      \"price\": \"41,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"41,000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"9.000\",\n  \"credit_card_price\": null\n}"
+}

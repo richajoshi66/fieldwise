@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dc10ee86693eec6cead054c70a4b92b1c684b2c1fc414ce3db33396095064abd",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:05:50+00:00",
+  "latency_ms": 3006.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 338,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Tapioca Black\",\n      \"quantity\": \"1\",\n      \"price\": \"20.000\"\n    },\n    {\n      \"name\": \"Mozzarella Hot\\nDog\",\n      \"quantity\": \"2\",\n      \"price\": \"38.000\"\n    },\n    {\n      \"name\": \"Chili Pepper\\nCroquette\",\n      \"quantity\": \"1\",\n      \"price\": \"14.000\"\n    },\n    {\n      \"name\": \"Cheese\\nCroquette\",\n      \"quantity\": \"1\",\n      \"price\": \"14.000\"\n    },\n    {\n      \"name\": \"Plastik Kecil\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"Plastik Putih\\nToko Anda\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"87.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"0\",\n  \"total_price\": \"Rp. 87.000\",\n  \"cash_price\": \"87.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

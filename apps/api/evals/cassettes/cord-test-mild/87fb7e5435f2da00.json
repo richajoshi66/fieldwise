@@ -1,0 +1,15 @@
+{
+  "request_sha256": "87fb7e5435f2da00febea3844d84f2f5bc3dd56d5c4aa344aa21df9da30b1520",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:10:47+00:00",
+  "latency_ms": 3834.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 184,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PILLOW DURIA\",\n      \"quantity\": null,\n      \"price\": \"36.364\"\n    },\n    {\n      \"name\": \"PLASTIK CS\",\n      \"quantity\": null,\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"36.364\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"3.636\",\n  \"total_price\": \"40.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"10.000\",\n  \"credit_card_price\": null\n}"
+}

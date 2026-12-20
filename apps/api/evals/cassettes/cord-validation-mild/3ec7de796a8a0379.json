@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3ec7de796a8a03791c12e71af4cf8091a12a61f5241b8118fede3af0873bfded",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:00:25+00:00",
+  "latency_ms": 7160.3,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 148,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 NBG HOT TAI NGHẸ\",\n      \"quantity\": \"1\",\n      \"price\": \"20.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"20.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"80.000\",\n  \"credit_card_price\": null\n}"
+}

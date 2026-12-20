@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9d30d4ecad8ef8e5425144fc19bb96c0e2650a06237ad4baec5df62b7c3a1eb4",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:21:20+00:00",
+  "latency_ms": 1930.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 552,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"UDANG RE (216,000 432,000\\n=LARGE=\",\n      \"quantity\": \"2\",\n      \"price\": \"432,000\"\n    },\n    {\n      \"name\": \"AYM GR JUN ASAM 108,000\\n=MEDIUM=\",\n      \"quantity\": \"1\",\n      \"price\": \"108,000\"\n    },\n    {\n      \"name\": \"SAPO TH SEAFOOD 172,000\\n=LARGE=\",\n      \"quantity\": \"1\",\n      \"price\": \"172,000\"\n    },\n    {\n      \"name\": \"POCAI 3 (111,000 222,000\\n=MEDIUM=\",\n      \"quantity\": \"2\",\n      \"price\": \"222,000\"\n    },\n    {\n      \"name\": \"GURAME FILLET M 163,000\\nASAM MANIS\",\n      \"quantity\": \"1\",\n      \"price\": \"163,000\"\n    },\n    {\n      \"name\": \"BIHUN GORENG JJ 116,000\\n=LARGE=\",\n      \"quantity\": \"1\",\n      \"price\": \"116,000\"\n    },\n    {\n      \"name\": \"ICED TEA 12,000 60,000\",\n      \"quantity\": \"5\",\n      \"price\": \"60,000\"\n    },\n    {\n      \"name\": \"NASI PUTIH 10,000 70,000\",\n      \"quantity\": \"7\",\n      \"price\": \"70,000\"\n    }\n  ],\n  \"subtotal_price\": \"1,343,000\",\n  \"discount_price\": null,\n  \"service_price\": \"80,580\",\n  \"tax_price\": \"142,358\",\n  \"total_price\": \"1,565,938\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

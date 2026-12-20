@@ -1,0 +1,15 @@
+{
+  "request_sha256": "2fdbeb85c14690ff9480367b8b7cbe851435e8287be3a1555f20fd54eb7bc32d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:17:50+00:00",
+  "latency_ms": 1475.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 261,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TWIST DONUT\",\n      \"quantity\": \"2\",\n      \"price\": \"18,000\"\n    },\n    {\n      \"name\": \"BANANA DONUT\",\n      \"quantity\": \"1\",\n      \"price\": \"11,000\"\n    },\n    {\n      \"name\": \"CREAMCHEESE BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"13,000\"\n    },\n    {\n      \"name\": \"FRANKFRUT SAUSAGE ROLL\",\n      \"quantity\": \"1\",\n      \"price\": \"12,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"54,000\",\n  \"cash_price\": \"104,000\",\n  \"change_price\": \"50,000\",\n  \"credit_card_price\": null\n}"
+}

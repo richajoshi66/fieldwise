@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3e3cb1a89228d7529e59ffa7c19112e39e7add1084a44618518fd16c9320539d",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:37:30+00:00",
+  "latency_ms": 2459.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 145,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Kopi Susu Kolonel\",\n      \"quantity\": \"1\",\n      \"price\": \"23.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"23.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"27.000\",\n  \"credit_card_price\": null\n}"
+}

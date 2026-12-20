@@ -1,0 +1,15 @@
+{
+  "request_sha256": "06b99779714b34d9fa0705d47bf4668ca5f6ebd90422b8ced8b1b84afeae9c2b",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:37:54+00:00",
+  "latency_ms": 2301.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 140,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"LT MINERAL\",\n      \"quantity\": null,\n      \"price\": \"5.000\"\n    }\n  ],\n  \"subtotal_price\": \"7.072\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"0.727\",\n  \"total_price\": \"5.000\",\n  \"cash_price\": \"5.727\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

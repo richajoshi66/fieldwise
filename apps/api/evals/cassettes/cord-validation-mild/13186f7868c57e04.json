@@ -1,0 +1,15 @@
+{
+  "request_sha256": "13186f7868c57e042cdaa888cf53ba6f62cfac4c93f24490a045958327443cb2",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:37:36+00:00",
+  "latency_ms": 2759.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 153,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"M Milk Tea\",\n      \"quantity\": \"1\",\n      \"price\": \"20.000\"\n    }\n  ],\n  \"subtotal_price\": \"18.182\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1.818\",\n  \"total_price\": \"20.000\",\n  \"cash_price\": \"100.000\",\n  \"change_price\": \"80.000\",\n  \"credit_card_price\": null\n}"
+}

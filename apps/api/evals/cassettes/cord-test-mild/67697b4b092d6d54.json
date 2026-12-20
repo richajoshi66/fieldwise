@@ -1,0 +1,15 @@
+{
+  "request_sha256": "67697b4b092d6d54ae172a64d385d1efdb6b3053f6705846a12456c7781f40ad",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:16:59+00:00",
+  "latency_ms": 4864.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 231,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Nasi Cap Cay Porsi B\",\n      \"quantity\": \"1\",\n      \"price\": \"65.000\"\n    },\n    {\n      \"name\": \"Teh Tawar\",\n      \"quantity\": \"2\",\n      \"price\": \"8.000\"\n    },\n    {\n      \"name\": \"Fu Yung Hai\",\n      \"quantity\": \"1\",\n      \"price\": \"65.000\"\n    }\n  ],\n  \"subtotal_price\": \"Rp 138.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"Rp 138.000\",\n  \"cash_price\": \"Rp 138.000\",\n  \"change_price\": \"Rp 0\",\n  \"credit_card_price\": null\n}"
+}

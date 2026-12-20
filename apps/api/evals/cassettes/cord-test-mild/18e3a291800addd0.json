@@ -1,0 +1,15 @@
+{
+  "request_sha256": "18e3a291800addd016eff676385319e7f9d1afd35bc1fe8f6e27a02daa7205ad",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:19:26+00:00",
+  "latency_ms": 1548.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 296,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"(TA) NASI GORENG \\nMEGAN\",\n      \"quantity\": \"4\",\n      \"price\": \"185.455\"\n    },\n    {\n      \"name\": \"(TA) BIHUN GORENG \\nSEAFOOD\",\n      \"quantity\": \"1\",\n      \"price\": \"48.636\"\n    },\n    {\n      \"name\": \"(TA) KWETIAW SEAFOOD \\nSIRAM\",\n      \"quantity\": \"1\",\n      \"price\": \"62.273\"\n    },\n    {\n      \"name\": \"(TA) NASI GORENG\",\n      \"quantity\": \"2\",\n      \"price\": \"72.727\"\n    }\n  ],\n  \"subtotal_price\": \"369.091\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"36.909\",\n  \"total_price\": \"406.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"406.000\"\n}"
+}

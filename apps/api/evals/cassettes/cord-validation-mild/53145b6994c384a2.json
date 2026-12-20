@@ -1,0 +1,15 @@
+{
+  "request_sha256": "53145b6994c384a260e551a9e9673faaee9a0a4c9b6f70894716bcab8c456205",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:40:04+00:00",
+  "latency_ms": 1327.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 220,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"2 KENTHIR 2\",\n      \"quantity\": \"2\",\n      \"price\": \"42.000\"\n    },\n    {\n      \"name\": \"2 KOL GORENG\",\n      \"quantity\": \"2\",\n      \"price\": \"6.000\"\n    },\n    {\n      \"name\": \"2 TEH MANIS\",\n      \"quantity\": \"2\",\n      \"price\": \"8.000\"\n    }\n  ],\n  \"subtotal_price\": \"56.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"56.000\",\n  \"cash_price\": \"56.000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

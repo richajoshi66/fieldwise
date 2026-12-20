@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e18427250391d92d3cedb92862bd64dfb9da768fd080b2d54b555d55f252ed6e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:08:13+00:00",
+  "latency_ms": 2587.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 500,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Chicken Maryland\",\n      \"quantity\": null,\n      \"price\": \"43919.00\"\n    },\n    {\n      \"name\": \"Cappuccino (Hot/Ice)\",\n      \"quantity\": null,\n      \"price\": \"24545.00\"\n    },\n    {\n      \"name\": \"Mega Lychee Juice\",\n      \"quantity\": null,\n      \"price\": \"34545.00\"\n    },\n    {\n      \"name\": \"Iced Latte\",\n      \"quantity\": null,\n      \"price\": \"31818.00\"\n    },\n    {\n      \"name\": \"Hot Chocolate Marshmallo\",\n      \"quantity\": null,\n      \"price\": \"28182.00\"\n    },\n    {\n      \"name\": \"Chicken Caesar Salad\",\n      \"quantity\": null,\n      \"price\": \"40909.00\"\n    },\n    {\n      \"name\": \"Mineral Water\",\n      \"quantity\": null,\n      \"price\": \"12907.00\"\n    },\n    {\n      \"name\": \"Mineral Water\",\n      \"quantity\": null,\n      \"price\": \"12907.00\"\n    },\n    {\n      \"name\": \"Lychee/Peach/Lemon/Mango\",\n      \"quantity\": null,\n      \"price\": \"21724.00\"\n    },\n    {\n      \"name\": \"Chicken Maryland\",\n      \"quantity\": null,\n      \"price\": \"43919.00\"\n    }\n  ],\n  \"subtotal_price\": \"311371.00\",\n  \"discount_price\": null,\n  \"service_price\": \"23353.00\",\n  \"tax_price\": null,\n  \"total_price\": \"365000.00\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

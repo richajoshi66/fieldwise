@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3aa3f5a3bf82a15a232b1fe12045024dfe96f06fa03e3dc4413edd79a7f96a31",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:02:04+00:00",
+  "latency_ms": 4261.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 307,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BURINI\",\n      \"quantity\": \"1\",\n      \"price\": \"29,091\"\n    },\n    {\n      \"name\": \"CREAMY CHK CLS FTC\",\n      \"quantity\": \"1\",\n      \"price\": \"42,727\"\n    },\n    {\n      \"name\": \"MIX 4FUN CHOCOLATE\",\n      \"quantity\": \"1\",\n      \"price\": \"17,091\"\n    },\n    {\n      \"name\": \"GREEN ISSODA PITCHER\",\n      \"quantity\": \"1\",\n      \"price\": \"40,909\"\n    },\n    {\n      \"name\": \"SC/A GRILLED STEAK\",\n      \"quantity\": \"1\",\n      \"price\": \"99,091\"\n    }\n  ],\n  \"subtotal_price\": \"250,909\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"25,091\",\n  \"total_price\": \"276,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

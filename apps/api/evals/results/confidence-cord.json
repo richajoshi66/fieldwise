@@ -1,5 +1,6 @@
 {
   "dataset": "naver-clova-ix/cord-v2",
+  "variant": null,
   "fit_split": "validation",
   "report_split": "test",
   "answer_model": "extract.fast",
@@ -16,7 +17,7 @@
       "validator_fail": 0.12471832947757697
     }
   },
-  "commit": "980fdc0",
+  "commit": "13755c2",
   "date": "2026-12-20",
   "fields": {
     "validation": 800,
@@ -169,6 +170,36 @@
     }
   ],
   "operating_points": [
+    {
+      "target_accuracy": 0.95,
+      "threshold": 0.9593,
+      "fields_accepted": 800,
+      "coverage": 1.0,
+      "accepted_accuracy": 0.98375,
+      "accepted_accuracy_95ci": [
+        0.9723969873287378,
+        0.9904792808315565
+      ],
+      "accepted_errors": 13,
+      "straight_through_documents": 100,
+      "straight_through_rate": 1.0,
+      "straight_through_all_right": 90
+    },
+    {
+      "target_accuracy": 0.98,
+      "threshold": 0.9593,
+      "fields_accepted": 800,
+      "coverage": 1.0,
+      "accepted_accuracy": 0.98375,
+      "accepted_accuracy_95ci": [
+        0.9723969873287378,
+        0.9904792808315565
+      ],
+      "accepted_errors": 13,
+      "straight_through_documents": 100,
+      "straight_through_rate": 1.0,
+      "straight_through_all_right": 90
+    },
     {
       "target_accuracy": 0.99,
       "threshold": 0.9593,

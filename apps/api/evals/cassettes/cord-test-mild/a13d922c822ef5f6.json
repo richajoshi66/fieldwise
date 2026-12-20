@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a13d922c822ef5f6db7031ad3a40bae7a6153a7ee9afa813a6796286941dd7ac",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:06:08+00:00",
+  "latency_ms": 2751.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 301,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"cashew nuts ctk/n\",\n      \"quantity\": \"1\",\n      \"price\": \"64.000\"\n    },\n    {\n      \"name\": \"garlic pepper beef\",\n      \"quantity\": \"1\",\n      \"price\": \"79.000\"\n    },\n    {\n      \"name\": \"red curry beef\",\n      \"quantity\": \"1\",\n      \"price\": \"69.500\"\n    },\n    {\n      \"name\": \"pad thai\",\n      \"quantity\": \"1\",\n      \"price\": \"64.500\"\n    },\n    {\n      \"name\": \"steamed rice\",\n      \"quantity\": \"4\",\n      \"price\": \"47.600\"\n    }\n  ],\n  \"subtotal_price\": \"324.600\",\n  \"discount_price\": null,\n  \"service_price\": \"17.708\",\n  \"tax_price\": \"34.751\",\n  \"total_price\": \"377.059\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

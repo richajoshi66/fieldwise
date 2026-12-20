@@ -1,0 +1,15 @@
+{
+  "request_sha256": "78881c4db57d4f114c25c8fa661aa6430b4775a5d62f6c209804c229ccb45e1e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:12:21+00:00",
+  "latency_ms": 2513.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 223,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Chocolate Log Cake\",\n      \"quantity\": \"1\",\n      \"price\": \"115,000\"\n    },\n    {\n      \"name\": \"Snowman Cake Chocolate\",\n      \"quantity\": \"1\",\n      \"price\": \"60,000\"\n    },\n    {\n      \"name\": \"Strawberry Log Cake\",\n      \"quantity\": \"2\",\n      \"price\": \"210,000\"\n    }\n  ],\n  \"subtotal_price\": \"385,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"385,000\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"385,000\"\n}"
+}

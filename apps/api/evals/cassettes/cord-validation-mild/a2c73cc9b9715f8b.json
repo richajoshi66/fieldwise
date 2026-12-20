@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a2c73cc9b9715f8b45009071c7b820c9ec6ccca7f394e36ef8229c2cabd5ea95",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:38:42+00:00",
+  "latency_ms": 2387.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 196,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"MINERAL 600 ML\",\n      \"quantity\": \"1\",\n      \"price\": \"7,727\"\n    },\n    {\n      \"name\": \"BULGOGI RICE R\",\n      \"quantity\": \"1\",\n      \"price\": \"33,636\"\n    }\n  ],\n  \"subtotal_price\": \"41,364\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4,136\",\n  \"total_price\": \"45,500\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"-4,500\",\n  \"credit_card_price\": null\n}"
+}

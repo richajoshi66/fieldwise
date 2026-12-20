@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9b755f3d3b834a446aa2de16471f8e3dd6f7200655abc4750909f8b27884ac1d",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:12:15+00:00",
+  "latency_ms": 2713.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 216,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"3002-Kyoto Choco Mochi\",\n      \"quantity\": \"2\",\n      \"price\": \"28.000\"\n    },\n    {\n      \"name\": \"1001-Choco Bun\",\n      \"quantity\": \"1\",\n      \"price\": \"22.000\"\n    },\n    {\n      \"name\": \"6001-Plastic Bag Small\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"50.000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

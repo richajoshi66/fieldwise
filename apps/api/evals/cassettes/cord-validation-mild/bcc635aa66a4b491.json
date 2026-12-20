@@ -1,0 +1,15 @@
+{
+  "request_sha256": "bcc635aa66a4b491233a36c9430a1f1512d81d7780f4de64e1bd878d5531af9f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:44:29+00:00",
+  "latency_ms": 3662.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 396,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1Prs Sop Sui Jiao\",\n      \"quantity\": null,\n      \"price\": \"33,000\"\n    },\n    {\n      \"name\": \"1Prs Ha Kauw Udang\",\n      \"quantity\": null,\n      \"price\": \"28,000\"\n    },\n    {\n      \"name\": \"1Prs Siu May Kpting\",\n      \"quantity\": null,\n      \"price\": \"23,500\"\n    },\n    {\n      \"name\": \"1Prs Siomay Kombinasi\",\n      \"quantity\": null,\n      \"price\": \"23,000\"\n    },\n    {\n      \"name\": \"1Prs Leng Hong Kien\",\n      \"quantity\": null,\n      \"price\": \"30,000\"\n    },\n    {\n      \"name\": \"1Prs Bakcang Titee\",\n      \"quantity\": null,\n      \"price\": \"35,500\"\n    },\n    {\n      \"name\": \"1Gls Es Teh Tawar\",\n      \"quantity\": null,\n      \"price\": \"7,000\"\n    }\n  ],\n  \"subtotal_price\": \"180,000\",\n  \"discount_price\": null,\n  \"service_price\": \"9,000\",\n  \"tax_price\": \"18,900\",\n  \"total_price\": \"207,900\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

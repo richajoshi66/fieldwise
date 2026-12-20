@@ -1,0 +1,15 @@
+{
+  "request_sha256": "80e2328e9cecd79fdae834ba777220ee9c9751e93bd93ff40ac44073ac6e1ccd",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:00:45+00:00",
+  "latency_ms": 2987.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 139,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Honey Mandarin\",\n      \"quantity\": \"2\",\n      \"price\": \"26.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"26.000\",\n  \"cash_price\": \"30.000\",\n  \"change_price\": \"4.000\",\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "15cd91f80515760312b1ccbdc84fec55e05a0e080ef06a93659044fda1f730cd",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:16:32+00:00",
+  "latency_ms": 1926.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 189,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"[MD] SOFT STEAMED CHEESEC\",\n      \"quantity\": \"2\",\n      \"price\": \"20,000\"\n    },\n    {\n      \"name\": \"[MD] SOFT STEAMED CHOCOCA\",\n      \"quantity\": \"2\",\n      \"price\": \"20,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"40,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"60,000\",\n  \"credit_card_price\": null\n}"
+}

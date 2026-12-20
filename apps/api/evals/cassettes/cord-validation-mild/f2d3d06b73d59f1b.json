@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f2d3d06b73d59f1b0726361ae69aafd4bf95e12268eac232d450ba91e5a5a826",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:03:09+00:00",
+  "latency_ms": 3462.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"KFC Winger HC\",\n      \"quantity\": \"1\",\n      \"price\": \"20.300\"\n    },\n    {\n      \"name\": \"CHARGE TA\",\n      \"quantity\": \"1\",\n      \"price\": \"600\"\n    }\n  ],\n  \"subtotal_price\": \"20.900\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2.090\",\n  \"total_price\": \"23.000\",\n  \"cash_price\": \"25.000\",\n  \"change_price\": \"2.000\",\n  \"credit_card_price\": null\n}"
+}

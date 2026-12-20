@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3b39cf91e29aeb34fed3dcb06f6d0eebeaa386af3e1d1d56a2d47608260edd12",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:35:28+00:00",
+  "latency_ms": 1253.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 224,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"POTATO SAUSAGE BREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"19,000\"\n    },\n    {\n      \"name\": \"OREO GREEN TEA SPREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"52,000\"\n    },\n    {\n      \"name\": \"WHITE CHOCO BANANA SPREAD\",\n      \"quantity\": \"1\",\n      \"price\": \"52,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"123,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"123,000\"\n}"
+}

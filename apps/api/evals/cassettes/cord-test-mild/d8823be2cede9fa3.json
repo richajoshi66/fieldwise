@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d8823be2cede9fa385f0cad00f813504d53b15f469799f1ab1ce80c1567f1c92",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:21:27+00:00",
+  "latency_ms": 2838.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 151,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Celana Apex Teles: 1\\n190000\",\n      \"quantity\": null,\n      \"price\": \"190000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"190000\",\n  \"cash_price\": \"200000\",\n  \"change_price\": \"22000\",\n  \"credit_card_price\": null\n}"
+}

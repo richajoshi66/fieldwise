@@ -1,0 +1,15 @@
+{
+  "request_sha256": "54490cfe36f4b84b74159e219d7f0db6cbd8c299db8e8bed360bfc42ce34c316",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:15:32+00:00",
+  "latency_ms": 1414.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 176,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"STEAK FISH BLANC\",\n      \"quantity\": \"1\",\n      \"price\": \"145.00\"\n    },\n    {\n      \"name\": \"CAFE AU LAIT\",\n      \"quantity\": \"1\",\n      \"price\": \"35.00\"\n    }\n  ],\n  \"subtotal_price\": \"180.00\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"180.00\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

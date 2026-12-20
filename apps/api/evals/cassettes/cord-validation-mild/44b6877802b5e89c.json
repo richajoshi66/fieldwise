@@ -1,0 +1,15 @@
+{
+  "request_sha256": "44b6877802b5e89c3e05744bc1f255c842f4bc68c0f8d109ba5291e78ed01354",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T07:44:16+00:00",
+  "latency_ms": 2932.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 148,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BUBBLE TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"18,182\"\n    }\n  ],\n  \"subtotal_price\": \"18,182\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,818\",\n  \"total_price\": \"20,000\",\n  \"cash_price\": \"20,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

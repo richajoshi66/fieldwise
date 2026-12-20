@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dbf85fd1308ce9e8a02b79e4c3db37b25ca5650a47e14510da42d6877ab8935d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:21:56+00:00",
+  "latency_ms": 1673.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 238,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BASO TAHU\",\n      \"quantity\": null,\n      \"price\": \"*46000\"\n    },\n    {\n      \"name\": \"NASI PUTIH\",\n      \"quantity\": null,\n      \"price\": \"*6000\"\n    },\n    {\n      \"name\": \"BASO TAHU\",\n      \"quantity\": null,\n      \"price\": \"*46000\"\n    },\n    {\n      \"name\": \"NASI PUTIH\",\n      \"quantity\": \"2\",\n      \"price\": \"*12000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": null,\n  \"cash_price\": \"*110000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

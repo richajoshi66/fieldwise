@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d9421e1617bb1526c64f10759d87af904f6fe8d994bb9d54ea06aca2db63cf58",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:27:39+00:00",
+  "latency_ms": 4119.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 144,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Sabun Beras 1\",\n      \"quantity\": \"30000\",\n      \"price\": \"30000\"\n    }\n  ],\n  \"subtotal_price\": \"30000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": null,\n  \"cash_price\": \"50000\",\n  \"change_price\": \"20000\",\n  \"credit_card_price\": null\n}"
+}

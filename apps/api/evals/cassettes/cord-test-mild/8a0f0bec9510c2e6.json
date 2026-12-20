@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8a0f0bec9510c2e66a40eb6cf63a5a2e495c459d44aeb033781b298fc1d688f7",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:14:26+00:00",
+  "latency_ms": 1440.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 208,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"J.STB PROMO\",\n      \"quantity\": null,\n      \"price\": \"17500\"\n    },\n    {\n      \"name\": \"Y.B.BAT\",\n      \"quantity\": null,\n      \"price\": \"46000\"\n    },\n    {\n      \"name\": \"Y.BASO PROM\",\n      \"quantity\": null,\n      \"price\": \"27500\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"91000\",\n  \"cash_price\": \"91000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

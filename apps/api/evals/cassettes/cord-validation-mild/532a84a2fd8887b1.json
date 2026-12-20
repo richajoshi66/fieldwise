@@ -1,0 +1,15 @@
+{
+  "request_sha256": "532a84a2fd8887b18b7c64b2e946e1d13133b6947b2d70ab7206c46b63fe0275",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:31:24+00:00",
+  "latency_ms": 1872.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 311,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 PAKET BER2\",\n      \"quantity\": \"1\",\n      \"price\": \"69,091\"\n    },\n    {\n      \"name\": \"1 BREAD N CHEESE DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"1 MAC N CHEESE DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"1 PEPSI DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"1 P/P THOUSAND ISL. DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    },\n    {\n      \"name\": \"1 LIPTON ICE TEA DEL\",\n      \"quantity\": \"1\",\n      \"price\": null\n    }\n  ],\n  \"subtotal_price\": \"69,091\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"6,909\",\n  \"total_price\": \"76,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

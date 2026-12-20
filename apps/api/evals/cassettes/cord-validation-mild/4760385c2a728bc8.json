@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4760385c2a728bc8216f635085b79005461e8827245655792d7dcf724e242350",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:34:53+00:00",
+  "latency_ms": 2565.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 218,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"REAL GANACHE\",\n      \"quantity\": \"1\",\n      \"price\": \"16,500\"\n    },\n    {\n      \"name\": \"EGG TART\",\n      \"quantity\": \"1\",\n      \"price\": \"13,000\"\n    },\n    {\n      \"name\": \"PIZZA TOAST\",\n      \"quantity\": \"1\",\n      \"price\": \"16,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"45,500\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"4,500\",\n  \"credit_card_price\": null\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e15c2ca2af49ae924d18f45483afdb2f7142b89c7314e993604223041788c794",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:23:31+00:00",
+  "latency_ms": 1326.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 154,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"TICKET EP\",\n      \"quantity\": \"4.00\",\n      \"price\": \"240.000\"\n    }\n  ],\n  \"subtotal_price\": \"240.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"240.000\",\n  \"cash_price\": \"250.000\",\n  \"change_price\": \"10.000\",\n  \"credit_card_price\": null\n}"
+}

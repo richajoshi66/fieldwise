@@ -1,0 +1,15 @@
+{
+  "request_sha256": "52207a26d822e457f3864fb55577d93edefc5612c8c0c359ab68e5e67de1b246",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:27:43+00:00",
+  "latency_ms": 2460.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"REDBEAN BRE/D\",\n      \"quantity\": \"1\",\n      \"price\": \"9,000\"\n    },\n    {\n      \"name\": \"FRANKFPUT S/USAGE ROLL\",\n      \"quantity\": \"1\",\n      \"price\": \"12,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"21,000\",\n  \"cash_price\": \"50,000\",\n  \"change_price\": \"29,000\",\n  \"credit_card_price\": null\n}"
+}

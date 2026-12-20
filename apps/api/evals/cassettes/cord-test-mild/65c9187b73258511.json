@@ -1,0 +1,15 @@
+{
+  "request_sha256": "65c9187b732585115ff1f8dfdeffdcd584eccc6a1e00cc52e446d5fcfb768b44",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:08:55+00:00",
+  "latency_ms": 1976.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 173,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1x S-Hazelnut KOI Cafe @25,000 25%\\nLess Ice\",\n      \"quantity\": \"1\",\n      \"price\": \"25,000\"\n    }\n  ],\n  \"subtotal_price\": \"22,728\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"2,272\",\n  \"total_price\": \"25,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"75,000\",\n  \"credit_card_price\": null\n}"
+}

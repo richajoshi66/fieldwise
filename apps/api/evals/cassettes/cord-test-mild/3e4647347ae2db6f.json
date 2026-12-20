@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3e4647347ae2db6f584d70c46b91528718b59dfff5c3b9d5559bdb473c77e24a",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:09:49+00:00",
+  "latency_ms": 2504.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 164,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"ICED TT\",\n      \"quantity\": null,\n      \"price\": \"20.000\"\n    },\n    {\n      \"name\": \"ICED GT\",\n      \"quantity\": null,\n      \"price\": \"22.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": null,\n  \"cash_price\": \"42.000\",\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

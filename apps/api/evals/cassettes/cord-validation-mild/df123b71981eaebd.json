@@ -1,0 +1,15 @@
+{
+  "request_sha256": "df123b71981eaebd8504f7fbd5f057f8b8a31578fae98639ddf2c280d018c826",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:32:55+00:00",
+  "latency_ms": 2148.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1229,
+    "output_tokens": 257,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PEARL CHCO TEA\",\n      \"quantity\": \"1\",\n      \"price\": \"17.000\"\n    },\n    {\n      \"name\": \"GREEN TEA LYCHEE\",\n      \"quantity\": \"1\",\n      \"price\": \"18.000\"\n    },\n    {\n      \"name\": \"TUTUP SEAL\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"CUP 14 OZ\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"35.000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"35.000\",\n  \"cash_price\": \"80.000\",\n  \"change_price\": \"45.000\",\n  \"credit_card_price\": null\n}"
+}

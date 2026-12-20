@@ -1,0 +1,15 @@
+{
+  "request_sha256": "913f150ce20a6500adb772c44ae6664b3cf2a29189f2c567888bbd49da072f92",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:05:25+00:00",
+  "latency_ms": 2602.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 189,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BARE KUAH\",\n      \"quantity\": \"1\",\n      \"price\": \"43,636\"\n    },\n    {\n      \"name\": \"A/MINERAL GELAS\",\n      \"quantity\": \"1\",\n      \"price\": \"3,000\"\n    }\n  ],\n  \"subtotal_price\": \"46,636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4,664\",\n  \"total_price\": \"51,300\",\n  \"cash_price\": \"52,000\",\n  \"change_price\": \"700\",\n  \"credit_card_price\": null\n}"
+}

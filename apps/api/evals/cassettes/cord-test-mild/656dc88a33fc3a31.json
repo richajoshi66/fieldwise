@@ -1,0 +1,15 @@
+{
+  "request_sha256": "656dc88a33fc3a311b92475998b7357339a3a1f672fdbd0172a75997e1990f65",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:21:51+00:00",
+  "latency_ms": 2935.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 373,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 CHAO TÔM\",\n      \"quantity\": \"1\",\n      \"price\": \"35,000\"\n    },\n    {\n      \"name\": \"1 BÁNH CUỐN ĐẶC BIỆT\",\n      \"quantity\": \"1\",\n      \"price\": \"55,000\"\n    },\n    {\n      \"name\": \"1 MỲ QUẢNG GÀ TÔM THỊT\",\n      \"quantity\": \"1\",\n      \"price\": \"55,000\"\n    },\n    {\n      \"name\": \"1 CƠM GÀ XÉ PHAY\",\n      \"quantity\": \"1\",\n      \"price\": \"55,000\"\n    },\n    {\n      \"name\": \"1 SỮA ĐẬU NÀNH NÓNG\",\n      \"quantity\": \"1\",\n      \"price\": \"16,000\"\n    },\n    {\n      \"name\": \"1 SỮA ĐẬU NÀNH ĐÁ\",\n      \"quantity\": \"1\",\n      \"price\": \"16,000\"\n    }\n  ],\n  \"subtotal_price\": \"232,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"232,000\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

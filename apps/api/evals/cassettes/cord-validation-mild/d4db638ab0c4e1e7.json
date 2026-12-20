@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d4db638ab0c4e1e7db237b6465a76d3928227f4eeeacd2bc1c0ba43a9027a381",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:26:57+00:00",
+  "latency_ms": 4302.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 222,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"1 Spaghettini Scallops\",\n      \"quantity\": null,\n      \"price\": \"298,000\"\n    },\n    {\n      \"name\": \"1 Fries Truffl\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"1 Large By\",\n      \"quantity\": null,\n      \"price\": null\n    }\n  ],\n  \"subtotal_price\": \"348,000\",\n  \"discount_price\": null,\n  \"service_price\": \"17,400\",\n  \"tax_price\": \"36,540\",\n  \"total_price\": \"401,940\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": \"401,940\"\n}"
+}

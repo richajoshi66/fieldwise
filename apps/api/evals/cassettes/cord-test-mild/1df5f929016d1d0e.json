@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1df5f929016d1d0e36db8c735d412704f23da23a05e0365491f11c84f0b708d6",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:20:44+00:00",
+  "latency_ms": 1834.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 140,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SINGLE SCOOP\",\n      \"quantity\": null,\n      \"price\": \"16.000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"16.000\",\n  \"cash_price\": \"50.000\",\n  \"change_price\": \"34.000\",\n  \"credit_card_price\": null\n}"
+}

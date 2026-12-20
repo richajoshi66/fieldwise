@@ -18,6 +18,8 @@ from typing import Any
 
 from PIL import Image
 
+from evals import degrade
+
 DATASET = "naver-clova-ix/cord-v2"
 PARQUET_URL = (
     "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/"
@@ -114,12 +116,29 @@ def download(split: str, cache_dir: Path) -> Path:
     return target
 
 
-def load(split: str, cache_dir: Path, limit: int | None = None) -> Iterator[Sample]:
+def benchmark_name(variant: str | None = None) -> str:
+    """``cord`` for the clean images, ``cord-mild`` for a degraded variant."""
+    return "cord" if variant is None else f"cord-{variant}"
+
+
+def dataset_key(split: str, variant: str | None = None) -> str:
+    """Names the directories for recordings, OCR and results: ``cord-test``, ``cord-test-mild``."""
+    return f"cord-{split}" if variant is None else f"cord-{split}-{variant}"
+
+
+def load(
+    split: str, cache_dir: Path, limit: int | None = None, variant: str | None = None
+) -> Iterator[Sample]:
+    """Samples of a split; with ``variant``, images degraded by that profile (``evals.degrade``)."""
     import pyarrow.parquet as pq  # heavy; imported only when a dataset is read
 
+    profile = None if variant is None else degrade.PROFILES[variant]
     table = pq.read_table(download(split, cache_dir))
     count = table.num_rows if limit is None else min(limit, table.num_rows)
     for index in range(count):
         row = table.slice(index, 1).to_pylist()[0]
         truth = parse_truth(json.loads(row["ground_truth"])["gt_parse"])
-        yield Sample(f"cord-{split}-{index:03d}", prepare_image(row["image"]["bytes"]), truth)
+        image = prepare_image(row["image"]["bytes"])
+        if profile is not None:
+            image = degrade.degrade(image, profile)
+        yield Sample(f"cord-{split}-{index:03d}", image, truth)

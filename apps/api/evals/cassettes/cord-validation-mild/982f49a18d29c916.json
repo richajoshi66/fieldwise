@@ -1,0 +1,15 @@
+{
+  "request_sha256": "982f49a18d29c916a3096e902f36b48dcfc037b345d3c62be40e62aa778c7bd8",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:38:46+00:00",
+  "latency_ms": 1627.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 305,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"PKT TELUR PERKEDEL\",\n      \"quantity\": null,\n      \"price\": \"26,000\"\n    },\n    {\n      \"name\": \"TERONG\",\n      \"quantity\": null,\n      \"price\": \"12,000\"\n    },\n    {\n      \"name\": \"PARU\",\n      \"quantity\": null,\n      \"price\": \"23,000\"\n    },\n    {\n      \"name\": \"SBL GR ATI/AMPLA\",\n      \"quantity\": null,\n      \"price\": \"20,000\"\n    },\n    {\n      \"name\": \"NESTLE 330 ML\",\n      \"quantity\": null,\n      \"price\": \"8,000\"\n    }\n  ],\n  \"subtotal_price\": \"89,000\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"8,900\",\n  \"total_price\": \"97,900\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"2,100\",\n  \"credit_card_price\": null\n}"
+}

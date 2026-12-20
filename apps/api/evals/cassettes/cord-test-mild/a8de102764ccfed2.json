@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a8de102764ccfed2f74f61e665eaba5d550738cba712ceb60304164d7bdbde0f",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:15:38+00:00",
+  "latency_ms": 1594.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 189,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BAKO KUAH\",\n      \"quantity\": \"1\",\n      \"price\": \"43.636\"\n    },\n    {\n      \"name\": \"A/MINERAL GELAS\",\n      \"quantity\": \"1\",\n      \"price\": \"3.000\"\n    }\n  ],\n  \"subtotal_price\": \"46.636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"4.664\",\n  \"total_price\": \"51.300\",\n  \"cash_price\": \"52.000\",\n  \"change_price\": \"700\",\n  \"credit_card_price\": null\n}"
+}

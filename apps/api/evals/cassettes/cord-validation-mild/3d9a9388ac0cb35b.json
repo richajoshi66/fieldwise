@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3d9a9388ac0cb35bd6467a693daf0c130babe95cc71e74109cfb79ba6ab27c4e",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:28:50+00:00",
+  "latency_ms": 3101.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1252,
+    "output_tokens": 651,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"BODOGI JAPCHAE\",\n      \"quantity\": \"1\",\n      \"price\": \"150.000\"\n    },\n    {\n      \"name\": \"TZING GUBAO\",\n      \"quantity\": \"2\",\n      \"price\": \"158.000\"\n    },\n    {\n      \"name\": \"CHURAN CHEESE\",\n      \"quantity\": \"1\",\n      \"price\": \"230.000\"\n    },\n    {\n      \"name\": \"DAK GALBI\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"CREAM TEOK POKI\",\n      \"quantity\": \"1\",\n      \"price\": \"65.000\"\n    },\n    {\n      \"name\": \"EST KELAPA\",\n      \"quantity\": \"4\",\n      \"price\": \"120.000\"\n    },\n    {\n      \"name\": \"HWANGTAE\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"(S-MOJITO(PLUM/MELON)\",\n      \"quantity\": null,\n      \"price\": null\n    },\n    {\n      \"name\": \"CHAM KKOT SAL\",\n      \"quantity\": \"2\",\n      \"price\": \"920.000\"\n    },\n    {\n      \"name\": \"U SAM GYEOP\",\n      \"quantity\": \"2\",\n      \"price\": \"260.000\"\n    },\n    {\n      \"name\": \"U DEUNG SIM\",\n      \"quantity\": \"2\",\n      \"price\": \"280.000\"\n    },\n    {\n      \"name\": \"U SARANG GYEOP\",\n      \"quantity\": null,\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"ICE/HOTFFE MIX\",\n      \"quantity\": \"2\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"ICE/BLACK COFFEE\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": \"2.003.000\",\n  \"discount_price\": \"0\",\n  \"service_price\": \"140.000\",\n  \"tax_price\": \"219.460\",\n  \"total_price\": \"2.362.460\",\n  \"cash_price\": null,\n  \"change_price\": \"0\",\n  \"credit_card_price\": \"2.362.460\"\n}"
+}

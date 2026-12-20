@@ -1,0 +1,15 @@
+{
+  "request_sha256": "afdaddbac35d20e68e6141f813dc59bf80403c44373c8ee964c431f3a4817922",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:17:56+00:00",
+  "latency_ms": 2153.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 151,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"XXL Crispy Chicken\\n1  - Sedang\",\n      \"quantity\": \"1\",\n      \"price\": \"40,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"40,000\",\n  \"cash_price\": \"100,000\",\n  \"change_price\": \"60,000\",\n  \"credit_card_price\": null\n}"
+}

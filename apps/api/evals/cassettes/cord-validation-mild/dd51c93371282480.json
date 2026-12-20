@@ -1,0 +1,15 @@
+{
+  "request_sha256": "dd51c933712824808e83a4b65c127321aeb690c58465937797c1df3702b1f593",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:33:13+00:00",
+  "latency_ms": 2603.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1248,
+    "output_tokens": 152,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Peanut & Cheese\",\n      \"quantity\": \"1\",\n      \"price\": \"13,636\"\n    }\n  ],\n  \"subtotal_price\": \"13,636\",\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": \"1,364\",\n  \"total_price\": \"15,000\",\n  \"cash_price\": \"20,000\",\n  \"change_price\": \"5,000\",\n  \"credit_card_price\": null\n}"
+}

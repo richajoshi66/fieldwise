@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3e63e9b49b939a289a781d963ed1e39af68863de2f866f9e310b68a40b15b597",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:29:18+00:00",
+  "latency_ms": 1825.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 137,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"MARBLE CASTELA\",\n      \"quantity\": \"1\",\n      \"price\": \"22,000\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"22,000\",\n  \"cash_price\": \"22,000\",\n  \"change_price\": \"0\",\n  \"credit_card_price\": null\n}"
+}

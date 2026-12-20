@@ -1,0 +1,15 @@
+{
+  "request_sha256": "51d7d05bed932ec03bd01851b8619d669dce8aafd6309ee279b6b777b84aa283",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:40:10+00:00",
+  "latency_ms": 1437.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 244,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"Large 1\",\n      \"quantity\": \"1\",\n      \"price\": \"11 000\"\n    },\n    {\n      \"name\": \"#Rujak\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    },\n    {\n      \"name\": \"Pastry Keju\",\n      \"quantity\": \"1\",\n      \"price\": \"20 000\"\n    },\n    {\n      \"name\": \"#Plastik Kcl\",\n      \"quantity\": \"1\",\n      \"price\": \"0\"\n    }\n  ],\n  \"subtotal_price\": null,\n  \"discount_price\": null,\n  \"service_price\": null,\n  \"tax_price\": null,\n  \"total_price\": \"31.000\",\n  \"cash_price\": \"40 000\",\n  \"change_price\": \"9 000\",\n  \"credit_card_price\": null\n}"
+}

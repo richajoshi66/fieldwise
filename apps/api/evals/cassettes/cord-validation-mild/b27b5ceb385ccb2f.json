@@ -1,0 +1,15 @@
+{
+  "request_sha256": "b27b5ceb385ccb2f7b0db82b95fb7bc028c01e450a42b2bafdeec3e75c9d4935",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "receipt_v1",
+  "recorded_at": "2026-12-20T08:30:25+00:00",
+  "latency_ms": 2347.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 234,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"name\": \"SEAFOOD MARINARA\",\n      \"quantity\": \"1\",\n      \"price\": \"85.000\"\n    },\n    {\n      \"name\": \"CREAMY MARINARA SALMON\",\n      \"quantity\": \"1\",\n      \"price\": \"85.500\"\n    },\n    {\n      \"name\": \"LYCHEE ICE TEA\",\n      \"quantity\": \"2\",\n      \"price\": \"77.000\"\n    }\n  ],\n  \"subtotal_price\": \"247.500\",\n  \"discount_price\": null,\n  \"service_price\": \"14.850\",\n  \"tax_price\": \"26.235\",\n  \"total_price\": \"288.585\",\n  \"cash_price\": null,\n  \"change_price\": null,\n  \"credit_card_price\": null\n}"
+}

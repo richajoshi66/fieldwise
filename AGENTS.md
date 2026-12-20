@@ -14,6 +14,12 @@ apps/api/
 └── tests/
     ├── unit/  api/
     └── guardrails/  # the architecture rules and their canaries
+apps/web/
+├── src/
+│   ├── api/         # the only code that calls the network; zod schemas for every response
+│   ├── features/    # queue, workbench, automation, command; each exposes an index.ts
+│   └── lib/         # pure logic with unit tests (policy rule, review order, formatting)
+└── e2e/             # Playwright journeys and axe checks against recorded API responses
 docs/                # DESIGN.md and decision records (adr/)
 ```
 
@@ -43,6 +49,17 @@ uv run mypy
 uv run python scripts/check_architecture.py
 uv run pytest
 ```
+
+Run from `apps/web`:
+
+```bash
+npm ci
+npm run lint && npm run format:check && npm run typecheck
+npm test
+npm run e2e
+```
+
+The web lint also restricts `fetch` to `src/api/client.ts` and feature imports to a feature's index. Those two rules have no canary yet, so they are not in the table above.
 
 ## Conventions
 

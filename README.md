@@ -2,7 +2,11 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** A baseline extractor, its evaluation harness, and a field-confidence model are in place. The confidence model works on degraded receipts but misses its accuracy targets by a little: see below. A synthetic freight-invoice pack is built and half recorded. The review workbench is not built yet.
+> **Status: early development.** A baseline extractor, its evaluation harness, and a field-confidence model are in place. The confidence model works on degraded receipts but misses its accuracy targets by a little: see below. A synthetic freight-invoice pack is built and half recorded. The review workbench runs locally on the recorded receipts; it is not deployed yet.
+
+![The review workbench: the page with the doubtful field spotlit, settled fields condensed, and the evidence behind the doubtful ones](docs/images/workbench.png)
+
+![The accuracy target: moving the pointer previews how many waiting fields would be automated, with the accuracy promised on validation and measured on test](docs/images/automation.png)
 
 ## Baseline result
 
@@ -46,33 +50,52 @@ The design is in [docs/DESIGN.md](docs/DESIGN.md).
 - Receipt and commercial-invoice extraction validated against Pydantic schemas, with amounts, codes, dates and names normalised in code and property-tested. Invoice validators include the ISO 6346 container check digit and the Incoterms rule for which charges the seller pays.
 - An evaluation harness that records model replies and replays them, so results reproduce without a key. See [decision record 2](docs/adr/0002-transcribe-as-printed-record-and-replay.md).
 - Field confidence from checkable signals: grounding in independent OCR, arithmetic validators with a written rounding rule, agreement between two readings, and a logistic regression served from a versioned JSON file without an ML library at runtime. Risk-coverage, calibration error and straight-through rate are measured on held-out data.
-- A FastAPI service with one endpoint, `GET /health`.
+- A review workbench (`apps/web`, React 19): a queue ordered by the least confident field, the page with the selected field's box spotlit and zoomed, a confidence gauge with the threshold marked, the evidence behind each score, and keyboard review (`J`/`K`, `Enter` to accept, `E` to correct, `[`/`]` between documents, `Ctrl K` to jump). An accuracy-target slider shows, before anything is saved, how many waiting fields each target would automate, and both the promised (validation) and measured (test) accuracy on the risk-coverage curve.
+- A FastAPI service over PostgreSQL: documents, fields and an audit trail of reviews; optimistic concurrency so two reviewers cannot overwrite each other (`If-Match`, `412` with the field as it is now); per-type accuracy targets that re-decide every unreviewed field; automation metrics, including how auto-accepted fields compare with the dataset's answer key. See [decision record 4](docs/adr/0004-review-state-concurrency-and-targets.md).
 - One error envelope for every failure, a correlation id on every request and log line, and structured JSON logs.
 - Architecture rules enforced by a checker, with canary tests that prove each rule still catches a violation. See [AGENTS.md](AGENTS.md) and [the decision record](docs/adr/0001-enforce-architecture-rules-in-code.md).
 - A pull-request workflow that runs lint, formatting, strict type checks, the architecture rules, the tests with a 90% branch-coverage floor, a dependency audit and a secret scan.
 
 ## Run it
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.13.
+Requires [uv](https://docs.astral.sh/uv/) with Python 3.13, PostgreSQL 16 or later (the server binaries; no service needs to be running), and Node 24.
 
 ```bash
+# 1. A local database cluster under apps/api/.data (port 54329)
 cd apps/api
 uv sync
+uv run python scripts/dev_db.py start          # --pg-bin <dir> if PostgreSQL is not in the default place
+export FIELDWISE_DATABASE_URL=postgresql+asyncpg://fieldwise@127.0.0.1:54329/fieldwise
+
+# 2. Schema, then 100 receipts replayed from the recorded CORD test run (no API key needed;
+#    the dataset is downloaded once into .cache)
+uv run alembic upgrade head
+uv run python -m evals.seed_demo
+
+# 3. The API on :8000
 uv run uvicorn fieldwise.main:create_app --factory --reload
-# then: curl http://127.0.0.1:8000/health
+
+# 4. The workbench on :5173, in another terminal
+cd apps/web
+npm ci
+npm run dev
 ```
+
+Every seeded document comes from a test split, so its confidence comes from a model fitted on different data, and the dataset's answer key is kept: press `R` in the workbench to see it.
 
 ## Checks
 
-Run from `apps/api`. CI runs exactly these.
+CI runs exactly these.
 
-| Check | Command |
-|---|---|
-| Lint | `uv run ruff check .` |
-| Format | `uv run ruff format --check .` |
-| Types | `uv run mypy` |
-| Architecture rules | `uv run python scripts/check_architecture.py` |
-| Tests and coverage floor | `uv run pytest` |
+| Check | `apps/api` | `apps/web` |
+|---|---|---|
+| Lint | `uv run ruff check .` | `npm run lint` |
+| Format | `uv run ruff format --check .` | `npm run format:check` |
+| Types | `uv run mypy` | `npm run typecheck` |
+| Architecture rules | `uv run python scripts/check_architecture.py` | in `npm run lint` |
+| Tests | `uv run pytest` (90% branch floor; database tests need `FIELDWISE_TEST_DATABASE_URL`) | `npm test` |
+| Journeys and accessibility | | `npm run e2e` (Playwright, axe WCAG 2.2 AA, light and dark, 1440 and 400 px) |
+| Dependency audit | `pip-audit` | `npm audit` |
 
 ## Roadmap
 
@@ -82,7 +105,8 @@ Run from `apps/api`. CI runs exactly these.
 - [x] A benchmark with real extraction errors (degraded receipts), where the confidence signals can be shown to work
 - [x] A signal for unreadable pages, per-field calibration chosen by cross-validation, and a synthetic freight-invoice generator with exact ground truth
 - [ ] Freight test split recorded, and field confidence measured on it
-- [ ] Review workbench, queue, webhooks
+- [x] Database, review API with optimistic concurrency, accuracy targets, review workbench
+- [ ] Upload and processing jobs, webhooks
 - [ ] Model leaderboard, cost cascade, public demo
 
 ## License

@@ -2,6 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { FIRST, mockApi } from "./mock-api";
 
+// Check the settled page: mid-animation, fading text would be measured half transparent.
+test.use({ reducedMotion: "reduce" });
+
 async function violations(page: Page) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

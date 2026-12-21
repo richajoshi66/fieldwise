@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e6b65e4c6036bfdd3d89f0681fb1442d48df26aff7bd5e1e310326f75d063a8b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:21:31+00:00",
+  "latency_ms": 1888.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 383,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"5.92\",\n      \"amount\": \"2,960.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"5.01\",\n      \"amount\": \"601.20\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"1.50\",\n      \"amount\": \"360.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202613605\",\n  \"invoice_date\": \"03.08.2026\",\n  \"bill_of_lading_number\": \"DOUX64864819\",\n  \"container_number\": \"DEUU6537298\",\n  \"port_of_loading\": \"Chennai, India\",\n  \"port_of_discharge\": \"Yokohama, Japan\",\n  \"incoterm\": \"CFR Yokohama\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"3,921.20\",\n  \"freight_charge\": \"282.33\",\n  \"insurance\": null,\n  \"total_amount\": \"4,203.53\",\n  \"gross_weight_kg\": \"2,483 kg\"\n}"
+}

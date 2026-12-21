@@ -1,0 +1,15 @@
+{
+  "request_sha256": "d1dfdfff6c5c65c25bf7121aab7c1a4152dce927c6dc82e9dd79f2a9545325c1",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:14:01+00:00",
+  "latency_ms": 5808.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 336,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"2.47\",\n      \"amount\": \"2,470.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"60.02\",\n      \"amount\": \"4,801.60\"\n    }\n  ],\n  \"invoice_number\": \"INV-202512055\",\n  \"invoice_date\": \"19.08.2025\",\n  \"bill_of_lading_number\": \"ZRBN14200997\",\n  \"container_number\": \"TZZU4363213\",\n  \"port_of_loading\": \"Felixstowe, United Kingdom\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"CIP Antwerp\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"7,271.60\",\n  \"freight_charge\": \"247.23\",\n  \"insurance\": \"33.08\",\n  \"total_amount\": \"7,551.91\",\n  \"gross_weight_kg\": \"2,728 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f6981dab2a71cae6d2eb96cfebe58f1925a66f0c1fd599f1db3610d1dd94cef8",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:20:47+00:00",
+  "latency_ms": 5683.1,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 503,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"3,96\",\n      \"amount\": \"3.960,00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"1,75\",\n      \"amount\": \"1.050,00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"3,13\",\n      \"amount\": \"250,40\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminum\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"122,12\",\n      \"amount\": \"24.424,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"5,55\",\n      \"amount\": \"444,00\"\n    }\n  ],\n  \"invoice_number\": \"202553482\",\n  \"invoice_date\": \"June 16, 2025\",\n  \"bill_of_lading_number\": \"SDSM76705743\",\n  \"container_number\": \"KCUU 920907 7\",\n  \"port_of_loading\": \"Antwerp, Belgium\",\n  \"port_of_discharge\": \"Port Klang, Malaysia\",\n  \"incoterm\": \"DAP Port Klang\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"30.128,40\",\n  \"freight_charge\": \"1.265,39\",\n  \"insurance\": null,\n  \"total_amount\": \"31.393,79\",\n  \"gross_weight_kg\": \"2.861 KG\"\n}"
+}

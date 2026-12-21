@@ -1,0 +1,15 @@
+{
+  "request_sha256": "250f644bc524fbfd4360bb6b8d24b43053a8b89933a3d48206cf168e7b73dc9a",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:14:52+00:00",
+  "latency_ms": 2699.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 444,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4,67\",\n      \"amount\": \"233,50\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"7,50\",\n      \"amount\": \"2.250,00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"158,10\",\n      \"amount\": \"158.100,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"5,39\",\n      \"amount\": \"3.234,00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202658647\",\n  \"invoice_date\": \"24.02.2026\",\n  \"bill_of_lading_number\": \"HWZT53022374\",\n  \"container_number\": \"BJJU 100704 4\",\n  \"port_of_loading\": \"Genoa, Italy\",\n  \"port_of_discharge\": \"Busan, South Korea\",\n  \"incoterm\": \"CFR Busan\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"163.817,50\",\n  \"freight_charge\": \"9.009,96\",\n  \"insurance\": null,\n  \"total_amount\": \"172.827,46\",\n  \"gross_weight_kg\": \"4.608 KG\"\n}"
+}

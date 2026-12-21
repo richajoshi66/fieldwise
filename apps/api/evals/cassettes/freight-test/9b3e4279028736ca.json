@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9b3e4279028736cad3507deebdecf4dbcaaef7bd55faf301a1ec05abe9f18201",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:13:53+00:00",
+  "latency_ms": 3517.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 556,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"6.87\",\n      \"amount\": \"2,748.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"9.76\",\n      \"amount\": \"11,712.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"61.80\",\n      \"amount\": \"9,270.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"7.11\",\n      \"amount\": \"853.20\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"1.47\",\n      \"amount\": \"220.50\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminum\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"92.32\",\n      \"amount\": \"11,078.40\"\n    }\n  ],\n  \"invoice_number\": \"EX202567708\",\n  \"invoice_date\": \"03.08.2025\",\n  \"bill_of_lading_number\": \"WTSLS3400904\",\n  \"container_number\": \"ONNU9405350\",\n  \"port_of_loading\": \"Melbourne (AUMEL)\",\n  \"port_of_discharge\": \"Yokohama (JPYOK)\",\n  \"incoterm\": \"CPT Yokohama\",\n  \"currency\": \"AUD\",\n  \"subtotal\": \"35,882.10\",\n  \"freight_charge\": \"861.17\",\n  \"insurance\": null,\n  \"total_amount\": \"36,743.27\",\n  \"gross_weight_kg\": \"3,488 kg\"\n}"
+}

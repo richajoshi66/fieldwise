@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4236e0d15b8f17b4796f12717a9bb9ea3a61de573ce5efed2f65952b6af0e36a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:20:12+00:00",
+  "latency_ms": 6737.9,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 605,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"71.30\",\n      \"amount\": \"21,390.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"9.58\",\n      \"amount\": \"5,748.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"61.82\",\n      \"amount\": \"7,418.40\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1.57\",\n      \"amount\": \"1,570.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"43.80\",\n      \"amount\": \"13,140.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.57\",\n      \"amount\": \"228.50\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"8.58\",\n      \"amount\": \"2,059.20\"\n    }\n  ],\n  \"invoice_number\": \"INV-202587283\",\n  \"invoice_date\": \"23.03.2025\",\n  \"bill_of_lading_number\": \"EXYH32391390\",\n  \"container_number\": \"BXEU6051565\",\n  \"port_of_loading\": \"Rotterdam, Netherlands\",\n  \"port_of_discharge\": \"Durban, South Africa\",\n  \"incoterm\": \"FCA Rotterdam\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"51,554.10\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"51,554.10\",\n  \"gross_weight_kg\": \"5,040 kg\"\n}"
+}

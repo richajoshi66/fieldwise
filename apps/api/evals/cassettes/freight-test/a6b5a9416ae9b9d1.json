@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a6b5a9416ae9b9d125c290e406b39b36a2bbcf3f3776bbcf397a176ab7baed4e",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:21:15+00:00",
+  "latency_ms": 4252.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 327,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"6,97\",\n      \"amount\": \"1.045,50\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"3,66\",\n      \"amount\": \"1.464,00\"\n    }\n  ],\n  \"invoice_number\": \"EX202612774\",\n  \"invoice_date\": \"19 March 2026\",\n  \"bill_of_lading_number\": \"GXJI49147124\",\n  \"container_number\": \"FWFU5312823\",\n  \"port_of_loading\": \"Antwerp (BEANR)\",\n  \"port_of_discharge\": \"Chennai (INMAA)\",\n  \"incoterm\": \"CFR Chennai\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"2.509,50\",\n  \"freight_charge\": \"138,02\",\n  \"insurance\": null,\n  \"total_amount\": \"2.647,52\",\n  \"gross_weight_kg\": \"1.125 kg\"\n}"
+}

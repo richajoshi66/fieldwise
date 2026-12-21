@@ -1,0 +1,15 @@
+{
+  "request_sha256": "34211003629fcec6bdd67ccae9565e4402379fe59839786d6f9faa23a430cf8a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:20:51+00:00",
+  "latency_ms": 3633.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 542,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"50.69\",\n      \"amount\": \"15,207.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"6.50\",\n      \"amount\": \"975.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"1.98\",\n      \"amount\": \"2,376.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.28\",\n      \"amount\": \"214.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"8.50\",\n      \"amount\": \"425.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"43.64\",\n      \"amount\": \"13,092.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202505890\",\n  \"invoice_date\": \"15.09.2025\",\n  \"bill_of_lading_number\": \"FSXN76135166\",\n  \"container_number\": \"NZQU 737959 3\",\n  \"port_of_loading\": \"Singapore, Singapore\",\n  \"port_of_discharge\": \"Valencia, Spain\",\n  \"incoterm\": \"EXW\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"32,289.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"32,289.00\",\n  \"gross_weight_kg\": \"5,614 KG\"\n}"
+}

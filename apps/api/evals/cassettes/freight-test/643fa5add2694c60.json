@@ -1,0 +1,15 @@
+{
+  "request_sha256": "643fa5add2694c60f5a21106ee771967d243478c64e69d488a093757738a36b0",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:17:51+00:00",
+  "latency_ms": 4098.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 442,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.60\",\n      \"amount\": \"230.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"3.82\",\n      \"amount\": \"458.40\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"26.27\",\n      \"amount\": \"15,762.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"6.32\",\n      \"amount\": \"1,896.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202628919\",\n  \"invoice_date\": \"03.01.2026\",\n  \"bill_of_lading_number\": \"MRUN23489366\",\n  \"container_number\": \"PMKU8257179\",\n  \"port_of_loading\": \"Chennai, India\",\n  \"port_of_discharge\": \"Piraeus, Greece\",\n  \"incoterm\": \"CFR Piraeus\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"18,346.40\",\n  \"freight_charge\": \"1,155.82\",\n  \"insurance\": null,\n  \"total_amount\": \"19,502.22\",\n  \"gross_weight_kg\": \"2,956 kg\"\n}"
+}

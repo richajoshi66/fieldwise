@@ -1,0 +1,26 @@
+{
+  "version": "freight_invoice_v1-freight",
+  "trained_on": "fieldwise-freight-synth:validation",
+  "intercept": 1.5930574328277176,
+  "weights": {
+    "present": -0.95614385107617,
+    "agrees": 1.098505676267349,
+    "present_and_grounded": 2.6031864700871967,
+    "validator_pass": 1.241908051552643,
+    "validator_fail": -1.7042714471143365,
+    "absent_on_unreadable_page": 0.0,
+    "field:bill_of_lading_number": -1.0931113405685264,
+    "field:container_number": -0.87306719289749,
+    "field:currency": 0.15569119889199498,
+    "field:freight_charge": -0.23986843063604327,
+    "field:gross_weight_kg": -0.3513225149963301,
+    "field:incoterm": 0.44484779659981494,
+    "field:insurance": 0.46621167152393866,
+    "field:invoice_date": -0.18800355690735845,
+    "field:invoice_number": -0.028851868695506416,
+    "field:port_of_discharge": 1.0118267507255838,
+    "field:port_of_loading": 0.9531840103195092,
+    "field:subtotal": 0.16685817305939474,
+    "field:total_amount": -0.3950330551959462
+  }
+}

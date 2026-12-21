@@ -1,0 +1,15 @@
+{
+  "request_sha256": "49c9f696c5f2f88308f5989d397518da74706e8bd4b7f3110c494ae8b3089c19",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:20:25+00:00",
+  "latency_ms": 1688.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 331,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"26.64\",\n      \"amount\": \"10,656.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"2.90\",\n      \"amount\": \"348.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202617547\",\n  \"invoice_date\": \"14.03.2026\",\n  \"bill_of_lading_number\": \"QELE83660900\",\n  \"container_number\": \"FIJU1995985\",\n  \"port_of_loading\": \"Sydney (AUSYD)\",\n  \"port_of_discharge\": \"Santos (BRSSZ)\",\n  \"incoterm\": \"CIP Santos\",\n  \"currency\": \"AUD\",\n  \"subtotal\": \"11,004,00\",\n  \"freight_charge\": \"220.08\",\n  \"insurance\": \"49.39\",\n  \"total_amount\": \"11,273.47\",\n  \"gross_weight_kg\": \"1,258 kg\"\n}"
+}

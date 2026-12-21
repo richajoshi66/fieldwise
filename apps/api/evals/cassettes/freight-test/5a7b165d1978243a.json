@@ -1,0 +1,15 @@
+{
+  "request_sha256": "5a7b165d1978243a2f5e0803a5788186fe2f03a8fb4d1c62d8d2745ce136b87a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:19:45+00:00",
+  "latency_ms": 3381.8,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 438,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"149.99\",\n      \"amount\": \"29,998.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"5.30\",\n      \"amount\": \"424.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"131.13\",\n      \"amount\": \"39,339.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"1.16\",\n      \"amount\": \"348.00\"\n    }\n  ],\n  \"invoice_number\": \"202598421\",\n  \"invoice_date\": \"2025-03-19\",\n  \"bill_of_lading_number\": \"TIEB69855920\",\n  \"container_number\": \"GWXU 233030 2\",\n  \"port_of_loading\": \"Chennai, India\",\n  \"port_of_discharge\": \"Valencia, Spain\",\n  \"incoterm\": \"FOB Chennai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"70,109.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"70,109.00\",\n  \"gross_weight_kg\": \"2,121 KG\"\n}"
+}

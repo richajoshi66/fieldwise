@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4bc498a256f0bf003a52755afa5bceaae7394116d51558ea8fa725f58276b986",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:13:37+00:00",
+  "latency_ms": 6086.7,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 391,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"8,278\",\n      \"amount\": \"4,966,800\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"4,179\",\n      \"amount\": \"501,480\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"1,436\",\n      \"amount\": \"344,640\"\n    }\n  ],\n  \"invoice_number\": \"CI-202604446\",\n  \"invoice_date\": \"08-Sep-2026\",\n  \"bill_of_lading_number\": \"MSIP14437901\",\n  \"container_number\": \"PGWU 598281 6\",\n  \"port_of_loading\": \"Yokohama, Japan\",\n  \"port_of_discharge\": \"Chennai, India\",\n  \"incoterm\": \"CIF Chennai\",\n  \"currency\": \"JPY\",\n  \"subtotal\": \"5,812,920\",\n  \"freight_charge\": \"377,840\",\n  \"insurance\": \"27,239\",\n  \"total_amount\": \"6,217,999\",\n  \"gross_weight_kg\": \"2,096 KG\"\n}"
+}

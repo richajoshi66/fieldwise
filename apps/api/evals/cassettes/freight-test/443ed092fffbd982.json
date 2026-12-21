@@ -1,0 +1,15 @@
+{
+  "request_sha256": "443ed092fffbd9820da6b6662464c5af7bb1ff69c8cf18ed4d3281c40e920a88",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:14:18+00:00",
+  "latency_ms": 5439.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 552,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"21.45\",\n      \"amount\": \"21,450.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"4.98\",\n      \"amount\": \"2,988.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"18.34\",\n      \"amount\": \"5,502.00\"\n    },\n    {\n      \"description\": \"Hand tools sets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"38.67\",\n      \"amount\": \"38,670.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"83.81\",\n      \"amount\": \"100,572.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.81\",\n      \"amount\": \"240.50\"\n    }\n  ],\n  \"invoice_number\": \"EX202676421\",\n  \"invoice_date\": \"2026-10-19\",\n  \"bill_of_lading_number\": \"MZSM45781037\",\n  \"container_number\": \"KDXU9509278\",\n  \"port_of_loading\": \"Durban (ZADUR)\",\n  \"port_of_discharge\": \"Genoa (ITGOA)\",\n  \"incoterm\": \"FCA Durban\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"175,422.50\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"175,422.50\",\n  \"gross_weight_kg\": \"7,846 kg\"\n}"
+}

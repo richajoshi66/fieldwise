@@ -1,0 +1,15 @@
+{
+  "request_sha256": "23cb371d7f262d8d8df72a7282679dfd8dd221dcd608944ff0ab322fb8d1522b",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:14:04+00:00",
+  "latency_ms": 2959.3,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 315,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"2.52\",\n      \"amount\": \"756.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"24.41\",\n      \"amount\": \"7,323.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202580082\",\n  \"invoice_date\": \"2025-04-19\",\n  \"bill_of_lading_number\": \"APNV33729217\",\n  \"container_number\": \"GXQU5324800\",\n  \"port_of_loading\": \"Savannah, United States\",\n  \"port_of_discharge\": \"Melbourne, Australia\",\n  \"incoterm\": \"EXW Savannah\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"8,079.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"8,079.00\",\n  \"gross_weight_kg\": \"1,666 kg\"\n}"
+}

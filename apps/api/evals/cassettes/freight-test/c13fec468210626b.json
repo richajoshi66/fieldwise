@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c13fec468210626b4555bbc64c31addd56003c37ea2aa9013a95b7dd14b495a1",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:16:52+00:00",
+  "latency_ms": 2955.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 554,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"44,21\",\n      \"amount\": \"26.526,00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"19,35\",\n      \"amount\": \"4.644,00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"28,44\",\n      \"amount\": \"6.825,60\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"8,90\",\n      \"amount\": \"8.900,00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1,25\",\n      \"amount\": \"1.250,00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"2,85\",\n      \"amount\": \"285,00\"\n    }\n  ],\n  \"invoice_number\": \"202629513\",\n  \"invoice_date\": \"08.06.2026\",\n  \"bill_of_lading_number\": \"UPRD14247703\",\n  \"container_number\": \"JTCU7235866\",\n  \"port_of_loading\": \"Rotterdam (NLRTM)\",\n  \"port_of_discharge\": \"Yokohama (JPYOK)\",\n  \"incoterm\": \"CPT Yokohama\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"48.430,60\",\n  \"freight_charge\": \"1.065,47\",\n  \"insurance\": null,\n  \"total_amount\": \"49.496,07\",\n  \"gross_weight_kg\": \"5.400 kg\"\n}"
+}

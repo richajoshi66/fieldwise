@@ -1,0 +1,15 @@
+{
+  "request_sha256": "48590f4df04f7525135697d5332382a02b17ad4b7f32055f259326b94b8c9554",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:19:10+00:00",
+  "latency_ms": 5132.9,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 614,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"12,494\",\n      \"amount\": \"12,494,000\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"591\",\n      \"amount\": \"29,550\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"633\",\n      \"amount\": \"759,600\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"1,348\",\n      \"amount\": \"404,400\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"807\",\n      \"amount\": \"322,800\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"10,810\",\n      \"amount\": \"1,081,000\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"14,898\",\n      \"amount\": \"1,191,840\"\n    }\n  ],\n  \"invoice_number\": \"EX202645332\",\n  \"invoice_date\": \"21.10.2026\",\n  \"bill_of_lading_number\": \"AVQZ81610902\",\n  \"container_number\": \"AQCU4790222\",\n  \"port_of_loading\": \"Yokohama, Japan\",\n  \"port_of_discharge\": \"Chennai, India\",\n  \"incoterm\": \"CPT Chennai\",\n  \"currency\": \"JPY\",\n  \"subtotal\": \"16,283,190\",\n  \"freight_charge\": \"374,513\",\n  \"insurance\": null,\n  \"total_amount\": \"16,657,703\",\n  \"gross_weight_kg\": \"3,524kg\"\n}"
+}

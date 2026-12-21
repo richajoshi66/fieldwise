@@ -1,0 +1,15 @@
+{
+  "request_sha256": "be9096666ea9ba7d5b89c8bda40a371c860cf4b3c787504030cd7d40d3730c8b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:20:01+00:00",
+  "latency_ms": 1600.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 321,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"7.54\",\n      \"amount\": \"7,540.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"145.99\",\n      \"amount\": \"29,198.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202692709\",\n  \"invoice_date\": \"2026-11-28\",\n  \"bill_of_lading_number\": \"NQGE95214724\",\n  \"container_number\": \"JWGU2900775\",\n  \"port_of_loading\": \"Shanghai, China\",\n  \"port_of_discharge\": \"Antwerp, Belgium\",\n  \"incoterm\": \"FOB Shanghai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"36,738.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"36,738.00\",\n  \"gross_weight_kg\": \"4,252 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "919e9c9d7269eaee5ee4cd12d3fa5cfb9cf8a8d070548c09472defa6ee528d20",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:21:28+00:00",
+  "latency_ms": 5280.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 563,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"132.77\",\n      \"amount\": \"132,770.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"37.06\",\n      \"amount\": \"18,530.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"34.43\",\n      \"amount\": \"6,886.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"1.11\",\n      \"amount\": \"444.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"8.58\",\n      \"amount\": \"858.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"5.31\",\n      \"amount\": \"3,186.00\"\n    }\n  ],\n  \"invoice_number\": \"EX202619146\",\n  \"invoice_date\": \"04-Nov-2026\",\n  \"bill_of_lading_number\": \"IVDO31436061\",\n  \"container_number\": \"AJRU 889922 0\",\n  \"port_of_loading\": \"Port Klang (MYPKG)\",\n  \"port_of_discharge\": \"Santos (BRSSZ)\",\n  \"incoterm\": \"DAP Santos\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"162,674.00\",\n  \"freight_charge\": \"8,133.70\",\n  \"insurance\": null,\n  \"total_amount\": \"170,807.70\",\n  \"gross_weight_kg\": \"5,2 13 KG\"\n}"
+}

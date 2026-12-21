@@ -1,0 +1,15 @@
+{
+  "request_sha256": "eee0a23693cc5f5204b1518774b26a901a079d21bb01a21ceeb6c31806fb3309",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:12:37+00:00",
+  "latency_ms": 5563.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 498,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"80.24\",\n      \"amount\": \"8,024.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"10.07\",\n      \"amount\": \"5,035.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"6.16\",\n      \"amount\": \"308.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"1.85\",\n      \"amount\": \"370.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"48.02\",\n      \"amount\": \"3,841.60\"\n    }\n  ],\n  \"invoice_number\": \"EX202516134\",\n  \"invoice_date\": \"28.08.2025\",\n  \"bill_of_lading_number\": \"RSFB98619904\",\n  \"container_number\": \"PGTU6532969\",\n  \"port_of_loading\": \"Singapore, Singapore\",\n  \"port_of_discharge\": \"Hamburg, Germany\",\n  \"incoterm\": \"CIF Hamburg\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"17,578.60\",\n  \"freight_charge\": \"1,125.03\",\n  \"insurance\": \"82.30\",\n  \"total_amount\": \"18,785.93\",\n  \"gross_weight_kg\": \"2,424\"\n}"
+}

@@ -156,7 +156,7 @@ Three layouts word and place the fields differently. Amounts are printed in Engl
 
 ```bash
 uv run python -m evals.freight.run --split validation --model extract.fast
-uv run python -m evals.freight.calibrate                    # needs the test recordings, see below
+uv run python -m evals.freight.calibrate
 uv run --group ocr python -m evals.ocr --dataset freight --split test
 ```
 
@@ -181,4 +181,19 @@ The validators for this document type are in `fieldwise.pipeline.validators.frei
 
 All 22 wrong fields on validation are on heavily scanned pages, and they are genuine visual confusions: `AQC869127085` for `AQCB69127085`, `OHUU3084403` for `QHUU3084403`, `1,085.05` for `1,085.65`. Identifiers suffer most: B/L numbers were wrong on 7 of 50 invoices and container numbers on 6. The ISO 6346 check digit fails on 5 of the 6 wrong container numbers. The sixth had two digits misread and still carried a valid check digit, which a single check digit cannot rule out.
 
-**The test split is not recorded yet.** The free API tier's daily request quota ran out after 8 of the 50 test invoices. The calibration and its test numbers will be published once the remaining 92 calls are recorded. Until then, no confidence result is claimed for this pack. Synthetic invoices are also easier than real ones, so their results are reported separately from CORD and never combined.
+Synthetic invoices are easier than real ones, so their results are reported separately from CORD and never combined.
+
+### Test split: the ranking works, the targets fall short
+
+Recorded on 2026-12-21 (both readings, 100 calls) and calibrated with `evals.freight.calibrate`: fitted on validation, reported on test. Full tables: [RESULTS.md](RESULTS.md#field-confidence-fieldwise-freight-synth-printed-and-scanned-at-three-strengths).
+
+| Scan strength | Invoices | Field accuracy | Every field right |
+|---|---|---|---|
+| light | 14 | 100% | 14 of 14 |
+| medium | 20 | 100% | 20 of 20 |
+| heavy | 16 | 82.2% | 2 of 16 |
+
+**Ranking.** The calibrated confidence orders fields far better than chance: AURC 0.0065 against 0.0569 for accepting everything and 0.0414 for agreement alone. Values found in the OCR are right 99.0% of the time; values not found, 69.5%. Fields where the two readings disagree are right 31%; fields whose validator failed, 0 of 7.
+
+**Targets.** At the 99.5% target, 92.3% of fields are accepted and 98.8% of those are right (95% CI 97.6% to 99.4%): reviewing 7.7% of fields catches 30 of the 37 errors. Every target falls short on test, and at 98% the interval (95.0% to 97.8%) excludes the target. The test pages are harder than the validation pages: heavy scans are 82.2% right on test against 90.0% on validation, so test has 37 wrong fields to validation's 22. A threshold set where errors are rarer lets more through where they are common. Fifty validation invoices are too few to set a threshold that holds under that shift; the fix is more validation data or a margin below the target, not a different model, and neither has been done yet.
+

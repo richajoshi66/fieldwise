@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a3213789686e03aa07d13f5482c92935e5dc1cbd3b4b7561342ff9c6fc0f13f0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:16:10+00:00",
+  "latency_ms": 3123.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 554,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"105.51\",\n      \"amount\": \"52,755.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"71.54\",\n      \"amount\": \"42,924.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"5.47\",\n      \"amount\": \"1,641.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"6.86\",\n      \"amount\": \"686.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1.21\",\n      \"amount\": \"1,210.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"3.15\",\n      \"amount\": \"472.50\"\n    }\n  ],\n  \"invoice_number\": \"INV-202674605\",\n  \"invoice_date\": \"May 10, 2026\",\n  \"bill_of_lading_number\": \"MYJQ73467483\",\n  \"container_number\": \"PQHU2550273\",\n  \"port_of_loading\": \"Shanghai (CNSHA)\",\n  \"port_of_discharge\": \"Durban (ZADUR)\",\n  \"incoterm\": \"FOB Shanghai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"99,688.50\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"99,688.50\",\n  \"gross_weight_kg\": \"3,986\"\n}"
+}

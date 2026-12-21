@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Risk-coverage on fieldwise-freight-synth test</title>
+<desc id="desc">Error rate among automatically accepted fields against the share of fields accepted, for each way of scoring confidence.</desc>
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="64" y="22" font-size="15" font-weight="600" fill="#191919">Errors let through vs. fields accepted automatically</text>
+<text x="64" y="38" font-size="12" fill="#666666">fieldwise-freight-synth test split (printed and scanned at three strengths), 650 invoice fields. Lower and further right is better.</text>
+<line x1="64" x2="692" y1="364.0" y2="364.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="368.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
+<line x1="64" x2="692" y1="293.0" y2="293.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="297.0" font-size="11" fill="#666666" text-anchor="end">2.5%</text>
+<line x1="64" x2="692" y1="222.0" y2="222.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="226.0" font-size="11" fill="#666666" text-anchor="end">5%</text>
+<line x1="64" x2="692" y1="151.0" y2="151.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="155.0" font-size="11" fill="#666666" text-anchor="end">7.5%</text>
+<line x1="64" x2="692" y1="80.0" y2="80.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="56" y="84.0" font-size="11" fill="#666666" text-anchor="end">10%</text>
+<text x="64.0" y="382" font-size="11" fill="#666666" text-anchor="middle">0%</text>
+<text x="189.6" y="382" font-size="11" fill="#666666" text-anchor="middle">20%</text>
+<text x="315.2" y="382" font-size="11" fill="#666666" text-anchor="middle">40%</text>
+<text x="440.8" y="382" font-size="11" fill="#666666" text-anchor="middle">60%</text>
+<text x="566.4" y="382" font-size="11" fill="#666666" text-anchor="middle">80%</text>
+<text x="692.0" y="382" font-size="11" fill="#666666" text-anchor="middle">100%</text>
+<text x="378.0" y="406" font-size="12" fill="#666666" text-anchor="middle">Share of fields accepted without review (coverage)</text>
+<text transform="translate(16 222.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">Error rate among accepted</text>
+<path d="M64.0,364.0 L75.6,364.0 L75.6,364.0 L112.3,364.0 L112.3,364.0 L156.8,364.0 L156.8,364.0 L204.1,364.0 L204.1,348.8 L244.7,348.8 L244.7,351.4 L281.4,351.4 L281.4,352.7 L306.5,352.7 L306.5,354.1 L340.3,354.1 L340.3,355.4 L382.8,355.4 L382.8,348.6 L420.5,348.6 L420.5,348.6 L421.5,348.6 L421.5,350.1 L458.2,350.1 L458.2,351.1 L490.1,351.1 L490.1,351.1 L491.0,351.1 L491.0,346.5 L533.6,346.5 L533.6,347.1 L551.9,347.1 L551.9,347.5 L563.5,347.5 L563.5,343.6 L601.2,343.6 L601.2,343.6 L603.1,343.6 L603.1,343.7 L604.1,343.7 L604.1,328.9 L610.8,328.9 L610.8,329.6 L622.4,329.6 L622.4,329.8 L625.3,329.8 L625.3,330.5 L636.9,330.5 L636.9,330.7 L640.8,330.7 L640.8,330.9 L643.7,330.9 L643.7,326.2 L644.7,326.2 L644.7,321.5 L645.6,321.5 L645.6,299.6 L660.1,299.6 L660.1,295.1 L661.1,295.1 L661.1,290.6 L662.0,290.6 L662.0,286.4 L664.9,286.4 L664.9,282.1 L666.9,282.1 L666.9,273.8 L672.7,273.8 L672.7,269.5 L673.6,269.5 L673.6,244.2 L682.3,244.2 L682.3,235.7 L684.3,235.7 L684.3,227.3 L686.2,227.3 L686.2,206.5 L691.0,206.5 L691.0,202.3 L692.0,202.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<line x1="64.0" x2="86.0" y1="58" y2="58" stroke="#257de0" stroke-width="2"/>
+<text x="92.0" y="62" font-size="12" fill="#191919">calibrated signals</text>
+<path d="M64.0,247.5 L676.5,247.5 L676.5,202.3 L692.0,202.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<line x1="222.8" x2="244.8" y1="58" y2="58" stroke="#f47230" stroke-width="2"/>
+<text x="250.8" y="62" font-size="12" fill="#191919">agreement only</text>
+<line x1="64" x2="692" y1="202.3" y2="202.3" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="355.2" x2="377.2" y1="58" y2="58" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="383.2" y="62" font-size="12" fill="#191919">no confidence (accept everything)</text>
+<circle cx="692.0" cy="202.3" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="684.0" y="192.3" font-size="11" fill="#191919" text-anchor="end">threshold for 95%</text>
+<circle cx="673.6" cy="269.5" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="665.6" y="259.5" font-size="11" fill="#191919" text-anchor="end">threshold for 98%</text>
+<circle cx="661.1" cy="295.1" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="653.1" y="285.1" font-size="11" fill="#191919" text-anchor="end">threshold for 99%</text>
+<circle cx="643.7" cy="330.9" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="635.7" y="320.9" font-size="11" fill="#191919" text-anchor="end">threshold for 99.5%</text>
+</svg>

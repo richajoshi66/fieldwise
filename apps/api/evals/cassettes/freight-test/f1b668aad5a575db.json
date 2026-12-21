@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f1b668aad5a575dbfbe2f40cd2161e957eba910d0fa9ccb2ea878c7a3a624d96",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:17:25+00:00",
+  "latency_ms": 2053.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 336,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"47.75\",\n      \"amount\": \"4,775.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"7.22\",\n      \"amount\": \"2,888.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202577959\",\n  \"invoice_date\": \"18-Aug-2025\",\n  \"bill_of_lading_number\": \"CENV17864332\",\n  \"container_number\": \"WNGU6292200\",\n  \"port_of_loading\": \"Los Angeles (USLAX)\",\n  \"port_of_discharge\": \"Jebel Ali (AEJEA)\",\n  \"incoterm\": \"CPT Jebel Ali\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"7,663.00\",\n  \"freight_charge\": \"613.04\",\n  \"insurance\": null,\n  \"total_amount\": \"8,276.04\",\n  \"gross_weight_kg\": \"1,611kg\"\n}"
+}

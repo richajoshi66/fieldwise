@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f4c7033012f732c5841396a7975d7c2ebfd36299139d47d3f6f393311a9a687f",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:15:23+00:00",
+  "latency_ms": 4526.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 384,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"1.28\",\n      \"amount\": \"64.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"8.11\",\n      \"amount\": \"9,732.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.34\",\n      \"amount\": \"217.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202531098\",\n  \"invoice_date\": \"21.06.2025\",\n  \"bill_of_lading_number\": \"NXPZ79282474\",\n  \"container_number\": \"TQLU 821180 7\",\n  \"port_of_loading\": \"Sydney, Australia\",\n  \"port_of_discharge\": \"Los Angeles, United States\",\n  \"incoterm\": \"CPT Los Angeles\",\n  \"currency\": \"AUD\",\n  \"subtotal\": \"10,013.00\",\n  \"freight_charge\": \"200.26\",\n  \"insurance\": null,\n  \"total_amount\": \"10,213.26\",\n  \"gross_weight_kg\": \"1,2 12 KG\"\n}"
+}

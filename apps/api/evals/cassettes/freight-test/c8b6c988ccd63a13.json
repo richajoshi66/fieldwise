@@ -1,0 +1,15 @@
+{
+  "request_sha256": "c8b6c988ccd63a13cafc793208e0e808bde5cec2264dfcfd385cb03237e1d42e",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:17:43+00:00",
+  "latency_ms": 1803.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 332,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"10.40\",\n      \"amount\": \"1,560.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"4.43\",\n      \"amount\": \"886.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202512513\",\n  \"invoice_date\": \"March 14, 2025\",\n  \"bill_of_lading_number\": \"BXJF59139328\",\n  \"container_number\": \"WJQU8985647\",\n  \"port_of_loading\": \"Valencia (ESVLC)\",\n  \"port_of_discharge\": \"Yokohama (JPYOK)\",\n  \"incoterm\": \"CIP Yokohama\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"2,446.00\",\n  \"freight_charge\": \"188.34\",\n  \"insurance\": \"11.59\",\n  \"total_amount\": \"2,645.93\",\n  \"gross_weight_kg\": \"1,664 kg\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a30a0f414e6a1d0ee336059c7e72ebc3fec7ddee32b42382155f7bf3ef12ab8d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:17:55+00:00",
+  "latency_ms": 2234.9,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 343,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"1.35\",\n      \"amount\": \"675.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"14.56\",\n      \"amount\": \"14,560.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202682811\",\n  \"invoice_date\": \"23.10.2026\",\n  \"bill_of_lading_number\": \"QLID30714597\",\n  \"container_number\": \"SUYU2851168\",\n  \"port_of_loading\": \"Los Angeles, United States\",\n  \"port_of_discharge\": \"Jebel Ali, United Arab Emirates\",\n  \"incoterm\": \"CIP Jebel Ali\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"15,235.00\",\n  \"freight_charge\": \"487.52\",\n  \"insurance\": \"69.18\",\n  \"total_amount\": \"15,791.70\",\n  \"gross_weight_kg\": \"3,365 kg\"\n}"
+}

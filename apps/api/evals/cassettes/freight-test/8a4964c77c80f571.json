@@ -1,0 +1,15 @@
+{
+  "request_sha256": "8a4964c77c80f571c255daea0743f2993fe866dc5d5008bf6f6cb913bf7f4844",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:21:38+00:00",
+  "latency_ms": 2372.1,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 547,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"31.82\",\n      \"amount\": \"38,184.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"6.34\",\n      \"amount\": \"3,804.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"44.83\",\n      \"amount\": \"17,932.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"22.86\",\n      \"amount\": \"27,432.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"9.82\",\n      \"amount\": \"2,946.00\"\n    },\n    {\n      \"description\": \"Wooden toys\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"12.73\",\n      \"amount\": \"7,638.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202677795\",\n  \"invoice_date\": \"April 11, 2026\",\n  \"bill_of_lading_number\": \"ICTO52795738\",\n  \"container_number\": \"HOTU8710559\",\n  \"port_of_loading\": \"Melbourne, Australia\",\n  \"port_of_discharge\": \"Yokohama, Japan\",\n  \"incoterm\": \"FCA Melbourne\",\n  \"currency\": \"AUD\",\n  \"subtotal\": \"97,936.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"97,936.00\",\n  \"gross_weight_kg\": \"4,279 kg\"\n}"
+}

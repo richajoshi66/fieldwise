@@ -13,6 +13,8 @@ class FileStore(Protocol):
 
     def get(self, key: str) -> bytes | None: ...
 
+    def delete(self, key: str) -> None: ...
+
 
 class InvalidKeyError(ValueError):
     """A key that could escape the store's root, or is otherwise malformed."""
@@ -36,3 +38,6 @@ class LocalFileStore:
     def get(self, key: str) -> bytes | None:
         path = self.root / _check(key)
         return path.read_bytes() if path.is_file() else None
+
+    def delete(self, key: str) -> None:
+        (self.root / _check(key)).unlink(missing_ok=True)

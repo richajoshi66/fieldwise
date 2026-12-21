@@ -13,8 +13,6 @@ The engine is an optional dependency group: replays read the committed JSON.
 """
 
 import argparse
-import functools
-import io
 import json
 import sys
 from collections.abc import Iterator, Sequence
@@ -22,9 +20,8 @@ from importlib import metadata
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
-
 from evals import cord, degrade
+from fieldwise.pipeline.ocr import read_with_rapidocr
 from fieldwise.pipeline.page import Box, OcrLine
 
 EVALS_DIR = Path(__file__).resolve().parent
@@ -54,23 +51,9 @@ def load_lines(directory: Path, sample_id: str) -> list[OcrLine]:
     ]
 
 
-@functools.cache
-def _engine() -> Any:
-    from rapidocr import RapidOCR  # optional dependency group "ocr"
-
-    return RapidOCR()
-
-
 def run_engine(image_jpeg: bytes) -> list[OcrLine]:
-    with Image.open(io.BytesIO(image_jpeg)) as image:
-        width, height = image.size
-    result = _engine()(image_jpeg)
-    if result.boxes is None:
-        return []
-    return [
-        OcrLine(str(text), float(score), Box.from_points([(x, y) for x, y in box], width, height))
-        for box, text, score in zip(result.boxes.tolist(), result.txts, result.scores, strict=True)
-    ]
+    """The service's engine (``fieldwise.pipeline.ocr``), so evaluation OCR matches production."""
+    return read_with_rapidocr(image_jpeg)
 
 
 def _images(args: argparse.Namespace) -> tuple[str, Iterator[tuple[str, bytes]]]:

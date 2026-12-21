@@ -33,13 +33,14 @@ from fieldwise.core.db import create_engine, make_sessionmaker
 from fieldwise.core.settings import Settings
 from fieldwise.pipeline.assess import assess_freight_invoice, assess_receipt
 from fieldwise.pipeline.confidence import load_confidence_model
+from fieldwise.pipeline.document_types import DEFAULT_TARGET, DOCUMENT_TYPES
 from fieldwise.pipeline.policy import load_operating_curve
 from fieldwise.store.files import LocalFileStore
 from fieldwise.store.workflow import ProcessedDocument, ensure_policy, rounded, save_processed
 
-RECEIPT_MODEL = "receipt_v1-cord-mild"
-FREIGHT_MODEL = "freight_invoice_v1-freight"
-DEFAULT_TARGET = 0.98
+# The service scores uploads with the same models (``fieldwise.pipeline.document_types``).
+RECEIPT_MODEL = DOCUMENT_TYPES["receipt"].confidence_model
+FREIGHT_MODEL = DOCUMENT_TYPES["commercial_invoice"].confidence_model
 
 
 def _size(image: bytes) -> tuple[int, int]:

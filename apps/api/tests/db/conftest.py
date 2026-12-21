@@ -39,7 +39,12 @@ def migrated(database_url: str) -> str:
 async def _empty(url: str) -> None:
     engine = create_async_engine(url, poolclass=NullPool)
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE reviews, fields, documents, policies CASCADE"))
+        await connection.execute(
+            text(
+                "TRUNCATE webhook_deliveries, webhooks, jobs, reviews, fields, documents, "
+                "policies CASCADE"
+            )
+        )
     await engine.dispose()
 
 

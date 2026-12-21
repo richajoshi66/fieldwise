@@ -100,7 +100,7 @@ def summary_query() -> Any:
             _count("corrected").label("corrected"),
             func.coalesce(func.min(Field.confidence), 0).label("lowest_confidence"),
         )
-        .join(Field, Field.document_id == Document.id)
+        .outerjoin(Field, Field.document_id == Document.id)
         .group_by(Document.id)
     )
 

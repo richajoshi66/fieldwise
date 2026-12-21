@@ -46,6 +46,18 @@ class Settings(BaseSettings):
     # Browser origins allowed to call the API (the review workbench in development).
     cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
 
+    # Uploads and processing.
+    max_upload_bytes: int = 8_000_000
+    # "rapidocr" needs the optional ``ocr`` dependency group; "none" processes
+    # without word boxes, which lowers confidence and sends more fields to review.
+    ocr_engine: Literal["rapidocr", "none"] = "rapidocr"
+    # Run the job and webhook worker inside the API process. Off by default so
+    # tests and multi-instance deployments decide where work runs.
+    worker_enabled: bool = False
+    worker_poll_seconds: float = 2.0
+    # When set, uploads and webhook management require ``Authorization: Bearer <token>``.
+    admin_token: SecretStr | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

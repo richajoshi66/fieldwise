@@ -5,6 +5,8 @@ Run locally from ``apps/api``::
     uv run uvicorn fieldwise.main:create_app --factory --reload
 """
 
+import asyncio
+import contextlib
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -18,9 +20,13 @@ from fieldwise.core.errors import UnhandledErrorMiddleware, register_error_handl
 from fieldwise.core.logs import configure_logging
 from fieldwise.core.settings import Settings, get_settings
 from fieldwise.features.automation import router as automation_router
+from fieldwise.features.catalog import router as catalog_router
 from fieldwise.features.documents import router as documents_router
 from fieldwise.features.health import router as health_router
 from fieldwise.features.review import router as review_router
+from fieldwise.features.webhooks import router as webhooks_router
+from fieldwise.jobs.runtime import worker_context
+from fieldwise.jobs.worker import run_forever
 from fieldwise.store.files import LocalFileStore
 
 
@@ -32,7 +38,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        yield
+        async with contextlib.AsyncExitStack() as stack:
+            if settings.worker_enabled:  # pragma: no cover - exercised by running the app
+                context = await stack.enter_async_context(worker_context(settings))
+                stop = asyncio.Event()
+                task = asyncio.create_task(run_forever(context, settings.worker_poll_seconds, stop))
+                stack.push_async_callback(lambda: task)  # awaited after stop is set
+                stack.callback(stop.set)
+            yield
         if engine is not None:
             await engine.dispose()
 
@@ -49,13 +62,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),
-        allow_methods=["GET", "PATCH", "PUT"],
-        allow_headers=["Content-Type", "If-Match", "X-Correlation-Id"],
-        expose_headers=["ETag", "X-Correlation-Id"],
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
+        allow_headers=["Authorization", "Content-Type", "If-Match", "X-Correlation-Id"],
+        expose_headers=["ETag", "Location", "X-Correlation-Id"],
     )
 
     app.include_router(health_router)
     app.include_router(documents_router)
     app.include_router(review_router)
     app.include_router(automation_router)
+    app.include_router(catalog_router)
+    app.include_router(webhooks_router)
     return app

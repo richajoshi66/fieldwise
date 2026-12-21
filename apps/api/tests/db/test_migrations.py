@@ -44,6 +44,5 @@ def test_downgrade_removes_every_table_and_upgrade_restores_them(migrated: str) 
         assert asyncio.run(_on_connection(migrated, _tables)) <= {"alembic_version"}
     finally:
         command.upgrade(config, "head")
-    assert {"documents", "fields", "reviews", "policies"} <= asyncio.run(
-        _on_connection(migrated, _tables)
-    )
+    expected = {"documents", "fields", "reviews", "policies", "jobs", "webhooks"}
+    assert expected | {"webhook_deliveries"} <= asyncio.run(_on_connection(migrated, _tables))

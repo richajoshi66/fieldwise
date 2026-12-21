@@ -2,11 +2,22 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** Upload a receipt or commercial invoice and it is read, scored field by field, and either accepted or queued for review; webhooks tell other systems when. Field confidence ranks errors well on degraded receipts and synthetic invoices, but its accuracy targets fall short on test: see below. Model comparison is built and run on the free-tier model only. Runs locally and in containers; not deployed yet.
+> **Status: early development.** Upload a receipt or commercial invoice and it is read, scored field by field, and either accepted or queued for review; webhooks tell other systems when. Field confidence ranks errors well on degraded receipts and synthetic invoices, but its accuracy targets fall short on test: see below. Model comparison is built and run on the free-tier model only. Runs locally and in containers; free hosting on Neon and Render is configured ([guide](docs/deploy.md)) but not live yet.
 
 ![The review workbench: the page with the doubtful field spotlit, settled fields condensed, and the evidence behind the doubtful ones](docs/images/workbench.png)
 
 ![The accuracy target: moving the pointer previews how many waiting fields would be automated, with the accuracy promised on validation and measured on test](docs/images/automation.png)
+
+## A tour
+
+| | |
+|---|---|
+| ![The review queue: straight-through rate, fields automated, fields waiting, and accuracy of automated fields against the answer key; documents ordered by their least confident field](docs/images/queue.png) | ![The upload dialog with a commercial invoice chosen and previewed](docs/images/upload.png) |
+| **Queue.** Least confident document first; each bar shows fields accepted automatically against fields waiting. | **Upload.** Press `U`, pick the type, drop a page. It is checked in the browser before it is sent. |
+| ![An uploaded invoice stored and queued, with the four steps it goes through: stored, read twice, checked, scored](docs/images/reading.png) | ![The workbench in dark mode](docs/images/workbench-dark.png) |
+| **Reading.** The page as stored, and the steps the worker takes; the view opens for review when they finish. | **Dark mode** is designed, not inverted, and every screen passes axe WCAG 2.2 AA checks in both. |
+| ![The Models page in dark mode: accuracy intervals per model and dataset, with runs not recorded yet](docs/images/models-dark.png) | <img src="docs/images/phone.png" alt="The workbench at phone width" width="260"> |
+| **Models.** Accuracy with its interval and cost per 1,000 pages; runs not recorded yet say so. | **400 px wide.** The same review flow on a phone. |
 
 ## Baseline result
 

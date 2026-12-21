@@ -41,8 +41,8 @@ async def _empty(url: str) -> None:
     async with engine.begin() as connection:
         await connection.execute(
             text(
-                "TRUNCATE webhook_deliveries, webhooks, jobs, reviews, fields, documents, "
-                "policies CASCADE"
+                "TRUNCATE page_images, webhook_deliveries, webhooks, jobs, reviews, fields, "
+                "documents, policies CASCADE"
             )
         )
     await engine.dispose()

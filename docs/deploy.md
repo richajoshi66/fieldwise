@@ -22,26 +22,81 @@ Any host that runs a container and offers PostgreSQL 16 or later works. Free tie
 | API | The `apps/api` image, port `$PORT` or 8000 | Runs migrations on start. |
 | Worker | The same image, command `python -m fieldwise.jobs` | Or set `FIELDWISE_WORKER_ENABLED=true` on a single API instance instead. |
 | Workbench | The `apps/web` image, or `npm run build` output on any static host | With a static host, build with `VITE_API_URL=https://<api host>` and add that origin to `FIELDWISE_CORS_ORIGINS`. |
-| Page images | A persistent disk at `/data/pages` | Without one, images are lost on restart. An object-store adapter behind `FileStore` is the alternative. |
+| Page images | A persistent disk at `/data/pages`, or `FIELDWISE_FILE_STORE=database` | Without either, images are lost on restart. The database store keeps them in a `page_images` table (about 200 KB a page). |
 
 ### Settings
 
 | Variable | Required | Meaning |
 |---|---|---|
-| `FIELDWISE_DATABASE_URL` | yes | `postgresql+asyncpg://user:password@host:5432/db`. Secret. |
+| `FIELDWISE_DATABASE_URL` | yes | `postgresql+asyncpg://user:password@host:5432/db`. A provider's `postgresql://…?sslmode=require&channel_binding=require` URL is accepted as printed and rewritten for the async driver. Secret. |
 | `FIELDWISE_GEMINI_API_KEY` | for uploads | The model key. Secret. Without it the app runs and uploads fail with "no model key configured". |
 | `FIELDWISE_ADMIN_TOKEN` | recommended in public | When set, uploads and webhooks need `Authorization: Bearer <token>`. Secret. |
 | `FIELDWISE_ENV` | no | `production` (image default) requires `https` webhook URLs with public hosts. |
 | `FIELDWISE_CORS_ORIGINS` | if the workbench is on another origin | JSON list, e.g. `["https://fieldwise.example"]`. |
+| `FIELDWISE_FILE_STORE` | no | `local` (default, a folder at `FIELDWISE_STORAGE_DIR`) or `database`. |
+| `FIELDWISE_WORKER_ENABLED` | with one instance | `true` runs the job and webhook worker inside the API process. |
 | `FIELDWISE_OCR_ENGINE` | no | `rapidocr` (default, included in the image) or `none`. |
 | `FIELDWISE_MAX_UPLOAD_BYTES` | no | Default 8 MB. |
 
 Set secrets in the host's secret settings, never in files in this repository.
 
+## Free hosting: Neon and Render
+
+This is the setup the public demo runs on, and it costs nothing. Neither service asks for a card on its free plan.
+
+| Part | Where | Free-plan limits that matter |
+|---|---|---|
+| PostgreSQL | [Neon](https://neon.com/docs/introduction/free-plan) | 1 GB storage and 100 compute-hours a month per project; suspends after 5 minutes idle and wakes on the next query. |
+| API and worker | [Render](https://render.com/docs/free) web service, Docker | 512 MB memory (the API peaks near 270 MB with OCR loaded); sleeps after 15 minutes without traffic and takes about a minute to wake; no persistent disk. |
+| Workbench | Render static site | Served from a CDN; does not sleep. |
+
+Why these: they are the free tiers that run a Docker image and a real PostgreSQL without expiring. Render's own free database is deleted after 30 days, so the database lives on Neon. The missing disk is why page images go into PostgreSQL (`FIELDWISE_FILE_STORE=database`), and the single instance is why the worker runs inside the API process. The cost of free: the first request after a quiet spell waits for the API to wake, and a page uploaded just before it sleeps is read when it next wakes.
+
+### 1. Database (Neon)
+
+1. Sign in at [neon.com](https://neon.com) with GitHub and create a project (PostgreSQL 17 or later, the region nearest the Render region you will pick).
+2. Under **Connect**, turn **Connection pooling off** and copy the connection string. One long-lived app with a small connection pool does not need the pooler, and the direct endpoint avoids its limits on prepared statements.
+3. Keep the string out of the repository and out of chat. It goes into Render's dashboard (step 2) and, for seeding, into one shell command (step 4).
+
+### 2. API and workbench (Render)
+
+1. Sign in at [render.com](https://render.com) with GitHub and allow it to read the `fieldwise` repository.
+2. **New → Blueprint**, pick the repository. Render reads [`render.yaml`](../render.yaml) and proposes `fieldwise-api` and `fieldwise-web`.
+3. Fill the values it asks for:
+
+   | Service | Variable | Value |
+   |---|---|---|
+   | fieldwise-api | `FIELDWISE_DATABASE_URL` | the Neon connection string |
+   | fieldwise-api | `FIELDWISE_GEMINI_API_KEY` | your Gemini key |
+   | fieldwise-api | `FIELDWISE_ADMIN_TOKEN` | a long random string, e.g. from `python -c "import secrets; print(secrets.token_urlsafe(32))"` |
+   | fieldwise-api | `FIELDWISE_CORS_ORIGINS` | `["https://fieldwise-web.onrender.com"]` (the workbench URL Render shows) |
+   | fieldwise-web | `VITE_API_URL` | `https://fieldwise-api.onrender.com` (the API URL Render shows) |
+
+   If Render gives the services different URLs, set the two URL values to match and redeploy the workbench (its API URL is fixed at build time).
+4. Apply. The API image builds, runs the migrations against Neon, and starts. `https://<api>/health` answers `{"status":"ok",…}` when it is up.
+
+### 3. Check it
+
+- Open the workbench URL. The queue is empty until you upload or seed.
+- Press **U**, choose a receipt or invoice image, and enter the admin token when asked. The page shows "Queued", then "Reading", then fields.
+- The **Models** page shows the committed comparison.
+
+### 4. Seed demo data (optional)
+
+The seeder reads the datasets cached on your machine, so it runs locally and writes to Neon directly:
+
+```bash
+cd apps/api
+FIELDWISE_DATABASE_URL='<neon connection string>' FIELDWISE_FILE_STORE=database \
+  uv run python -m evals.seed_demo --source freight --limit 50
+```
+
+Type the URL into your own terminal; do not save it in `.env` or shell history files you share. Pages are stored in the `page_images` table, so the deployed API serves them.
+
 ### Checklist before making it public
 
 - [ ] `FIELDWISE_ADMIN_TOKEN` set, so strangers cannot spend the model quota.
 - [ ] The workbench origin in `FIELDWISE_CORS_ORIGINS`, and nothing else.
-- [ ] Persistent storage for page images, or accept losing them on restart.
+- [ ] Persistent storage for page images (a disk, or `FIELDWISE_FILE_STORE=database`).
 - [ ] `GET /health` answers through the public URL; an upload goes from "Queued" to fields.
 - [ ] The model provider's quota and billing alerts set.

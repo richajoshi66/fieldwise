@@ -1,0 +1,51 @@
+# Render Blueprint: the API (with its worker) and the workbench, on free plans.
+# The database is not here: it lives on Neon (see docs/deploy.md), because a free
+# Render database is deleted after 30 days. Values marked `sync: false` are
+# secrets or depend on URLs Render assigns; the dashboard asks for them once.
+services:
+  - type: web
+    name: fieldwise-api
+    runtime: docker
+    plan: free
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    buildFilter:
+      paths: ["apps/api/**"]
+    envVars:
+      # Free web services have no disk that survives a restart, so pages go to PostgreSQL.
+      - key: FIELDWISE_FILE_STORE
+        value: database
+      # One instance: the job and webhook worker runs inside the API process.
+      - key: FIELDWISE_WORKER_ENABLED
+        value: "true"
+      - key: FIELDWISE_DATABASE_URL
+        sync: false
+      - key: FIELDWISE_GEMINI_API_KEY
+        sync: false
+      - key: FIELDWISE_ADMIN_TOKEN
+        sync: false
+      # JSON list with the workbench origin, e.g. ["https://fieldwise-web.onrender.com"].
+      - key: FIELDWISE_CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: fieldwise-web
+    runtime: static
+    rootDir: apps/web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    buildFilter:
+      paths: ["apps/web/**"]
+    routes:
+      # A single-page app: every path is served index.html and the router takes over.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # The API's public URL, e.g. https://fieldwise-api.onrender.com (no trailing slash).
+      - key: VITE_API_URL
+        sync: false

@@ -311,7 +311,7 @@ class TestWorker:
         self, db_client: TestClient, db_settings: Settings
     ) -> None:
         document_id = upload(db_client).json()["id"]
-        LocalFileStore(db_settings.storage_dir).delete(f"uploads/{document_id}.jpg")
+        asyncio.run(LocalFileStore(db_settings.storage_dir).delete(f"uploads/{document_id}.jpg"))
         work(db_settings, next_job)
         assert db_client.get(f"/v1/documents/{document_id}").json()["status"] == "failed"
 

@@ -157,7 +157,7 @@ async def upload_document(
         checks=[],
     )
     store: FileStore = request.app.state.files
-    store.put(document.image_key, page.jpeg)
+    await store.put(document.image_key, page.jpeg)
     session.add(document)
     try:
         await session.flush()
@@ -165,7 +165,7 @@ async def upload_document(
         await session.commit()
     except IntegrityError:  # pragma: no cover - the same file, uploaded twice at once
         await session.rollback()
-        store.delete(document.image_key)
+        await store.delete(document.image_key)
         winner = await session.scalar(select(Document).where(Document.sha256 == sha256))
         if winner is None:
             raise
@@ -261,7 +261,7 @@ async def page_image(
 ) -> Response:
     document = await session.get(Document, document_id)
     store: FileStore = request.app.state.files
-    data = store.get(document.image_key) if document is not None and number == 1 else None
+    data = await store.get(document.image_key) if document is not None and number == 1 else None
     if data is None:
         raise DocumentNotFoundError("No such page.")
     # The image never changes for a given document id.

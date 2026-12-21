@@ -5,6 +5,7 @@ documents   one per processed file; the page image lives in storage, not here
 fields      one per extracted field, with its confidence and review state
 reviews     every confirm or correction a reviewer made, for the audit trail
 policies    per document type: the accuracy target and the threshold it implies
+page_images page images, when they are kept in the database (``FIELDWISE_FILE_STORE``)
 jobs        processing work for uploaded documents, shared by any number of workers
 webhooks    subscriptions: where to send which events, and the signing secret
 webhook_deliveries  the outbox: one row per event per subscription, retried until delivered
@@ -21,6 +22,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     Numeric,
     String,
     Text,
@@ -217,3 +219,11 @@ class WebhookDelivery(Base):
     last_error: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PageImage(Base):
+    __tablename__ = "page_images"
+
+    key: Mapped[str] = mapped_column(Text, primary_key=True)
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

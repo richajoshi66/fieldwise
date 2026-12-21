@@ -12,7 +12,7 @@ from fieldwise.core.settings import Settings
 from fieldwise.integrations.webhooks import WebhookSender
 from fieldwise.jobs.worker import WorkerContext
 from fieldwise.pipeline.ocr import make_ocr_engine
-from fieldwise.store.files import LocalFileStore
+from fieldwise.store.files import make_file_store
 
 
 def build_gateway(settings: Settings) -> tuple[ModelGateway, GeminiAdapter | None]:
@@ -35,9 +35,10 @@ async def worker_context(settings: Settings) -> AsyncIterator[WorkerContext]:  #
     gateway, gemini = build_gateway(settings)
     sender = WebhookSender()
     try:
+        sessions = make_sessionmaker(engine)
         yield WorkerContext(
-            sessionmaker=make_sessionmaker(engine),
-            files=LocalFileStore(settings.storage_dir),
+            sessionmaker=sessions,
+            files=make_file_store(settings, sessions),
             gateway=gateway,
             ocr=make_ocr_engine(settings.ocr_engine),
             sender=sender,

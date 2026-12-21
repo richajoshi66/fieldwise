@@ -3,10 +3,13 @@ import { ApiError, json, request } from "./client";
 import {
   DocumentDetail,
   DocumentPage,
+  DocumentType,
   Field,
+  Leaderboard,
   Metrics,
   Policy,
   ReviewResult,
+  UploadResult,
   type DocumentDetail as Detail,
 } from "./schemas";
 import { z } from "zod";
@@ -18,20 +21,74 @@ export const keys = {
   document: (id: string) => ["document", id] as const,
   policies: ["policies"] as const,
   metrics: ["metrics"] as const,
+  documentTypes: ["document-types"] as const,
+  leaderboard: ["leaderboard"] as const,
 };
+
+/** A document the worker has not finished with: poll it until it has. */
+export function isInFlight(status: string | undefined): boolean {
+  return status === "received" || status === "processing";
+}
+
+export const POLL_MS = 1500;
 
 export function useDocuments(filter: QueueFilter) {
   const query = filter === "all" ? "" : `&status=${filter}`;
   return useQuery({
     queryKey: keys.documents(filter),
     queryFn: async () => (await request(`/v1/documents?limit=200${query}`, DocumentPage)).data,
+    // Keep the list moving while any document on it is still being read.
+    refetchInterval: (q) =>
+      q.state.data?.items.some((d) => isInFlight(d.status)) ? POLL_MS : false,
   });
 }
 
 export function useDocument(id: string) {
+  const client = useQueryClient();
   return useQuery({
     queryKey: keys.document(id),
-    queryFn: async () => (await request(`/v1/documents/${id}`, DocumentDetail)).data,
+    queryFn: async () => {
+      const { data } = await request(`/v1/documents/${id}`, DocumentDetail);
+      const previous = client.getQueryData<Detail>(keys.document(id));
+      if (previous && isInFlight(previous.status) && !isInFlight(data.status)) {
+        // Reading finished: the queue and the totals changed too.
+        void client.invalidateQueries({ queryKey: ["documents"] });
+        void client.invalidateQueries({ queryKey: keys.metrics });
+      }
+      return data;
+    },
+    refetchInterval: (query) => (isInFlight(query.state.data?.status) ? POLL_MS : false),
+  });
+}
+
+export function useDocumentTypes() {
+  return useQuery({
+    queryKey: keys.documentTypes,
+    queryFn: async () => (await request("/v1/document-types", z.array(DocumentType))).data,
+    staleTime: Infinity,
+  });
+}
+
+export function useLeaderboard() {
+  return useQuery({
+    queryKey: keys.leaderboard,
+    queryFn: async () => (await request("/v1/leaderboard", Leaderboard)).data,
+    staleTime: Infinity,
+  });
+}
+
+export function useUpload() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ file, documentType }: { file: File; documentType: string }) => {
+      const form = new FormData();
+      form.set("file", file);
+      form.set("document_type", documentType);
+      return (await request("/v1/documents", UploadResult, { method: "POST", body: form })).data;
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ["documents"] });
+    },
   });
 }
 

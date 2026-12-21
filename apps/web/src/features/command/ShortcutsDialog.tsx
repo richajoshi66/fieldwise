@@ -1,11 +1,12 @@
 import { useUi } from "../../app/ui";
-import { Dialog } from "./Dialog";
+import { Dialog } from "../../components/Dialog";
 
 const GROUPS: { title: string; keys: [string[], string][] }[] = [
   {
     title: "Anywhere",
     keys: [
       [["Ctrl", "K"], "Jump to a document or command"],
+      [["U"], "Upload a document"],
       [["?"], "These shortcuts"],
     ],
   },

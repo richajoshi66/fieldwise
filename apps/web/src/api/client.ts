@@ -21,6 +21,14 @@ export interface Response<T> {
   etag: string | null;
 }
 
+// The deployment's admin token, when it has one (uploads need it). Kept for this
+// browser tab only, never in the bundle or in local storage.
+const TOKEN_KEY = "fieldwise.adminToken";
+
+export function setAdminToken(token: string): void {
+  sessionStorage.setItem(TOKEN_KEY, token);
+}
+
 export function url(path: string): string {
   return `${BASE}${path}`;
 }
@@ -34,6 +42,8 @@ export async function request<S extends z.ZodType>(
   try {
     const headers = new Headers(init.headers);
     headers.set("Accept", "application/json");
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (token) headers.set("Authorization", `Bearer ${token}`);
     response = await fetch(url(path), { ...init, headers });
   } catch {
     throw new ApiError(0, "network", "The API is not reachable. Is it running on port 8000?");

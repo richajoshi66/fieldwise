@@ -2010,6 +2010,556 @@ th {
   color: var(--ink-2);
 }
 
+/* ---------- Upload ---------- */
+
+.upload-button {
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+}
+
+.upload-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 640px) {
+  .upload-button {
+    position: relative;
+    min-width: 44px;
+    padding: 0;
+  }
+
+  /* Hidden from sight, kept as the button's accessible name. */
+  .upload-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.dialog-upload {
+  width: min(560px, calc(100vw - 24px));
+}
+
+.upload {
+  display: grid;
+  gap: 18px;
+  padding: 22px 24px 20px;
+}
+
+.upload-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.upload-head p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.upload-types {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.upload-types legend {
+  margin-bottom: 6px;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 550;
+}
+
+.upload-types label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.upload-types input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-types label:has(input:checked) {
+  background: var(--surface-2);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.upload-types label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.upload-types label.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dropzone {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 132px;
+  padding: 18px 20px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11px, var(--line-soft) 11px 12px) bottom / 100%
+      6px no-repeat,
+    var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.dropzone:hover,
+.dropzone:focus-within {
+  border-color: var(--ink-3);
+}
+
+.dropzone:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dropzone.is-dragging {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: scale(1.01);
+}
+
+.dropzone-icon {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropzone-arrow {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.dropzone.is-dragging .dropzone-arrow {
+  animation: nudge 0.8s var(--ease) infinite alternate;
+}
+
+.dropzone-preview {
+  width: 72px;
+  height: 96px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+  animation: pop 0.25s var(--ease) both;
+}
+
+.dropzone-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dropzone-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropzone-text .muted {
+  font-size: 0.85rem;
+}
+
+.upload-token {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+
+.upload-token input {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.upload-token .muted {
+  font-weight: 400;
+}
+
+.upload-error {
+  margin: 0;
+  color: var(--bad);
+  font-size: 0.9rem;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Reading a page ---------- */
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .reading-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reading-page {
+  position: relative;
+  max-height: calc(100vh - 160px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  box-shadow: var(--shadow);
+}
+
+.reading-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reading-page.is-scanning img {
+  filter: grayscale(0.35) contrast(0.95);
+}
+
+.reading-page.is-scanning::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(255 79 0 / 0.06), transparent 30%);
+  pointer-events: none;
+}
+
+.reading-page .scanline {
+  animation: scan-loop 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.reading-side {
+  display: grid;
+  gap: 20px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.reading-status h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.reading-status p {
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.step > span:nth-child(2) {
+  display: grid;
+}
+
+.step .muted {
+  font-size: 0.85rem;
+}
+
+.step-mark {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+
+.step-done .step-mark {
+  border-color: var(--good);
+  background: var(--good);
+}
+
+.step-done .step-mark::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2.5px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--surface-2);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.step-active .step-mark {
+  border-color: var(--accent);
+  border-top-color: transparent;
+  animation: spin 0.9s linear infinite;
+}
+
+.step-failed .step-mark {
+  border-color: var(--bad);
+  background: var(--bad);
+}
+
+.step-todo strong {
+  color: var(--ink-3);
+}
+
+.status-bar-reading,
+.status-bar-failed {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-soft);
+}
+
+.status-bar-reading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: sweep 1.4s var(--ease) infinite;
+}
+
+.status-bar-failed {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--bad) 45%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.pill-received,
+.pill-processing {
+  color: var(--ink-2);
+}
+
+.pill-processing svg {
+  stroke: var(--accent);
+}
+
+.pill-failed {
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  color: var(--bad);
+}
+
+/* ---------- Models ---------- */
+
+.callout {
+  max-width: 78ch;
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.series-0 {
+  --series: var(--series-validation);
+}
+
+.series-1 {
+  --series: var(--series-test);
+}
+
+.series-2,
+.series-3 {
+  --series: var(--ink-3);
+}
+
+.swatch.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--series);
+}
+
+.group-label {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.row-label {
+  fill: var(--ink-2);
+  font-size: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.interval .hit {
+  cursor: default;
+}
+
+.interval.is-active .hit {
+  fill: var(--accent-soft);
+}
+
+.interval-bar {
+  stroke: var(--series);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-opacity: 0.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  .interval-bar {
+    stroke-opacity: 0.6;
+  }
+}
+
+.interval-dot {
+  fill: var(--series);
+  stroke: var(--surface-2);
+  stroke-width: 2;
+}
+
+.interval-value {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.interval-missing {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+
+.interval-pending {
+  fill: var(--ink-3);
+  font-size: 11.5px;
+  font-style: italic;
+}
+
+.models .panel {
+  margin-top: 28px;
+}
+
+.models-table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.models-table th[scope="row"] {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.models-table th[scope="row"] .muted {
+  display: block;
+  font-family: var(--font);
+  font-weight: 400;
+}
+
+.models-table .group-row th {
+  padding-top: 18px;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.not-run {
+  white-space: normal;
+}
+
+.command {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.command code {
+  overflow-x: auto;
+  padding: 4px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--sunken);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.copy-button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.footnote {
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+}
+
+.footnote a {
+  color: var(--ink-2);
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes rise {
@@ -2072,6 +2622,27 @@ th {
   }
 }
 
+@keyframes scan-loop {
+  from {
+    top: -2px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nudge {
+  to {
+    transform: translateY(-3px);
+  }
+}
+
 @keyframes sweep {
   from {
     transform: translateX(-100%);
@@ -2091,7 +2662,8 @@ th {
     scroll-behavior: auto !important;
   }
 
-  .scanline {
+  .scanline,
+  .status-bar-reading::after {
     display: none;
   }
 }

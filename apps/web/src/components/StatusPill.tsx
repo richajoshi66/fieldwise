@@ -1,15 +1,26 @@
 import type { FieldStatus } from "../api/schemas";
 
-const TEXT: Record<FieldStatus | "completed", string> = {
+type Shown = FieldStatus | "completed" | "received" | "processing" | "failed";
+
+const TEXT: Record<Shown, string> = {
   auto_accepted: "Automated",
   needs_review: "Needs review",
   confirmed: "Confirmed",
   corrected: "Corrected",
   completed: "Completed",
+  received: "Queued",
+  processing: "Reading",
+  failed: "Failed",
 };
 
-function Icon({ status }: { status: FieldStatus | "completed" }) {
+function Icon({ status }: { status: Shown }) {
   switch (status) {
+    case "received":
+      return <path d="M6 2.5V6l2.5 1.5" />;
+    case "processing":
+      return <path d="M2 6h8M2 3.5h8M2 8.5h5" />;
+    case "failed":
+      return <path d="M3 3l6 6M9 3l-6 6" />;
     case "needs_review":
       return <circle cx="6" cy="6" r="3" />;
     case "auto_accepted":
@@ -22,7 +33,7 @@ function Icon({ status }: { status: FieldStatus | "completed" }) {
 }
 
 export function StatusPill({ status }: { status: string }) {
-  const known = (status in TEXT ? status : "needs_review") as FieldStatus | "completed";
+  const known = (status in TEXT ? status : "needs_review") as Shown;
   return (
     <span className={`pill pill-${known}`}>
       <svg viewBox="0 0 12 12" aria-hidden="true">

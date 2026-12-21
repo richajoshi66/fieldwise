@@ -130,7 +130,7 @@ export function QueuePage() {
           <p>
             {filter === "needs_review"
               ? "Every field is either automated or reviewed."
-              : "Seed the demo data: uv run python -m evals.seed_demo"}
+              : "Upload a page, or seed the demo data: uv run python -m evals.seed_demo"}
           </p>
         </div>
       )}
@@ -155,9 +155,18 @@ export function QueuePage() {
                     <strong>{d.reference}</strong>
                     <span className="muted">{d.document_type.replaceAll("_", " ")}</span>
                   </span>
-                  <StatusBar document={d} />
+                  {d.fields_total === 0 ? (
+                    <span
+                      className={`status-bar status-bar-${d.status === "failed" ? "failed" : "reading"}`}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <StatusBar document={d} />
+                  )}
                   <span className="queue-open">
-                    {d.needs_review > 0 ? (
+                    {d.fields_total === 0 ? (
+                      <StatusPill status={d.status} />
+                    ) : d.needs_review > 0 ? (
                       <>
                         <strong>{d.needs_review}</strong> to review
                       </>
@@ -166,7 +175,11 @@ export function QueuePage() {
                     )}
                   </span>
                   <span className="queue-low">
-                    <span className="muted">lowest</span> {percent(d.lowest_confidence, 0)}
+                    {d.fields_total > 0 && (
+                      <>
+                        <span className="muted">lowest</span> {percent(d.lowest_confidence, 0)}
+                      </>
+                    )}
                   </span>
                 </Link>
               </li>

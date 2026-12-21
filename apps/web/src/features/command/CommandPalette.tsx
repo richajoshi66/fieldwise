@@ -2,8 +2,8 @@ import { useMemo, useState, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import { useDocuments } from "../../api/hooks";
 import { useUi } from "../../app/ui";
+import { Dialog } from "../../components/Dialog";
 import { percent } from "../../lib/format";
-import { Dialog } from "./Dialog";
 
 interface Command {
   id: string;
@@ -46,6 +46,15 @@ function Palette({ close }: { close: () => void }) {
         : []),
       { id: "queue", label: "Go to the review queue", run: go("/") },
       {
+        id: "upload",
+        label: "Upload a document",
+        hint: "U",
+        run: () => {
+          ui.setUploadOpen(true);
+        },
+      },
+      { id: "models", label: "Compare models", hint: "Models", run: go("/models") },
+      {
         id: "automation",
         label: "Set the accuracy target",
         hint: "Automation",
@@ -70,7 +79,7 @@ function Palette({ close }: { close: () => void }) {
         label: `Open ${d.reference}`,
         hint: d.needs_review
           ? `${d.needs_review} to review · lowest ${percent(d.lowest_confidence, 0)}`
-          : "completed",
+          : d.status.replaceAll("_", " "),
         run: go(`/documents/${d.id}`),
       })),
     ];

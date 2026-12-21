@@ -7,6 +7,7 @@ same review rules as the server (versions, `If-Match`, `412` with the current fi
 - `documents.json`: the first six documents of the review queue.
 - `document.json`, `document-2.json`: two of them in full, with their fields and checks.
 - `policies.json`, `metrics.json`: the receipt policy with its operating curves, and the metrics.
+- `document-types.json`, `leaderboard.json`: the catalogue and the model comparison.
 - `page.jpg`: the page image of `document.json`.
 
 The receipt comes from the test split of the CORD dataset:

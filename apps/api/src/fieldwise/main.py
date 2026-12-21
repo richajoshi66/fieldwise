@@ -27,7 +27,7 @@ from fieldwise.features.review import router as review_router
 from fieldwise.features.webhooks import router as webhooks_router
 from fieldwise.jobs.runtime import worker_context
 from fieldwise.jobs.worker import run_forever
-from fieldwise.store.files import LocalFileStore
+from fieldwise.store.files import make_file_store
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -52,7 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Fieldwise API", version=__version__, redoc_url=None, lifespan=lifespan)
     app.state.settings = settings
     app.state.sessionmaker = make_sessionmaker(engine) if engine is not None else None
-    app.state.files = LocalFileStore(settings.storage_dir)
+    app.state.files = make_file_store(settings, app.state.sessionmaker)
 
     register_error_handlers(app)
     # The last middleware added is the outermost, so the correlation id is set

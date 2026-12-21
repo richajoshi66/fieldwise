@@ -7,7 +7,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from fieldwise.store.files import InvalidKeyError, LocalFileStore
+from fieldwise.core.settings import Settings
+from fieldwise.store.files import InvalidKeyError, LocalFileStore, make_file_store
 from fieldwise.store.views import matches
 from fieldwise.store.workflow import document_status, field_status, rounded
 
@@ -59,19 +60,32 @@ def test_a_value_is_compared_with_the_answer_key_after_normalising(
     assert matches(kind, value, key) is expected
 
 
-def test_the_file_store_round_trips_and_reports_missing_files(tmp_path: Path) -> None:
+async def test_the_file_store_round_trips_and_reports_missing_files(tmp_path: Path) -> None:
     files = LocalFileStore(tmp_path)
-    files.put("pages/cord-test-000.jpg", b"image")
-    assert files.get("pages/cord-test-000.jpg") == b"image"
-    assert files.get("pages/missing.jpg") is None
+    await files.put("pages/cord-test-000.jpg", b"image")
+    assert await files.get("pages/cord-test-000.jpg") == b"image"
+    await files.delete("pages/cord-test-000.jpg")
+    assert await files.get("pages/cord-test-000.jpg") is None
 
 
 @pytest.mark.parametrize(
     "key", ["../secrets", "pages/../../x", "/etc/passwd", "Pages/A.jpg", "pages//x", "", "a\\b"]
 )
-def test_the_file_store_refuses_keys_that_could_escape_its_folder(tmp_path: Path, key: str) -> None:
+async def test_the_file_store_refuses_keys_that_could_escape_its_folder(
+    tmp_path: Path, key: str
+) -> None:
     files = LocalFileStore(tmp_path)
     with pytest.raises(InvalidKeyError):
-        files.put(key, b"x")
+        await files.put(key, b"x")
     with pytest.raises(InvalidKeyError):
-        files.get(key)
+        await files.get(key)
+
+
+def test_the_store_is_chosen_by_settings_and_the_database_one_needs_sessions(
+    tmp_path: Path,
+) -> None:
+    local = make_file_store(Settings(_env_file=None, storage_dir=tmp_path))
+    assert isinstance(local, LocalFileStore)
+    assert local.root == tmp_path
+    with pytest.raises(ValueError, match="sessionmaker"):
+        make_file_store(Settings(_env_file=None, file_store="database"))

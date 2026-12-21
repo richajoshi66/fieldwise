@@ -69,7 +69,7 @@ async def _read(context: WorkerContext, job_id: uuid.UUID) -> tuple[Reading, flo
     scoring = scoring_for(document_type)
     if scoring is None:
         raise PermanentError(f"no confidence model for {document_type}")
-    image = context.files.get(image_key)
+    image = await context.files.get(image_key)
     if image is None:
         raise PermanentError("page image missing from storage")
     reading = await read_document(context.gateway, context.ocr, document_type, image, scoring.model)

@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from fieldwise.core.settings import Settings, get_settings
+from fieldwise.core.settings import Settings, asyncpg_url, get_settings
 
 
 def test_defaults_are_safe_for_local_development() -> None:
@@ -46,3 +46,37 @@ def test_get_settings_reads_the_environment_once(monkeypatch: pytest.MonkeyPatch
         assert first.log_level == "ERROR"
     finally:
         get_settings.cache_clear()
+
+
+@pytest.mark.parametrize(
+    ("given", "expected"),
+    [
+        (
+            "postgresql://u:p@ep-x.neon.tech/db?sslmode=require&channel_binding=require",
+            "postgresql+asyncpg://u:p@ep-x.neon.tech/db?ssl=require",
+        ),
+        ("postgres://u@h:5432/db", "postgresql+asyncpg://u@h:5432/db"),
+        (
+            "postgresql+asyncpg://u@127.0.0.1:54329/fieldwise",
+            "postgresql+asyncpg://u@127.0.0.1:54329/fieldwise",
+        ),
+        (
+            "postgresql://u@h/db?sslmode=odd&application_name=x",
+            "postgresql+asyncpg://u@h/db?sslmode=odd&application_name=x",
+        ),
+    ],
+)
+def test_a_provider_url_is_rewritten_for_the_async_driver(given: str, expected: str) -> None:
+    assert asyncpg_url(given) == expected
+
+
+def test_database_urls_are_normalised_when_settings_load() -> None:
+    settings = Settings(
+        _env_file=None,
+        database_url="postgres://u@h/db?sslmode=require",
+        test_database_url="postgresql://u@h/test",
+    )
+    assert settings.database_url is not None
+    assert settings.database_url.get_secret_value() == "postgresql+asyncpg://u@h/db?ssl=require"
+    assert settings.test_database_url is not None
+    assert settings.test_database_url.get_secret_value() == "postgresql+asyncpg://u@h/test"

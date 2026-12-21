@@ -35,7 +35,7 @@ from fieldwise.pipeline.assess import assess_freight_invoice, assess_receipt
 from fieldwise.pipeline.confidence import load_confidence_model
 from fieldwise.pipeline.document_types import DEFAULT_TARGET, DOCUMENT_TYPES
 from fieldwise.pipeline.policy import load_operating_curve
-from fieldwise.store.files import LocalFileStore
+from fieldwise.store.files import make_file_store
 from fieldwise.store.workflow import ProcessedDocument, ensure_policy, rounded, save_processed
 
 # The service scores uploads with the same models (``fieldwise.pipeline.document_types``).
@@ -125,7 +125,7 @@ async def seed(sources: Sequence[str], limit: int | None) -> None:
     engine = create_engine(settings)
     if engine is None:
         raise SystemExit("FIELDWISE_DATABASE_URL is not set")
-    files = LocalFileStore(settings.storage_dir)
+    files = make_file_store(settings, make_sessionmaker(engine))
     loaders = {
         "receipts": (receipts, "receipt", RECEIPT_MODEL),
         "freight": (freight, "commercial_invoice", FREIGHT_MODEL),
@@ -148,7 +148,7 @@ async def seed(sources: Sequence[str], limit: int | None) -> None:
                 added = 0
                 for document in documents:
                     if await save_processed(session, document, policy.threshold) is not None:
-                        files.put(document.image_key, document.image)
+                        await files.put(document.image_key, document.image)
                         added += 1
                 await session.commit()
                 print(f"{source}: {added} new of {len(documents)} documents", file=sys.stderr)

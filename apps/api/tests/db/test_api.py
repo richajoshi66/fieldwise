@@ -1,5 +1,6 @@
 """The review API end to end: HTTP in, PostgreSQL underneath."""
 
+import asyncio
 from typing import Any
 
 import pytest
@@ -103,7 +104,9 @@ class TestDocuments:
         url = f"/v1/documents/{document_id}/pages/1/image"
         assert db_client.get(url).status_code == 404  # stored row, file not written yet
 
-        LocalFileStore(db_settings.storage_dir).put("pages/receipt-1.jpg", b"jpeg bytes")
+        asyncio.run(
+            LocalFileStore(db_settings.storage_dir).put("pages/receipt-1.jpg", b"jpeg bytes")
+        )
         response = db_client.get(url)
         assert response.status_code == 200
         assert response.content == b"jpeg bytes"

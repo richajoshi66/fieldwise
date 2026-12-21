@@ -6,6 +6,9 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
+- Free hosting on Neon and Render: a Render Blueprint (`render.yaml`) for the API with its in-process worker and the workbench as a static site, and step-by-step instructions in `docs/deploy.md`.
+- Page images can live in PostgreSQL (`FIELDWISE_FILE_STORE=database`, table `page_images`, migration 0003) for hosts without a persistent disk. The file store is now async.
+- Database URLs are accepted as providers print them (`postgres://`, `sslmode`, `channel_binding`) and rewritten for asyncpg.
 - Uploads (`POST /v1/documents`): size and type checks, a decompression-bomb guard, pages re-encoded like the evaluation images, duplicate files answered with the first document.
 - Processing jobs in PostgreSQL (`fieldwise.jobs`): claimed with `FOR UPDATE SKIP LOCKED` and a lease, exponential backoff that respects the provider's retry hint, five attempts, permanent failures recognised. The worker runs OCR, two readings, assessment and the committed confidence model. Run it with `python -m fieldwise.jobs` or inside the API.
 - Webhooks: subscriptions (`/v1/webhooks`), an outbox written in the same transaction as the change, HMAC-SHA256 signatures with a timestamp, retries with backoff, delivery history, and URL checks against server-side request forgery.

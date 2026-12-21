@@ -1,0 +1,55 @@
+# The whole service on one machine: database, API, worker and workbench.
+#
+#   FIELDWISE_GEMINI_API_KEY=... docker compose up --build
+#   open http://localhost:8080
+#
+# The key is read from your shell, never written to a file in the repository.
+# Without it the app runs and shows the seeded data; uploads fail with a clear reason.
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: fieldwise
+      # Reachable only on the compose network (no published port), so no password.
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: fieldwise
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldwise"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: apps/api
+    environment: &api-env
+      FIELDWISE_ENV: local
+      FIELDWISE_DATABASE_URL: postgresql+asyncpg://fieldwise@db:5432/fieldwise
+      FIELDWISE_GEMINI_API_KEY: ${FIELDWISE_GEMINI_API_KEY:-}
+      FIELDWISE_CORS_ORIGINS: '["http://localhost:8080"]'
+    volumes:
+      - pages:/data/pages
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: apps/api
+    command: ["python", "-m", "fieldwise.jobs"]
+    environment: *api-env
+    volumes:
+      - pages:/data/pages
+    depends_on:
+      - api
+
+  web:
+    build: apps/web
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+
+volumes:
+  db:
+  pages:

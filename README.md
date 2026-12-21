@@ -2,7 +2,7 @@
 
 Document extraction that knows which fields it is unsure about.
 
-> **Status: early development.** A baseline extractor, its evaluation harness, and a field-confidence model are in place. The confidence model works on degraded receipts but misses its accuracy targets by a little: see below. A synthetic freight-invoice pack is built and half recorded. The review workbench runs locally on the recorded receipts; it is not deployed yet.
+> **Status: early development.** Upload a receipt or commercial invoice and it is read, scored field by field, and either accepted or queued for review; webhooks tell other systems when. Field confidence ranks errors well on degraded receipts and synthetic invoices, but its accuracy targets fall short on test: see below. Model comparison is built and run on the free-tier model only. Runs locally and in containers; not deployed yet.
 
 ![The review workbench: the page with the doubtful field spotlit, settled fields condensed, and the evidence behind the doubtful ones](docs/images/workbench.png)
 
@@ -34,7 +34,15 @@ The gaps are documented, not hidden. Targets fall slightly short on test. A per-
 
 ## Synthetic freight invoices
 
-A generator for commercial invoices of ocean shipments, with exact ground truth. Each invoice prints thirteen header fields beside look-alikes (booking vs B/L number, seal vs container number, net vs gross weight). Each comes in three layouts and is scanned at three strengths. On the 50 validation invoices the model is perfect on light and medium scans; on heavy scans it misreads identifiers (`AQC869127085` for `AQCB69127085`), and the ISO 6346 check digit flags 5 of the 6 wrong container numbers. The test split is not yet recorded: the free API tier's daily quota ran out. See the [evaluation README](apps/api/evals/README.md#synthetic-freight-invoices).
+A generator for commercial invoices of ocean shipments, with exact ground truth. Each invoice prints thirteen header fields beside look-alikes (booking vs B/L number, seal vs container number, net vs gross weight). Each comes in three layouts and is scanned at three strengths. The model is perfect on light and medium scans; on heavy scans it misreads identifiers (`AQC869127085` for `AQCB69127085`), and the ISO 6346 check digit flags most wrong container numbers.
+
+On the 50 test invoices (94.3% of fields right), confidence ranks errors far better than chance (AURC 0.0065 against 0.0569 for accepting everything). At the 99.5% target, reviewing 7.7% of fields catches 30 of the 37 errors and the accepted fields are 98.8% right. Every target falls short on test, though: the test pages are harder than the 50 validation pages the thresholds were set on. See the [evaluation README](apps/api/evals/README.md#test-split-the-ranking-works-the-targets-fall-short).
+
+## Models compared, with the bill attached
+
+![Field accuracy per model with its 95% interval, and the runs not recorded yet with the command that records them](docs/images/models.png)
+
+`evals/leaderboard.py` turns every recorded run into field accuracy with a 95% Wilson interval, invented values, latency, and cost per 1,000 pages from published prices (kept in `config/models.toml` with their source and date). The workbench shows it on the Models page. Only `extract.fast` (gemini-3.5-flash-lite) has been run, because recording the stronger model needs more quota than the free tier gives; its rows say "not run yet" with the command that records them. A cheap-then-strong cascade (`evals/cascade.py`) is written and tested on synthetic pages and runs as soon as those recordings exist. See [decision record 5](docs/adr/0005-jobs-webhooks-and-model-comparison.md).
 
 ## Why this exists
 
@@ -51,6 +59,9 @@ The design is in [docs/DESIGN.md](docs/DESIGN.md).
 - An evaluation harness that records model replies and replays them, so results reproduce without a key. See [decision record 2](docs/adr/0002-transcribe-as-printed-record-and-replay.md).
 - Field confidence from checkable signals: grounding in independent OCR, arithmetic validators with a written rounding rule, agreement between two readings, and a logistic regression served from a versioned JSON file without an ML library at runtime. Risk-coverage, calibration error and straight-through rate are measured on held-out data.
 - A review workbench (`apps/web`, React 19): a queue ordered by the least confident field, the page with the selected field's box spotlit and zoomed, a confidence gauge with the threshold marked, the evidence behind each score, and keyboard review (`J`/`K`, `Enter` to accept, `E` to correct, `[`/`]` between documents, `Ctrl K` to jump). An accuracy-target slider shows, before anything is saved, how many waiting fields each target would automate, and both the promised (validation) and measured (test) accuracy on the risk-coverage curve.
+- Uploads: `POST /v1/documents` stores a page and queues it; a worker claims jobs from PostgreSQL with `SKIP LOCKED` and a lease, runs OCR, two readings and the confidence model, and retries rate limits with backoff. The workbench shows the page being read, then opens it for review. See [decision record 5](docs/adr/0005-jobs-webhooks-and-model-comparison.md).
+- Webhooks: `document.processed`, `document.completed` and `document.failed` written to an outbox in the same transaction as the change, delivered signed (HMAC-SHA256 with a timestamp) with retries; `https`-only, public-address URLs in deployed environments.
+- Container images for the API, worker and workbench, a `docker-compose.yml`, and a [deployment guide](docs/deploy.md). CI builds the images and starts the stack.
 - A FastAPI service over PostgreSQL: documents, fields and an audit trail of reviews; optimistic concurrency so two reviewers cannot overwrite each other (`If-Match`, `412` with the field as it is now); per-type accuracy targets that re-decide every unreviewed field; automation metrics, including how auto-accepted fields compare with the dataset's answer key. See [decision record 4](docs/adr/0004-review-state-concurrency-and-targets.md).
 - One error envelope for every failure, a correlation id on every request and log line, and structured JSON logs.
 - Architecture rules enforced by a checker, with canary tests that prove each rule still catches a violation. See [AGENTS.md](AGENTS.md) and [the decision record](docs/adr/0001-enforce-architecture-rules-in-code.md).
@@ -72,7 +83,8 @@ export FIELDWISE_DATABASE_URL=postgresql+asyncpg://fieldwise@127.0.0.1:54329/fie
 uv run alembic upgrade head
 uv run python -m evals.seed_demo
 
-# 3. The API on :8000
+# 3. The API on :8000. With a Gemini key in apps/api/.env, add the worker so uploads are read:
+#    FIELDWISE_WORKER_ENABLED=true uv run --group ocr uvicorn ...
 uv run uvicorn fieldwise.main:create_app --factory --reload
 
 # 4. The workbench on :5173, in another terminal
@@ -80,6 +92,8 @@ cd apps/web
 npm ci
 npm run dev
 ```
+
+Or everything in containers: `docker compose up --build`, then <http://localhost:8080>. See [docs/deploy.md](docs/deploy.md).
 
 Every seeded document comes from a test split, so its confidence comes from a model fitted on different data, and the dataset's answer key is kept: press `R` in the workbench to see it.
 
@@ -96,6 +110,7 @@ CI runs exactly these.
 | Tests | `uv run pytest` (90% branch floor; database tests need `FIELDWISE_TEST_DATABASE_URL`) | `npm test` |
 | Journeys and accessibility | | `npm run e2e` (Playwright, axe WCAG 2.2 AA, light and dark, 1440 and 400 px) |
 | Dependency audit | `pip-audit` | `npm audit` |
+| Container images | `docker compose build`, then the stack is started and reached through nginx | |
 
 ## Roadmap
 
@@ -104,10 +119,13 @@ CI runs exactly these.
 - [x] Evidence grounding, validators, agreement between runs, a first confidence model and its metrics
 - [x] A benchmark with real extraction errors (degraded receipts), where the confidence signals can be shown to work
 - [x] A signal for unreadable pages, per-field calibration chosen by cross-validation, and a synthetic freight-invoice generator with exact ground truth
-- [ ] Freight test split recorded, and field confidence measured on it
+- [x] Freight test split recorded, and field confidence measured on it
 - [x] Database, review API with optimistic concurrency, accuracy targets, review workbench
-- [ ] Upload and processing jobs, webhooks
-- [ ] Model leaderboard, cost cascade, public demo
+- [x] Upload and processing jobs, webhooks
+- [x] Model leaderboard and cost cascade, as code; run on the free-tier model
+- [ ] The stronger model recorded, so the leaderboard and cascade have a second row
+- [ ] Freight thresholds that hold on test (more validation invoices, or a margin)
+- [ ] Public demo
 
 ## License
 

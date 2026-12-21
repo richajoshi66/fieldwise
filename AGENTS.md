@@ -7,7 +7,12 @@ Rules for anyone changing this code, human or AI assistant. Every rule names the
 ```text
 apps/api/
 ├── src/fieldwise/
-│   ├── core/        # settings, errors, correlation ids, logs. Depends on no feature code
+│   ├── core/        # settings, errors, correlation ids, logs, admin token. Depends on no feature code
+│   ├── ai/          # model gateway, catalogue, provider adapters
+│   ├── pipeline/    # extraction, OCR, assessment, confidence, policy: pure where it can be
+│   ├── store/       # tables, workflow rules, the webhook outbox, file storage
+│   ├── jobs/        # the processing queue and the worker
+│   ├── integrations/  # outbound clients that are not model providers (webhooks)
 │   ├── features/    # vertical slices; each exposes a public API through __all__
 │   └── main.py      # application factory
 ├── scripts/         # check_architecture.py
@@ -17,7 +22,7 @@ apps/api/
 apps/web/
 ├── src/
 │   ├── api/         # the only code that calls the network; zod schemas for every response
-│   ├── features/    # queue, workbench, automation, command; each exposes an index.ts
+│   ├── features/    # queue, workbench, automation, models, upload, command; each exposes an index.ts
 │   └── lib/         # pure logic with unit tests (policy rule, review order, formatting)
 └── e2e/             # Playwright journeys and axe checks against recorded API responses
 docs/                # DESIGN.md and decision records (adr/)

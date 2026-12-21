@@ -33,3 +33,6 @@ Thumbs.db
 
 # Downloaded datasets and other local caches
 .cache/
+
+# Local database cluster and stored page images
+.data/

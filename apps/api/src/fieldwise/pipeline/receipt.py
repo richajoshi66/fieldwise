@@ -48,3 +48,15 @@ class ReceiptExtraction(BaseModel):
     cash_price: str | None = Field(description=f"Cash tendered by the customer. {_AS_PRINTED}")
     change_price: str | None = Field(description=f"Change returned. {_AS_PRINTED}")
     credit_card_price: str | None = Field(description=f"Amount paid by card. {_AS_PRINTED}")
+
+
+LABELS: dict[str, str] = {
+    "subtotal_price": "Subtotal",
+    "discount_price": "Discount",
+    "service_price": "Service charge",
+    "tax_price": "Tax",
+    "total_price": "Total",
+    "cash_price": "Cash tendered",
+    "change_price": "Change",
+    "credit_card_price": "Card payment",
+}

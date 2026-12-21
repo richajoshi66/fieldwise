@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7c623e0f70bc907c16b503dbbda0d4caf34836908da346a7a484f88a31cad6f0",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:14:36+00:00",
+  "latency_ms": 5001.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 558,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"1.67\",\n      \"amount\": \"167.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"17.87\",\n      \"amount\": \"17,870.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"3.99\",\n      \"amount\": \"2,394.00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"11.50\",\n      \"amount\": \"575.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"6.54\",\n      \"amount\": \"654.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"5.27\",\n      \"amount\": \"6,324.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202501871\",\n  \"invoice_date\": \"2025-01-17\",\n  \"bill_of_lading_number\": \"ZCHQ47366758\",\n  \"container_number\": \"LRYU5040516\",\n  \"port_of_loading\": \"Savannah (USSAV)\",\n  \"port_of_discharge\": \"Piraeus (GRPIR)\",\n  \"incoterm\": \"CPT Piraeus\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"27,984.00\",\n  \"freight_charge\": \"2,238.72\",\n  \"insurance\": null,\n  \"total_amount\": \"30,222.72\",\n  \"gross_weight_kg\": \"4,703 kg\"\n}"
+}

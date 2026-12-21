@@ -1,0 +1,15 @@
+{
+  "request_sha256": "57619623e0b8f40536c05c6d0dbe67235188e08466146345c9a845bb3a067f10",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:19:19+00:00",
+  "latency_ms": 1909.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 446,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"7.65\",\n      \"amount\": \"4,590.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"43.18\",\n      \"amount\": \"43,180.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"3.57\",\n      \"amount\": \"357.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"31.74\",\n      \"amount\": \"9,522.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202069641\",\n  \"invoice_date\": \"16-Aug-2020\",\n  \"bill_of_lading_number\": \"TEWV78700237\",\n  \"container_number\": \"PUOU1410671\",\n  \"port_of_loading\": \"Valencia, Spain\",\n  \"port_of_discharge\": \"Rotterdam, Netherlands\",\n  \"incoterm\": \"CIF Rotterdam\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"57,649.00\",\n  \"freight_charge\": \"1,728.47\",\n  \"insurance\": \"261.27\",\n  \"total_amount\": \"59,638.74\",\n  \"gross_weight_kg\": \"5,342 kg\"\n}"
+}

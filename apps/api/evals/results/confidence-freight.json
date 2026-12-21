@@ -1,0 +1,936 @@
+{
+  "benchmark": "freight",
+  "dataset": "fieldwise-freight-synth",
+  "variant": null,
+  "images": "printed and scanned at three strengths",
+  "field_kind": "invoice fields",
+  "document_type": "commercial_invoice",
+  "fit_split": "validation",
+  "report_split": "test",
+  "answer_model": "extract.fast",
+  "second_model": "extract.fast.sample",
+  "ocr_engine": "rapidocr 3.10.1",
+  "commit": "c2be384",
+  "date": "2026-12-21",
+  "confidence_model": {
+    "version": "freight_invoice_v1-freight",
+    "per_field": true,
+    "intercept": 1.5930574328277176,
+    "weights": {
+      "present": -0.95614385107617,
+      "agrees": 1.098505676267349,
+      "present_and_grounded": 2.6031864700871967,
+      "validator_pass": 1.241908051552643,
+      "validator_fail": -1.7042714471143365,
+      "absent_on_unreadable_page": 0.0,
+      "field:bill_of_lading_number": -1.0931113405685264,
+      "field:container_number": -0.87306719289749,
+      "field:currency": 0.15569119889199498,
+      "field:freight_charge": -0.23986843063604327,
+      "field:gross_weight_kg": -0.3513225149963301,
+      "field:incoterm": 0.44484779659981494,
+      "field:insurance": 0.46621167152393866,
+      "field:invoice_date": -0.18800355690735845,
+      "field:invoice_number": -0.028851868695506416,
+      "field:port_of_discharge": 1.0118267507255838,
+      "field:port_of_loading": 0.9531840103195092,
+      "field:subtotal": 0.16685817305939474,
+      "field:total_amount": -0.3950330551959462
+    }
+  },
+  "model_selection": {
+    "cv_folds": 5,
+    "cv_log_loss": {
+      "pooled": 0.08875726697638658,
+      "per_field": 0.08411058510844156
+    },
+    "chosen": "per_field",
+    "not_chosen_on_test": {
+      "scorer": "calibrated signals, pooled",
+      "aurc": 0.010938978549410448,
+      "ece": 0.020394414965551503,
+      "brier": 0.036681126821464294,
+      "log_loss": 0.1298764610521957,
+      "curve": null
+    }
+  },
+  "fields": {
+    "validation": 650,
+    "test": 650
+  },
+  "errors": {
+    "validation": 22,
+    "test": 37
+  },
+  "validation_curve": [
+    {
+      "threshold": 0.9976,
+      "coverage": 0.021538461538461538,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9976,
+      "coverage": 0.08153846153846153,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9968,
+      "coverage": 0.15538461538461537,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9968,
+      "coverage": 0.2323076923076923,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9955,
+      "coverage": 0.2953846153846154,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9953,
+      "coverage": 0.3507692307692308,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9952,
+      "coverage": 0.3923076923076923,
+      "risk": 0.00392156862745098
+    },
+    {
+      "threshold": 0.995,
+      "coverage": 0.45076923076923076,
+      "risk": 0.0034129692832764505
+    },
+    {
+      "threshold": 0.9944,
+      "coverage": 0.52,
+      "risk": 0.0029585798816568047
+    },
+    {
+      "threshold": 0.9911,
+      "coverage": 0.5769230769230769,
+      "risk": 0.0026666666666666666
+    },
+    {
+      "threshold": 0.9905,
+      "coverage": 0.58,
+      "risk": 0.002652519893899204
+    },
+    {
+      "threshold": 0.9879,
+      "coverage": 0.6353846153846154,
+      "risk": 0.002421307506053269
+    },
+    {
+      "threshold": 0.9867,
+      "coverage": 0.6892307692307692,
+      "risk": 0.002232142857142857
+    },
+    {
+      "threshold": 0.9818,
+      "coverage": 0.7553846153846154,
+      "risk": 0.002036659877800407
+    },
+    {
+      "threshold": 0.9757,
+      "coverage": 0.7876923076923077,
+      "risk": 0.001953125
+    },
+    {
+      "threshold": 0.9684,
+      "coverage": 0.8046153846153846,
+      "risk": 0.0019120458891013384
+    },
+    {
+      "threshold": 0.9625,
+      "coverage": 0.8615384615384616,
+      "risk": 0.0017857142857142857
+    },
+    {
+      "threshold": 0.9421,
+      "coverage": 0.8738461538461538,
+      "risk": 0.0035211267605633804
+    },
+    {
+      "threshold": 0.9398,
+      "coverage": 0.8953846153846153,
+      "risk": 0.003436426116838488
+    },
+    {
+      "threshold": 0.9392,
+      "coverage": 0.8984615384615384,
+      "risk": 0.003424657534246575
+    },
+    {
+      "threshold": 0.9364,
+      "coverage": 0.916923076923077,
+      "risk": 0.003355704697986577
+    },
+    {
+      "threshold": 0.9297,
+      "coverage": 0.9246153846153846,
+      "risk": 0.004991680532445923
+    },
+    {
+      "threshold": 0.8954,
+      "coverage": 0.9261538461538461,
+      "risk": 0.0049833887043189366
+    },
+    {
+      "threshold": 0.8913,
+      "coverage": 0.9323076923076923,
+      "risk": 0.0049504950495049506
+    },
+    {
+      "threshold": 0.8534,
+      "coverage": 0.9338461538461539,
+      "risk": 0.006589785831960461
+    },
+    {
+      "threshold": 0.8464,
+      "coverage": 0.9553846153846154,
+      "risk": 0.00966183574879227
+    },
+    {
+      "threshold": 0.8443,
+      "coverage": 0.9569230769230769,
+      "risk": 0.00964630225080386
+    },
+    {
+      "threshold": 0.7996,
+      "coverage": 0.9646153846153847,
+      "risk": 0.012759170653907496
+    },
+    {
+      "threshold": 0.7322,
+      "coverage": 0.9707692307692307,
+      "risk": 0.014263074484944533
+    },
+    {
+      "threshold": 0.6553,
+      "coverage": 0.9876923076923076,
+      "risk": 0.02336448598130841
+    },
+    {
+      "threshold": 0.6475,
+      "coverage": 0.9892307692307692,
+      "risk": 0.024883359253499222
+    },
+    {
+      "threshold": 0.5709,
+      "coverage": 0.9923076923076923,
+      "risk": 0.02635658914728682
+    },
+    {
+      "threshold": 0.3879,
+      "coverage": 0.9938461538461538,
+      "risk": 0.02786377708978328
+    },
+    {
+      "threshold": 0.3011,
+      "coverage": 0.9969230769230769,
+      "risk": 0.030864197530864196
+    },
+    {
+      "threshold": 0.1256,
+      "coverage": 1.0,
+      "risk": 0.033846153846153845
+    }
+  ],
+  "signals_on_test": [
+    {
+      "signal": "all fields",
+      "fields": 650,
+      "errors": 37,
+      "accuracy": 0.943076923076923
+    },
+    {
+      "signal": "value extracted",
+      "fields": 593,
+      "errors": 37,
+      "accuracy": 0.9376053962900506
+    },
+    {
+      "signal": "no value extracted",
+      "fields": 57,
+      "errors": 0,
+      "accuracy": 1.0
+    },
+    {
+      "signal": "no value, OCR found no amount on the page",
+      "fields": 0,
+      "errors": 0,
+      "accuracy": null
+    },
+    {
+      "signal": "no value, OCR read amounts on the page",
+      "fields": 57,
+      "errors": 0,
+      "accuracy": 1.0
+    },
+    {
+      "signal": "readings agree",
+      "fields": 634,
+      "errors": 26,
+      "accuracy": 0.9589905362776026
+    },
+    {
+      "signal": "readings disagree",
+      "fields": 16,
+      "errors": 11,
+      "accuracy": 0.3125
+    },
+    {
+      "signal": "extracted and grounded in OCR",
+      "fields": 488,
+      "errors": 5,
+      "accuracy": 0.9897540983606558
+    },
+    {
+      "signal": "extracted, not found in OCR",
+      "fields": 105,
+      "errors": 32,
+      "accuracy": 0.6952380952380952
+    },
+    {
+      "signal": "a validator passed",
+      "fields": 393,
+      "errors": 10,
+      "accuracy": 0.9745547073791349
+    },
+    {
+      "signal": "validators failed",
+      "fields": 7,
+      "errors": 7,
+      "accuracy": 0.0
+    }
+  ],
+  "scorers": [
+    {
+      "scorer": "calibrated signals",
+      "aurc": 0.006523945082996073,
+      "ece": 0.024977118528097354,
+      "brier": 0.033110368763770444,
+      "log_loss": 0.11583240589168453,
+      "curve": [
+        {
+          "threshold": 0.9976,
+          "coverage": 0.018461538461538463,
+          "risk": 0.0
+        },
+        {
+          "threshold": 0.9976,
+          "coverage": 0.07692307692307693,
+          "risk": 0.0
+        },
+        {
+          "threshold": 0.9968,
+          "coverage": 0.1476923076923077,
+          "risk": 0.0
+        },
+        {
+          "threshold": 0.9968,
+          "coverage": 0.2230769230769231,
+          "risk": 0.0
+        },
+        {
+          "threshold": 0.9955,
+          "coverage": 0.2876923076923077,
+          "risk": 0.0053475935828877
+        },
+        {
+          "threshold": 0.9953,
+          "coverage": 0.34615384615384615,
+          "risk": 0.0044444444444444444
+        },
+        {
+          "threshold": 0.9952,
+          "coverage": 0.3861538461538462,
+          "risk": 0.00398406374501992
+        },
+        {
+          "threshold": 0.995,
+          "coverage": 0.44,
+          "risk": 0.0034965034965034965
+        },
+        {
+          "threshold": 0.9944,
+          "coverage": 0.5076923076923077,
+          "risk": 0.0030303030303030303
+        },
+        {
+          "threshold": 0.9911,
+          "coverage": 0.5676923076923077,
+          "risk": 0.005420054200542005
+        },
+        {
+          "threshold": 0.9905,
+          "coverage": 0.5692307692307692,
+          "risk": 0.005405405405405406
+        },
+        {
+          "threshold": 0.9879,
+          "coverage": 0.6276923076923077,
+          "risk": 0.004901960784313725
+        },
+        {
+          "threshold": 0.9867,
+          "coverage": 0.6784615384615384,
+          "risk": 0.0045351473922902496
+        },
+        {
+          "threshold": 0.9858,
+          "coverage": 0.68,
+          "risk": 0.004524886877828055
+        },
+        {
+          "threshold": 0.9818,
+          "coverage": 0.7476923076923077,
+          "risk": 0.006172839506172839
+        },
+        {
+          "threshold": 0.9757,
+          "coverage": 0.7769230769230769,
+          "risk": 0.005940594059405941
+        },
+        {
+          "threshold": 0.9684,
+          "coverage": 0.7953846153846154,
+          "risk": 0.005802707930367505
+        },
+        {
+          "threshold": 0.9625,
+          "coverage": 0.8553846153846154,
+          "risk": 0.007194244604316547
+        },
+        {
+          "threshold": 0.9587,
+          "coverage": 0.8584615384615385,
+          "risk": 0.007168458781362007
+        },
+        {
+          "threshold": 0.9582,
+          "coverage": 0.86,
+          "risk": 0.007155635062611807
+        },
+        {
+          "threshold": 0.9421,
+          "coverage": 0.8707692307692307,
+          "risk": 0.012367491166077738
+        },
+        {
+          "threshold": 0.9398,
+          "coverage": 0.8892307692307693,
+          "risk": 0.012110726643598616
+        },
+        {
+          "threshold": 0.9392,
+          "coverage": 0.8938461538461538,
+          "risk": 0.012048192771084338
+        },
+        {
+          "threshold": 0.9364,
+          "coverage": 0.9123076923076923,
+          "risk": 0.011804384485666104
+        },
+        {
+          "threshold": 0.9297,
+          "coverage": 0.9184615384615384,
+          "risk": 0.011725293132328308
+        },
+        {
+          "threshold": 0.8913,
+          "coverage": 0.9230769230769231,
+          "risk": 0.011666666666666667
+        },
+        {
+          "threshold": 0.8855,
+          "coverage": 0.9246153846153846,
+          "risk": 0.013311148086522463
+        },
+        {
+          "threshold": 0.8534,
+          "coverage": 0.9261538461538461,
+          "risk": 0.014950166112956811
+        },
+        {
+          "threshold": 0.8464,
+          "coverage": 0.9492307692307692,
+          "risk": 0.022690437601296597
+        },
+        {
+          "threshold": 0.8443,
+          "coverage": 0.9507692307692308,
+          "risk": 0.024271844660194174
+        },
+        {
+          "threshold": 0.8374,
+          "coverage": 0.9523076923076923,
+          "risk": 0.025848142164781908
+        },
+        {
+          "threshold": 0.8306,
+          "coverage": 0.9569230769230769,
+          "risk": 0.027331189710610933
+        },
+        {
+          "threshold": 0.8151,
+          "coverage": 0.96,
+          "risk": 0.028846153846153848
+        },
+        {
+          "threshold": 0.7996,
+          "coverage": 0.9692307692307692,
+          "risk": 0.031746031746031744
+        },
+        {
+          "threshold": 0.7322,
+          "coverage": 0.9707692307692307,
+          "risk": 0.03328050713153724
+        },
+        {
+          "threshold": 0.6553,
+          "coverage": 0.9846153846153847,
+          "risk": 0.0421875
+        },
+        {
+          "threshold": 0.6475,
+          "coverage": 0.9876923076923076,
+          "risk": 0.045171339563862926
+        },
+        {
+          "threshold": 0.3879,
+          "coverage": 0.9907692307692307,
+          "risk": 0.04813664596273292
+        },
+        {
+          "threshold": 0.3011,
+          "coverage": 0.9984615384615385,
+          "risk": 0.05546995377503852
+        },
+        {
+          "threshold": 0.1256,
+          "coverage": 1.0,
+          "risk": 0.05692307692307692
+        }
+      ]
+    },
+    {
+      "scorer": "agreement only",
+      "aurc": 0.04140118343195266,
+      "ece": 0.04769230769230766,
+      "brier": 0.047692307692307694,
+      "log_loss": 0.6588945327649298,
+      "curve": [
+        {
+          "threshold": 1.0,
+          "coverage": 0.9753846153846154,
+          "risk": 0.04100946372239748
+        },
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "risk": 0.05692307692307692
+        }
+      ]
+    },
+    {
+      "scorer": "no confidence (accept everything)",
+      "aurc": 0.05692307692307692,
+      "ece": 0.023076923076923106,
+      "brier": 0.05421538461538461,
+      "log_loss": 0.225209758552351,
+      "curve": [
+        {
+          "threshold": 0.9662,
+          "coverage": 1.0,
+          "risk": 0.05692307692307692
+        }
+      ]
+    }
+  ],
+  "operating_points": [
+    {
+      "target_accuracy": 0.95,
+      "threshold": 0.1256,
+      "fields_accepted": 650,
+      "coverage": 1.0,
+      "accepted_accuracy": 0.943076923076923,
+      "accepted_accuracy_95ci": [
+        0.9225240954488886,
+        0.9584232165606256
+      ],
+      "accepted_errors": 37,
+      "straight_through_documents": 50,
+      "straight_through_rate": 1.0,
+      "straight_through_all_right": 36,
+      "by_field": {
+        "invoice_number": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 7,
+          "accepted_errors": 7
+        },
+        "invoice_date": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 5,
+          "accepted_errors": 5
+        },
+        "bill_of_lading_number": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 9,
+          "accepted_errors": 9
+        },
+        "container_number": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 9,
+          "accepted_errors": 9
+        },
+        "port_of_loading": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "port_of_discharge": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "incoterm": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "currency": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "subtotal": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "freight_charge": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "insurance": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_amount": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "gross_weight_kg": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 3,
+          "accepted_errors": 3
+        }
+      }
+    },
+    {
+      "target_accuracy": 0.98,
+      "threshold": 0.7322,
+      "fields_accepted": 631,
+      "coverage": 0.9707692307692307,
+      "accepted_accuracy": 0.9667194928684627,
+      "accepted_accuracy_95ci": [
+        0.949659253535095,
+        0.9781312378252696
+      ],
+      "accepted_errors": 21,
+      "straight_through_documents": 37,
+      "straight_through_rate": 0.74,
+      "straight_through_all_right": 34,
+      "by_field": {
+        "invoice_number": {
+          "fields": 50,
+          "accepted": 48,
+          "errors": 7,
+          "accepted_errors": 5
+        },
+        "invoice_date": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 5,
+          "accepted_errors": 5
+        },
+        "bill_of_lading_number": {
+          "fields": 50,
+          "accepted": 39,
+          "errors": 9,
+          "accepted_errors": 1
+        },
+        "container_number": {
+          "fields": 50,
+          "accepted": 44,
+          "errors": 9,
+          "accepted_errors": 3
+        },
+        "port_of_loading": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "port_of_discharge": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "incoterm": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "currency": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "subtotal": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "freight_charge": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "insurance": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_amount": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "gross_weight_kg": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 3,
+          "accepted_errors": 3
+        }
+      }
+    },
+    {
+      "target_accuracy": 0.99,
+      "threshold": 0.8443,
+      "fields_accepted": 618,
+      "coverage": 0.9507692307692308,
+      "accepted_accuracy": 0.9757281553398058,
+      "accepted_accuracy_95ci": [
+        0.9603415610011719,
+        0.9852368628289483
+      ],
+      "accepted_errors": 15,
+      "straight_through_documents": 33,
+      "straight_through_rate": 0.66,
+      "straight_through_all_right": 32,
+      "by_field": {
+        "invoice_number": {
+          "fields": 50,
+          "accepted": 48,
+          "errors": 7,
+          "accepted_errors": 5
+        },
+        "invoice_date": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 5,
+          "accepted_errors": 5
+        },
+        "bill_of_lading_number": {
+          "fields": 50,
+          "accepted": 39,
+          "errors": 9,
+          "accepted_errors": 1
+        },
+        "container_number": {
+          "fields": 50,
+          "accepted": 43,
+          "errors": 9,
+          "accepted_errors": 2
+        },
+        "port_of_loading": {
+          "fields": 50,
+          "accepted": 47,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "port_of_discharge": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "incoterm": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "currency": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "subtotal": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 1,
+          "accepted_errors": 1
+        },
+        "freight_charge": {
+          "fields": 50,
+          "accepted": 49,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "insurance": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_amount": {
+          "fields": 50,
+          "accepted": 48,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "gross_weight_kg": {
+          "fields": 50,
+          "accepted": 44,
+          "errors": 3,
+          "accepted_errors": 1
+        }
+      }
+    },
+    {
+      "target_accuracy": 0.995,
+      "threshold": 0.8913,
+      "fields_accepted": 600,
+      "coverage": 0.9230769230769231,
+      "accepted_accuracy": 0.9883333333333333,
+      "accepted_accuracy_95ci": [
+        0.9761156900024707,
+        0.994337488446977
+      ],
+      "accepted_errors": 7,
+      "straight_through_documents": 26,
+      "straight_through_rate": 0.52,
+      "straight_through_all_right": 25,
+      "by_field": {
+        "invoice_number": {
+          "fields": 50,
+          "accepted": 33,
+          "errors": 7,
+          "accepted_errors": 0
+        },
+        "invoice_date": {
+          "fields": 50,
+          "accepted": 49,
+          "errors": 5,
+          "accepted_errors": 4
+        },
+        "bill_of_lading_number": {
+          "fields": 50,
+          "accepted": 39,
+          "errors": 9,
+          "accepted_errors": 1
+        },
+        "container_number": {
+          "fields": 50,
+          "accepted": 42,
+          "errors": 9,
+          "accepted_errors": 1
+        },
+        "port_of_loading": {
+          "fields": 50,
+          "accepted": 47,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "port_of_discharge": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "incoterm": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "currency": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "subtotal": {
+          "fields": 50,
+          "accepted": 49,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "freight_charge": {
+          "fields": 50,
+          "accepted": 49,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "insurance": {
+          "fields": 50,
+          "accepted": 50,
+          "errors": 0,
+          "accepted_errors": 0
+        },
+        "total_amount": {
+          "fields": 50,
+          "accepted": 48,
+          "errors": 1,
+          "accepted_errors": 0
+        },
+        "gross_weight_kg": {
+          "fields": 50,
+          "accepted": 44,
+          "errors": 3,
+          "accepted_errors": 1
+        }
+      }
+    }
+  ]
+}

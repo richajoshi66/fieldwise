@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { ReviewConflict, useDocument, useDocuments, useReview } from "../../api/hooks";
+import { isInFlight, ReviewConflict, useDocument, useDocuments, useReview } from "../../api/hooks";
 import type { DocumentDetail, Field } from "../../api/schemas";
 import { useUi } from "../../app/ui";
 import { Failure, Loading } from "../../components/States";
@@ -9,6 +9,7 @@ import { count, percent, sentence, shown } from "../../lib/format";
 import { clamp, firstFocus, isTyping, nextOpen } from "../../lib/review";
 import { FieldRow, type Conflict } from "./FieldRow";
 import { PageViewer } from "./PageViewer";
+import { ReadingState } from "./ReadingState";
 
 function without<T>(record: Record<string, T>, key: string): Record<string, T> {
   return Object.fromEntries(Object.entries(record).filter(([k]) => k !== key));
@@ -274,6 +275,9 @@ export function WorkbenchPage() {
     );
 
   const detail = document.data;
+  if (isInFlight(detail.status) || detail.status === "failed") {
+    return <ReadingState document={detail} />;
+  }
   const open = detail.fields.filter((f) => f.status === "needs_review").length;
 
   return (

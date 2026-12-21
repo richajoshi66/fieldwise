@@ -1,0 +1,5116 @@
+{
+  "dataset": {
+    "name": "fieldwise-freight-synth",
+    "version": 1,
+    "split": "test",
+    "documents": 50
+  },
+  "model": {
+    "logical": "extract.fast.sample",
+    "configured": "gemini-3.5-flash-lite",
+    "reported_versions": [
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "prompt_version": "freight_invoice_v1",
+  "commit": "c2be384",
+  "date": "2026-12-21",
+  "aggregate": {
+    "documents_all_fields_right": 0.7,
+    "field_accuracy": 0.943076923076923,
+    "invented_values": 0,
+    "item_amount_f1": 0.990990990990991,
+    "failed_documents": 0,
+    "latency_ms_p50": 2648.8999999999996,
+    "latency_ms_p95": 6846.6,
+    "mean_input_tokens": 1284.0,
+    "mean_output_tokens": 465.52
+  },
+  "by_noise": {
+    "light": {
+      "documents": 14,
+      "field_accuracy": 1.0,
+      "documents_all_fields_right": 1.0
+    },
+    "medium": {
+      "documents": 20,
+      "field_accuracy": 1.0,
+      "documents_all_fields_right": 1.0
+    },
+    "heavy": {
+      "documents": 16,
+      "field_accuracy": 0.8221153846153846,
+      "documents_all_fields_right": 0.0625
+    }
+  },
+  "fields": {
+    "invoice_number": {
+      "kind": "id",
+      "printed_on": 50,
+      "accuracy": 0.88,
+      "correct": 44,
+      "wrong": 6,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "invoice_date": {
+      "kind": "date",
+      "printed_on": 50,
+      "accuracy": 0.92,
+      "correct": 46,
+      "wrong": 4,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "bill_of_lading_number": {
+      "kind": "id",
+      "printed_on": 50,
+      "accuracy": 0.84,
+      "correct": 42,
+      "wrong": 8,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "container_number": {
+      "kind": "id",
+      "printed_on": 50,
+      "accuracy": 0.84,
+      "correct": 42,
+      "wrong": 8,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "port_of_loading": {
+      "kind": "text",
+      "printed_on": 50,
+      "accuracy": 0.94,
+      "correct": 47,
+      "wrong": 3,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "port_of_discharge": {
+      "kind": "text",
+      "printed_on": 50,
+      "accuracy": 1.0,
+      "correct": 50,
+      "wrong": 0,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "incoterm": {
+      "kind": "incoterm",
+      "printed_on": 50,
+      "accuracy": 1.0,
+      "correct": 50,
+      "wrong": 0,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "currency": {
+      "kind": "code",
+      "printed_on": 50,
+      "accuracy": 1.0,
+      "correct": 50,
+      "wrong": 0,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "subtotal": {
+      "kind": "amount",
+      "printed_on": 50,
+      "accuracy": 0.98,
+      "correct": 49,
+      "wrong": 1,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "freight_charge": {
+      "kind": "amount",
+      "printed_on": 31,
+      "accuracy": 0.96,
+      "correct": 29,
+      "wrong": 2,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 19
+    },
+    "insurance": {
+      "kind": "amount",
+      "printed_on": 12,
+      "accuracy": 1.0,
+      "correct": 12,
+      "wrong": 0,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 38
+    },
+    "total_amount": {
+      "kind": "amount",
+      "printed_on": 50,
+      "accuracy": 0.96,
+      "correct": 48,
+      "wrong": 2,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    },
+    "gross_weight_kg": {
+      "kind": "amount",
+      "printed_on": 50,
+      "accuracy": 0.94,
+      "correct": 47,
+      "wrong": 3,
+      "missed": 0,
+      "invented": 0,
+      "correctly_absent": 0
+    }
+  },
+  "documents": [
+    {
+      "id": "freight-test-000",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CI-202608279"
+          ],
+          "predicted": "CI-202008279"
+        },
+        "invoice_date": {
+          "outcome": "wrong",
+          "truth": [
+            "2026-06-18"
+          ],
+          "predicted": "18.08.2020"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "MQZP76463280"
+          ],
+          "predicted": "MOZP76463280"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "SVNU8840812"
+          ],
+          "predicted": "SVNU08840812"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Savannah",
+            "Savannah, United States"
+          ],
+          "predicted": "Savannah, United States"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Nhava Sheva",
+            "Nhava Sheva, India"
+          ],
+          "predicted": "Nhava Sheva, India"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Savannah"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "59,717.50"
+          ],
+          "predicted": "59,717.50"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "59,717.50"
+          ],
+          "predicted": "59,717.50"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "4245"
+          ],
+          "predicted": "4,245 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-001",
+      "layout": "classic",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202645926"
+          ],
+          "predicted": "EX202645926"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-09-05"
+          ],
+          "predicted": "05-Sep-2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "JMBP93052882"
+          ],
+          "predicted": "JMBP93052882"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "ADWU1990026"
+          ],
+          "predicted": "ADWU1990026"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Shanghai",
+            "Shanghai, China"
+          ],
+          "predicted": "Shanghai, China"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp, Belgium"
+          ],
+          "predicted": "Antwerp, Belgium"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIF"
+          ],
+          "predicted": "CIF Antwerp"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "26,432.00"
+          ],
+          "predicted": "26,432.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,797.38"
+          ],
+          "predicted": "1,797.38"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "124.21"
+          ],
+          "predicted": "124.21"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "28,353.59"
+          ],
+          "predicted": "28,353.59"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1283"
+          ],
+          "predicted": "1,283 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-002",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202692824"
+          ],
+          "predicted": "EX202692824"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-03-26"
+          ],
+          "predicted": "March 26, 2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "OLGE17353153"
+          ],
+          "predicted": "OLGE17353153"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "YMFU9778001"
+          ],
+          "predicted": "YMFU 977800 1"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Ningbo",
+            "Ningbo (CNNGB)"
+          ],
+          "predicted": "Ningbo (CNNGB)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Singapore",
+            "Singapore (SGSIN)"
+          ],
+          "predicted": "Singapore (SGSIN)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Ningbo"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "33,481.90"
+          ],
+          "predicted": "33,481.90"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "33,481.90"
+          ],
+          "predicted": "33,481.90"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2368"
+          ],
+          "predicted": "2,368 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-003",
+      "layout": "classic",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "wrong",
+          "truth": [
+            "INV-202655856"
+          ],
+          "predicted": "INV-202605856"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-02-15"
+          ],
+          "predicted": "2026-02-15"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "FECW36174241"
+          ],
+          "predicted": "FECW38174241"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "OXVU0866536"
+          ],
+          "predicted": "OXVU0806536"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Piraeus",
+            "Piraeus, Greece"
+          ],
+          "predicted": "Piraeus, Greece"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Rotterdam",
+            "Rotterdam, Netherlands"
+          ],
+          "predicted": "Rotterdam, Netherlands"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Piraeus"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "20,727.00"
+          ],
+          "predicted": "20,727.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "20,727.00"
+          ],
+          "predicted": "20,727.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1485"
+          ],
+          "predicted": "1,485 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-004",
+      "layout": "compact",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202639741"
+          ],
+          "predicted": "202639741"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-07-04"
+          ],
+          "predicted": "2026-07-04"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "YXHX45343617"
+          ],
+          "predicted": "YXHX45343617"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "FOLU8398814"
+          ],
+          "predicted": "FOLU8398814"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Santos",
+            "Santos, Brazil"
+          ],
+          "predicted": "Santos, Brazil"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Melbourne",
+            "Melbourne, Australia"
+          ],
+          "predicted": "Melbourne, Australia"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Santos"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "35,250.00"
+          ],
+          "predicted": "35,250.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "35,250.00"
+          ],
+          "predicted": "35,250.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2210"
+          ],
+          "predicted": "2,210 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-005",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202577959"
+          ],
+          "predicted": "CI-202577959"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-08-18"
+          ],
+          "predicted": "18-Aug-2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CENV17884332"
+          ],
+          "predicted": "CENV17864332"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "WNGU6292200"
+          ],
+          "predicted": "WNGU6292200"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Los Angeles",
+            "Los Angeles (USLAX)"
+          ],
+          "predicted": "Los Angeles (USLAX)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Jebel Ali",
+            "Jebel Ali (AEJEA)"
+          ],
+          "predicted": "Jebel Ali (AEJEA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Jebel Ali"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "7,663.00"
+          ],
+          "predicted": "7,663.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "613.04"
+          ],
+          "predicted": "613.04"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "8,276.04"
+          ],
+          "predicted": "8,276.04"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1611"
+          ],
+          "predicted": "1,611kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-006",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202516134"
+          ],
+          "predicted": "EX202516134"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-08-28"
+          ],
+          "predicted": "28.08.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "RSFB98619904"
+          ],
+          "predicted": "RSFB98619904"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "PGTU6532969"
+          ],
+          "predicted": "PGTU6532969"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Singapore",
+            "Singapore, Singapore"
+          ],
+          "predicted": "Singapore, Singapore"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Hamburg",
+            "Hamburg, Germany"
+          ],
+          "predicted": "Hamburg, Germany"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIF"
+          ],
+          "predicted": "CIF Hamburg"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "17,578.60"
+          ],
+          "predicted": "17,578.60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,125.03"
+          ],
+          "predicted": "1,125.03"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "82.30"
+          ],
+          "predicted": "82.30"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "18,785.93"
+          ],
+          "predicted": "18,785.93"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2424"
+          ],
+          "predicted": "2,424"
+        }
+      }
+    },
+    {
+      "id": "freight-test-007",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202598958"
+          ],
+          "predicted": "CI-202598958"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-09-15"
+          ],
+          "predicted": "2025-09-15"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "KELU13640030"
+          ],
+          "predicted": "KELU13640030"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "SJJU5623297"
+          ],
+          "predicted": "SJJU5623297"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Port Klang",
+            "Port Klang (MYPKG)"
+          ],
+          "predicted": "Port Klang (MYPKG)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Nhava Sheva",
+            "Nhava Sheva (INNSA)"
+          ],
+          "predicted": "Nhava Sheva (INNSA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CFR"
+          ],
+          "predicted": "CFR Nhava Sheva"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "40,967.40"
+          ],
+          "predicted": "40,967.40"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "3,154.49"
+          ],
+          "predicted": "3,154.49"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "44,121.89"
+          ],
+          "predicted": "44,121.89"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2873"
+          ],
+          "predicted": "2,873 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-008",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202512513"
+          ],
+          "predicted": "INV-202512513"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-03-14"
+          ],
+          "predicted": "March 14, 2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "BXJF59139328"
+          ],
+          "predicted": "BXJF59139328"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "WJQU8985647"
+          ],
+          "predicted": "WJQU8985647"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia (ESVLC)"
+          ],
+          "predicted": "Valencia (ESVLC)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama (JPYOK)"
+          ],
+          "predicted": "Yokohama (JPYOK)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP Yokohama"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "2,446.00"
+          ],
+          "predicted": "2,446.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "188.34"
+          ],
+          "predicted": "188.34"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "11.59"
+          ],
+          "predicted": "11.59"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "2,645.93"
+          ],
+          "predicted": "2,645.93"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1664"
+          ],
+          "predicted": "1,664 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-009",
+      "layout": "compact",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202628919"
+          ],
+          "predicted": "INV-202628919"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-01-03"
+          ],
+          "predicted": "03.01.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "MRUN23489366"
+          ],
+          "predicted": "MRUN23489366"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "PMKU8257179"
+          ],
+          "predicted": "PMKU8257179"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai, India"
+          ],
+          "predicted": "Chennai, India"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Piraeus",
+            "Piraeus, Greece"
+          ],
+          "predicted": "Piraeus, Greece"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CFR"
+          ],
+          "predicted": "CFR Piraeus"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "18,346.40"
+          ],
+          "predicted": "18,346.40"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,155.82"
+          ],
+          "predicted": "1,155.82"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "19,502.22"
+          ],
+          "predicted": "19,502.22"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2956"
+          ],
+          "predicted": "2,956 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-010",
+      "layout": "classic",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202682811"
+          ],
+          "predicted": "INV-202682811"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-10-23"
+          ],
+          "predicted": "23.10.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "QLID30714597"
+          ],
+          "predicted": "QLID30714597"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "SUYU2851168"
+          ],
+          "predicted": "SUYU2851168"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Los Angeles",
+            "Los Angeles, United States"
+          ],
+          "predicted": "Los Angeles, United States"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Jebel Ali",
+            "Jebel Ali, United Arab Emirates"
+          ],
+          "predicted": "Jebel Ali, United Arab Emirates"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP Jebel Ali"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "15,235.00"
+          ],
+          "predicted": "15,235.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "487.52"
+          ],
+          "predicted": "487.52"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "69.18"
+          ],
+          "predicted": "69.18"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "15,791.70"
+          ],
+          "predicted": "15,791.70"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "3365"
+          ],
+          "predicted": "3,365 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-011",
+      "layout": "classic",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202609762"
+          ],
+          "predicted": "CI-202609762"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-05-04"
+          ],
+          "predicted": "4 May 2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "QFKL67714573"
+          ],
+          "predicted": "QFKL67714573"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "ZCDU4421000"
+          ],
+          "predicted": "ZCDU4421000"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia, Spain"
+          ],
+          "predicted": "Valencia, Spain"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Los Angeles",
+            "Los Angeles, United States"
+          ],
+          "predicted": "Los Angeles, United States"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP Los Angeles"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "32,340.90"
+          ],
+          "predicted": "32.340,90"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "937.89"
+          ],
+          "predicted": "937,89"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "146.43"
+          ],
+          "predicted": "146,43"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "33,425.22"
+          ],
+          "predicted": "33.425,22"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1825"
+          ],
+          "predicted": "1.825 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-012",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202649501"
+          ],
+          "predicted": "CI-202649501"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-02-14"
+          ],
+          "predicted": "2026-02-14"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "EUXX86735034"
+          ],
+          "predicted": "EUXX86735034"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "TJKU2950808"
+          ],
+          "predicted": "TJKU 295080 8"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama, Japan"
+          ],
+          "predicted": "Yokohama, Japan"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Ningbo",
+            "Ningbo, China"
+          ],
+          "predicted": "Ningbo, China"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Ningbo"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "35,944.00"
+          ],
+          "predicted": "35,944.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,545.59"
+          ],
+          "predicted": "1,545.59"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "37,489.59"
+          ],
+          "predicted": "37,489.59"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "4569"
+          ],
+          "predicted": "4,569 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-013",
+      "layout": "classic",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202668474"
+          ],
+          "predicted": "EX202668474"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-08-09"
+          ],
+          "predicted": "09-Aug-2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "NCFE56352218"
+          ],
+          "predicted": "NCFE56352218"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "XUBU8927100"
+          ],
+          "predicted": "XUBU8927100"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Shanghai",
+            "Shanghai (CNSHA)"
+          ],
+          "predicted": "Shanghai (CNSHA)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Melbourne",
+            "Melbourne (AUMEL)"
+          ],
+          "predicted": "Melbourne (AUMEL)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "DAP"
+          ],
+          "predicted": "DAP Melbourne"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "23,344.80"
+          ],
+          "predicted": "23,344.80"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "910.45"
+          ],
+          "predicted": "910.45"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "24,255.25"
+          ],
+          "predicted": "24,255.25"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "936"
+          ],
+          "predicted": "936 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-014",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CI-202695228"
+          ],
+          "predicted": "CI-202605229"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-03-05"
+          ],
+          "predicted": "2026-03-05"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "OUZX37837278"
+          ],
+          "predicted": "OUZX37837278"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "OYLU2363770"
+          ],
+          "predicted": "OYLU2363770"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Busan",
+            "Busan, South Korea"
+          ],
+          "predicted": "Busan, South Korea"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Piraeus",
+            "Piraeus, Greece"
+          ],
+          "predicted": "Piraeus, Greece"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Busan"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "88,436.00"
+          ],
+          "predicted": "88,436.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "88,436.00"
+          ],
+          "predicted": "88,436.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "wrong",
+          "truth": [
+            "3409"
+          ],
+          "predicted": "3,400"
+        }
+      }
+    },
+    {
+      "id": "freight-test-015",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202545609"
+          ],
+          "predicted": "202545609"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-08-06"
+          ],
+          "predicted": "06.08.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "CBYN81517085"
+          ],
+          "predicted": "CBYN81517085"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "LILU0889055"
+          ],
+          "predicted": "LILU 088905 5"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia, Spain"
+          ],
+          "predicted": "Valencia, Spain"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Singapore",
+            "Singapore, Singapore"
+          ],
+          "predicted": "Singapore, Singapore"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Valencia"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "33,170.00"
+          ],
+          "predicted": "33.170,00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "33,170.00"
+          ],
+          "predicted": "33.170,00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1174"
+          ],
+          "predicted": "1.174 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-016",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202604446"
+          ],
+          "predicted": "CI-202604446"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-09-08"
+          ],
+          "predicted": "08-Sep-2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "MSIP14437901"
+          ],
+          "predicted": "MSIP14437901"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "PGWU5982816"
+          ],
+          "predicted": "PGWU 598281 6"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama, Japan"
+          ],
+          "predicted": "Yokohama, Japan"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai, India"
+          ],
+          "predicted": "Chennai, India"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIF"
+          ],
+          "predicted": "CIF Chennai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "JPY"
+          ],
+          "predicted": "JPY"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "5,812,920"
+          ],
+          "predicted": "5,812,920"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "377,840"
+          ],
+          "predicted": "377,840"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "27,239"
+          ],
+          "predicted": "27,239"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "6,217,999"
+          ],
+          "predicted": "6,217,999"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2096"
+          ],
+          "predicted": "2,096 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-017",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202680114"
+          ],
+          "predicted": "EX202680114"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-06-23"
+          ],
+          "predicted": "23.06.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "ZAUF13229933"
+          ],
+          "predicted": "ZAUF13229933"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "INKU4214574"
+          ],
+          "predicted": "INKU4214574"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Santos",
+            "Santos (BRSSZ)"
+          ],
+          "predicted": "Santos (BRSSZ)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Savannah",
+            "Savannah (USSAV)"
+          ],
+          "predicted": "Savannah (USSAV)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "EXW"
+          ],
+          "predicted": "EXW"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "114,801.00"
+          ],
+          "predicted": "114,801.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "114,801.00"
+          ],
+          "predicted": "114,801.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2244"
+          ],
+          "predicted": "2,244 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-018",
+      "layout": "classic",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202621169"
+          ],
+          "predicted": "202621169"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-04-07"
+          ],
+          "predicted": "07.04.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "WFHN60799509"
+          ],
+          "predicted": "WFHN60799509"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "RGAU1287859"
+          ],
+          "predicted": "RGAU1287859"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Sydney",
+            "Sydney (AUSYD)"
+          ],
+          "predicted": "Sydney (AUSYD)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Piraeus",
+            "Piraeus (GRPIR)"
+          ],
+          "predicted": "Piraeus (GRPIR)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Sydney"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "45,163.00"
+          ],
+          "predicted": "45,163.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "45,163.00"
+          ],
+          "predicted": "45,163.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1100"
+          ],
+          "predicted": "1,100 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-019",
+      "layout": "classic",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202567708"
+          ],
+          "predicted": "EX202567708"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-08-03"
+          ],
+          "predicted": "03.08.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "WTSL93400904"
+          ],
+          "predicted": "WTSL93400904"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "QNNU9405350"
+          ],
+          "predicted": "ONNU9405350"
+        },
+        "port_of_loading": {
+          "outcome": "wrong",
+          "truth": [
+            "Melbourne",
+            "Melbourne (AUMEL)"
+          ],
+          "predicted": "Melboume (AUMEL)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama (JPYOK)"
+          ],
+          "predicted": "Yokohama (JPYOK)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Yokohama"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "AUD"
+          ],
+          "predicted": "AUD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "35,882.10"
+          ],
+          "predicted": "35,882.10"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "861.17"
+          ],
+          "predicted": "861.17"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "36,743.27"
+          ],
+          "predicted": "36,743.27"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "3488"
+          ],
+          "predicted": "3,488 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-020",
+      "layout": "classic",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202512055"
+          ],
+          "predicted": "INV-202512055"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-08-19"
+          ],
+          "predicted": "19.08.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "ZRBN14200997"
+          ],
+          "predicted": "ZRBN14200997"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "TZZU4363213"
+          ],
+          "predicted": "TZZU4363213"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Felixstowe",
+            "Felixstowe, United Kingdom"
+          ],
+          "predicted": "Felixstowe, United Kingdom"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp, Belgium"
+          ],
+          "predicted": "Antwerp, Belgium"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP Antwerp"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "7,271.60"
+          ],
+          "predicted": "7,271.60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "247.23"
+          ],
+          "predicted": "247.23"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "33.08"
+          ],
+          "predicted": "33.08"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "7,551.91"
+          ],
+          "predicted": "7,551.91"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2728"
+          ],
+          "predicted": "2,728 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-021",
+      "layout": "classic",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202580082"
+          ],
+          "predicted": "EX202580082"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-04-19"
+          ],
+          "predicted": "2025-04-19"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "APNV33729217"
+          ],
+          "predicted": "APNV33729217"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "GXQU5324800"
+          ],
+          "predicted": "GXQU5324800"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Savannah",
+            "Savannah, United States"
+          ],
+          "predicted": "Savannah, United States"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Melbourne",
+            "Melbourne, Australia"
+          ],
+          "predicted": "Melbourne, Australia"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "EXW"
+          ],
+          "predicted": "EXW Savannah"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "8,079.00"
+          ],
+          "predicted": "8,079.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "8,079.00"
+          ],
+          "predicted": "8,079.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1666"
+          ],
+          "predicted": "1,666 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-022",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202645332"
+          ],
+          "predicted": "EX202645332"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-10-21"
+          ],
+          "predicted": "21.10.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "AVQZ61610902"
+          ],
+          "predicted": "AVQZ81610902"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "AGCU4790222"
+          ],
+          "predicted": "AQCU4790222"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama, Japan"
+          ],
+          "predicted": "Yokohama, Japan"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai, India"
+          ],
+          "predicted": "Chennai, India"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Chennai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "JPY"
+          ],
+          "predicted": "JPY"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "16,283,190"
+          ],
+          "predicted": "16,283,190"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "374,513"
+          ],
+          "predicted": "374,513"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "16,657,703"
+          ],
+          "predicted": "16,657,703"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "3524"
+          ],
+          "predicted": "3,524kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-023",
+      "layout": "classic",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202676421"
+          ],
+          "predicted": "EX202676421"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-10-19"
+          ],
+          "predicted": "2026-10-19"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "MZSM45781037"
+          ],
+          "predicted": "MZSM45781037"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "KDXU9509276"
+          ],
+          "predicted": "KDXU9509278"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Durban",
+            "Durban (ZADUR)"
+          ],
+          "predicted": "Durban (ZADUR)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Genoa",
+            "Genoa (ITGOA)"
+          ],
+          "predicted": "Genoa (ITGOA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Durban"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "175,422.50"
+          ],
+          "predicted": "175,422.50"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "175,422.50"
+          ],
+          "predicted": "175,422.50"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "7846"
+          ],
+          "predicted": "7,846 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-024",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CI-202696841"
+          ],
+          "predicted": "CI-202069641"
+        },
+        "invoice_date": {
+          "outcome": "wrong",
+          "truth": [
+            "2026-08-16"
+          ],
+          "predicted": "16-Aug-2020"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "TEWV78700237"
+          ],
+          "predicted": "TEWV78700237"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "PUOU1410571"
+          ],
+          "predicted": "PUOU1410671"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia, Spain"
+          ],
+          "predicted": "Valencia, Spain"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Rotterdam",
+            "Rotterdam, Netherlands"
+          ],
+          "predicted": "Rotterdam, Netherlands"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIF"
+          ],
+          "predicted": "CIF Rotterdam"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "57,649.00"
+          ],
+          "predicted": "57,649.00"
+        },
+        "freight_charge": {
+          "outcome": "wrong",
+          "truth": [
+            "1,729.47"
+          ],
+          "predicted": "1,728.47"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "261.27"
+          ],
+          "predicted": "261.27"
+        },
+        "total_amount": {
+          "outcome": "wrong",
+          "truth": [
+            "59,639.74"
+          ],
+          "predicted": "59,638.74"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5342"
+          ],
+          "predicted": "5,342 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-025",
+      "layout": "classic",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202631050"
+          ],
+          "predicted": "202631050"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-04-29"
+          ],
+          "predicted": "29-Apr-2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "BTNC43584363"
+          ],
+          "predicted": "BTNC43584363"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "AORU9152924"
+          ],
+          "predicted": "AORU9152924"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama (JPYOK)"
+          ],
+          "predicted": "Yokohama (JPYOK)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp (BEANR)"
+          ],
+          "predicted": "Antwerp (BEANR)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Antwerp"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "JPY"
+          ],
+          "predicted": "JPY"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "1,211,800"
+          ],
+          "predicted": "1,211,800"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "82,402"
+          ],
+          "predicted": "82,402"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "1,294,202"
+          ],
+          "predicted": "1,294,202"
+        },
+        "gross_weight_kg": {
+          "outcome": "wrong",
+          "truth": [
+            "2259"
+          ],
+          "predicted": "2,250 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-026",
+      "layout": "classic",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202501871"
+          ],
+          "predicted": "CI-202501871"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-01-17"
+          ],
+          "predicted": "2025-01-17"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "ZCHQ47366758"
+          ],
+          "predicted": "ZCHQ47366758"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "LRYU5040516"
+          ],
+          "predicted": "LRYU5040516"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Savannah",
+            "Savannah (USSAV)"
+          ],
+          "predicted": "Savannah (USSAV)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Piraeus",
+            "Piraeus (GRPIR)"
+          ],
+          "predicted": "Piraeus (GRPIR)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Piraeus"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "27,984.00"
+          ],
+          "predicted": "27,984.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "2,238.72"
+          ],
+          "predicted": "2,238.72"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "30,222.72"
+          ],
+          "predicted": "30,222.72"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "4703"
+          ],
+          "predicted": "4,703 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-027",
+      "layout": "classic",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202569578"
+          ],
+          "predicted": "202569578"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-12-01"
+          ],
+          "predicted": "01.12.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "GFHN57155817"
+          ],
+          "predicted": "GFHN57155817"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "XTSU4109330"
+          ],
+          "predicted": "XTSU4109330"
+        },
+        "port_of_loading": {
+          "outcome": "wrong",
+          "truth": [
+            "Piraeus",
+            "Piraeus (GRPIR)"
+          ],
+          "predicted": "Piraeus (GR PIR)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Jebel Ali",
+            "Jebel Ali (AEJEA)"
+          ],
+          "predicted": "Jebel Ali (AEJEA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Piraeus"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "14,938.00"
+          ],
+          "predicted": "14.938,00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "14,938.00"
+          ],
+          "predicted": "14.938,00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "3391"
+          ],
+          "predicted": "3.391 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-028",
+      "layout": "banded",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202598421"
+          ],
+          "predicted": "202598421"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-03-19"
+          ],
+          "predicted": "2025-03-19"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "TIEB69855920"
+          ],
+          "predicted": "TIEB69855920"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "GWXU2330302"
+          ],
+          "predicted": "GWXU 233030 2"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai, India"
+          ],
+          "predicted": "Chennai, India"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia, Spain"
+          ],
+          "predicted": "Valencia, Spain"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Chennai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "70,109.00"
+          ],
+          "predicted": "70,109.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "70,109.00"
+          ],
+          "predicted": "70,109.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2121"
+          ],
+          "predicted": "2,121 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-029",
+      "layout": "banded",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202658647"
+          ],
+          "predicted": "CI-202658647"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-02-24"
+          ],
+          "predicted": "24.02.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "HWZT53022374"
+          ],
+          "predicted": "HWZT53022374"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "BJJU1007044"
+          ],
+          "predicted": "BJJU 100704 4"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Genoa",
+            "Genoa, Italy"
+          ],
+          "predicted": "Genoa, Italy"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Busan",
+            "Busan, South Korea"
+          ],
+          "predicted": "Busan, South Korea"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CFR"
+          ],
+          "predicted": "CFR Busan"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "163,817.50"
+          ],
+          "predicted": "163.817,50"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "9,009.96"
+          ],
+          "predicted": "9.009,96"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "172,827.46"
+          ],
+          "predicted": "172.827,46"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "4608"
+          ],
+          "predicted": "4.608 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-030",
+      "layout": "compact",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202512659"
+          ],
+          "predicted": "202512659"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-09-27"
+          ],
+          "predicted": "27-Sep-2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "XMIW35437866"
+          ],
+          "predicted": "XMIW35437866"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "GUVU0115606"
+          ],
+          "predicted": "GUVU0115606"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Santos",
+            "Santos (BRSSZ)"
+          ],
+          "predicted": "Santos (BRSSZ)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Nhava Sheva",
+            "Nhava Sheva (INNSA)"
+          ],
+          "predicted": "Nhava Sheva (INNSA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "61,816.60"
+          ],
+          "predicted": "61,816.60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,359.97"
+          ],
+          "predicted": "1,359.97"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "277.98"
+          ],
+          "predicted": "277.98"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "63,454.55"
+          ],
+          "predicted": "63,454.55"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2665"
+          ],
+          "predicted": "2,665 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-031",
+      "layout": "classic",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202692709"
+          ],
+          "predicted": "EX202692709"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-11-28"
+          ],
+          "predicted": "2026-11-28"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "NQGE95214724"
+          ],
+          "predicted": "NQGE95214724"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "JWGU2900775"
+          ],
+          "predicted": "JWGU2900775"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Shanghai",
+            "Shanghai, China"
+          ],
+          "predicted": "Shanghai, China"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp, Belgium"
+          ],
+          "predicted": "Antwerp, Belgium"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Shanghai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "36,738.00"
+          ],
+          "predicted": "36,738.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "36,738.00"
+          ],
+          "predicted": "36,738.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "4252"
+          ],
+          "predicted": "4,252 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-032",
+      "layout": "compact",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202587283"
+          ],
+          "predicted": "INV-202587283"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-03-23"
+          ],
+          "predicted": "23.03.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "EXYH32391390"
+          ],
+          "predicted": "EXYH32391390"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "BXEU6051565"
+          ],
+          "predicted": "BXEU6051565"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Rotterdam",
+            "Rotterdam, Netherlands"
+          ],
+          "predicted": "Rotterdam, Netherlands"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Durban",
+            "Durban, South Africa"
+          ],
+          "predicted": "Durban, South Africa"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Rotterdam"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "51,554.10"
+          ],
+          "predicted": "51,554.10"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "51,554.10"
+          ],
+          "predicted": "51,554.10"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5040"
+          ],
+          "predicted": "5,040 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-033",
+      "layout": "classic",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202695321"
+          ],
+          "predicted": "INV-202695321"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-10-20"
+          ],
+          "predicted": "20 October 2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "CNLK83240434"
+          ],
+          "predicted": "CNLK83240434"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "ISVU6506057"
+          ],
+          "predicted": "ISVU6506057"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Los Angeles",
+            "Los Angeles (USLAX)"
+          ],
+          "predicted": "Los Angeles (USLAX)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Singapore",
+            "Singapore (SGSIN)"
+          ],
+          "predicted": "Singapore (SGSIN)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP Singapore"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "23,621.60"
+          ],
+          "predicted": "23,621.60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,866.11"
+          ],
+          "predicted": "1,866.11"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "112.15"
+          ],
+          "predicted": "112.15"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "25,599.86"
+          ],
+          "predicted": "25,599.86"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "6182"
+          ],
+          "predicted": "6,182 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-034",
+      "layout": "banded",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202531098"
+          ],
+          "predicted": "CI-202531098"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-06-21"
+          ],
+          "predicted": "21.06.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "NXPZ79282474"
+          ],
+          "predicted": "NXPZ79282474"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "TQLU8211807"
+          ],
+          "predicted": "TQLU8211807"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Sydney",
+            "Sydney, Australia"
+          ],
+          "predicted": "Sydney, Australia"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Los Angeles",
+            "Los Angeles, United States"
+          ],
+          "predicted": "Los Angeles, United States"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Los Angeles"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "AUD"
+          ],
+          "predicted": "AUD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "10,013.00"
+          ],
+          "predicted": "10,013.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "200.26"
+          ],
+          "predicted": "200.26"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "10,213.26"
+          ],
+          "predicted": "10,213.26"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1212"
+          ],
+          "predicted": "1,212 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-035",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202617547"
+          ],
+          "predicted": "INV-202617547"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-03-14"
+          ],
+          "predicted": "14.03.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "QELE83660900"
+          ],
+          "predicted": "QELE83660900"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "FIJU1995985"
+          ],
+          "predicted": "FIJU1995985"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Sydney",
+            "Sydney (AUSYD)"
+          ],
+          "predicted": "Sydney (AUSYD)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Santos",
+            "Santos (BRSSZ)"
+          ],
+          "predicted": "Santos (BRSSZ)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIP"
+          ],
+          "predicted": "CIP Santos"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "AUD"
+          ],
+          "predicted": "AUD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "11,004.00"
+          ],
+          "predicted": "11,004,00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "220.08"
+          ],
+          "predicted": "220.08"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "49.39"
+          ],
+          "predicted": "49.39"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "11,273.47"
+          ],
+          "predicted": "11,273.47"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1258"
+          ],
+          "predicted": "1,258 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-036",
+      "layout": "banded",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202531964"
+          ],
+          "predicted": "202531964"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-08-21"
+          ],
+          "predicted": "2025-08-21"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "XGPK93773982"
+          ],
+          "predicted": "XGPK93773982"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "RRWU7477289"
+          ],
+          "predicted": "RRWU 7477289"
+        },
+        "port_of_loading": {
+          "outcome": "wrong",
+          "truth": [
+            "Chennai",
+            "Chennai (INMAA)"
+          ],
+          "predicted": "Chennai (NMAA)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Sydney",
+            "Sydney (AUSYD)"
+          ],
+          "predicted": "Sydney (AUSYD)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Sydney"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "48,153.80"
+          ],
+          "predicted": "48,153.80"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "2,166.92"
+          ],
+          "predicted": "2,166.92"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "50,320.72"
+          ],
+          "predicted": "50,320.72"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2215"
+          ],
+          "predicted": "2,215 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-037",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202666448"
+          ],
+          "predicted": "EX202666448"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-10-24"
+          ],
+          "predicted": "2026-10-24"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "BLVC58971561"
+          ],
+          "predicted": "BLVC58971561"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "BLFU1499942"
+          ],
+          "predicted": "BLFU1499942"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia (ESVLC)"
+          ],
+          "predicted": "Valencia (ESVLC)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Busan",
+            "Busan (KRPUS)"
+          ],
+          "predicted": "Busan (KRPUS)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Valencia"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "16,781.60"
+          ],
+          "predicted": "16,781.60"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "16,781.60"
+          ],
+          "predicted": "16,781.60"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "3755"
+          ],
+          "predicted": "3,755 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-038",
+      "layout": "banded",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202553482"
+          ],
+          "predicted": "202553482"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-06-16"
+          ],
+          "predicted": "June 16, 2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "SDSM76705743"
+          ],
+          "predicted": "SDSM76705743"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "KCUU9209077"
+          ],
+          "predicted": "KCUU 920907 7"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp, Belgium"
+          ],
+          "predicted": "Antwerp, Belgium"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Port Klang",
+            "Port Klang, Malaysia"
+          ],
+          "predicted": "Port Klang, Malaysia"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "DAP"
+          ],
+          "predicted": "DAP Port Klang"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "30,128.40"
+          ],
+          "predicted": "30.128,40"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,265.39"
+          ],
+          "predicted": "1.265,39"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "31,393.79"
+          ],
+          "predicted": "31.393,79"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2861"
+          ],
+          "predicted": "2.861 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-039",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202505890"
+          ],
+          "predicted": "INV-202505890"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-09-15"
+          ],
+          "predicted": "15.09.2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "FSXN76135166"
+          ],
+          "predicted": "FSXN76135166"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "NZQU7379593"
+          ],
+          "predicted": "NZQU 737959 3"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Singapore",
+            "Singapore, Singapore"
+          ],
+          "predicted": "Singapore, Singapore"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Valencia",
+            "Valencia, Spain"
+          ],
+          "predicted": "Valencia, Spain"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "EXW"
+          ],
+          "predicted": "EXW"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "32,289.00"
+          ],
+          "predicted": "32,289.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "32,289.00"
+          ],
+          "predicted": "32,289.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5614"
+          ],
+          "predicted": "5,614 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-040",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202568781"
+          ],
+          "predicted": "CI-202568781"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-04-03"
+          ],
+          "predicted": "03-Apr-2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "JLTW63074874"
+          ],
+          "predicted": "JLTW63074874"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "IEIU8170231"
+          ],
+          "predicted": "IEIU 817023 1"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp, Belgium"
+          ],
+          "predicted": "Antwerp, Belgium"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai, India"
+          ],
+          "predicted": "Chennai, India"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Antwerp"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "138,543.20"
+          ],
+          "predicted": "138.543,20"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "138,543.20"
+          ],
+          "predicted": "138.543,20"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5450"
+          ],
+          "predicted": "5.450 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-041",
+      "layout": "banded",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CI-202618113"
+          ],
+          "predicted": "CI-202018113"
+        },
+        "invoice_date": {
+          "outcome": "wrong",
+          "truth": [
+            "2026-06-27"
+          ],
+          "predicted": "27 June 2020"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CELU99074823"
+          ],
+          "predicted": "CELU09074823"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "LFAU0312672"
+          ],
+          "predicted": "LFAU0312672"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Ningbo",
+            "Ningbo (CNNGB)"
+          ],
+          "predicted": "Ningbo (CNNGB)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai (INMAA)"
+          ],
+          "predicted": "Chennai (INMAA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CIF"
+          ],
+          "predicted": "CIF Chennai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "wrong",
+          "truth": [
+            "86,604.60"
+          ],
+          "predicted": "85,604.60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "4,590.04"
+          ],
+          "predicted": "4,590.04"
+        },
+        "insurance": {
+          "outcome": "correct",
+          "truth": [
+            "401.26"
+          ],
+          "predicted": "401.26"
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "91,595.90"
+          ],
+          "predicted": "91,595.90"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5003"
+          ],
+          "predicted": "5,003 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-042",
+      "layout": "compact",
+      "noise": "light",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202674605"
+          ],
+          "predicted": "INV-202674605"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-05-10"
+          ],
+          "predicted": "May 10, 2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "MYJQ73467483"
+          ],
+          "predicted": "MYJQ73467483"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "PQHU2550273"
+          ],
+          "predicted": "PQHU2550273"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Shanghai",
+            "Shanghai (CNSHA)"
+          ],
+          "predicted": "Shanghai (CNSHA)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Durban",
+            "Durban (ZADUR)"
+          ],
+          "predicted": "Durban (ZADUR)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FOB"
+          ],
+          "predicted": "FOB Shanghai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "99,688.50"
+          ],
+          "predicted": "99,688.50"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "99,688.50"
+          ],
+          "predicted": "99,688.50"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "3986"
+          ],
+          "predicted": "3,986 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-043",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202612774"
+          ],
+          "predicted": "EX202612774"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-03-19"
+          ],
+          "predicted": "19 March 2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "GXJI49147124"
+          ],
+          "predicted": "GXJI49147124"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "FWFU5312823"
+          ],
+          "predicted": "FWFU5312823"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Antwerp",
+            "Antwerp (BEANR)"
+          ],
+          "predicted": "Antwerp (BEANR)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai (INMAA)"
+          ],
+          "predicted": "Chennai (INMAA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CFR"
+          ],
+          "predicted": "CFR Chennai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "2,509.50"
+          ],
+          "predicted": "2.509,50"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "138.02"
+          ],
+          "predicted": "138,02"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "2,647.52"
+          ],
+          "predicted": "2.647,52"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1125"
+          ],
+          "predicted": "1.125 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-044",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "wrong",
+          "truth": [
+            "202595427"
+          ],
+          "predicted": "202596427"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-03-23"
+          ],
+          "predicted": "23 March 2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "CTVE56834035"
+          ],
+          "predicted": "OTVE56434035"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "UTJU1008619"
+          ],
+          "predicted": "UTJU7008619"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Piraeus",
+            "Piraeus (GRPIR)"
+          ],
+          "predicted": "Piraeus (GRPIR)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Shanghai",
+            "Shanghai (CNSHA)"
+          ],
+          "predicted": "Shanghai (CNSHA)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Shanghai"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "36,937.00"
+          ],
+          "predicted": "36.937,00"
+        },
+        "freight_charge": {
+          "outcome": "wrong",
+          "truth": [
+            "849.55"
+          ],
+          "predicted": "849,56"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "wrong",
+          "truth": [
+            "37,786.55"
+          ],
+          "predicted": "37.786,56"
+        },
+        "gross_weight_kg": {
+          "outcome": "wrong",
+          "truth": [
+            "5009"
+          ],
+          "predicted": "5.000 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-045",
+      "layout": "banded",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "EX202619146"
+          ],
+          "predicted": "EX202619146"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-11-04"
+          ],
+          "predicted": "04-Nov-2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "IVDO31436061"
+          ],
+          "predicted": "IVDO31436061"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "AJRU8899220"
+          ],
+          "predicted": "AJRU 889922 0"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Port Klang",
+            "Port Klang (MYPKG)"
+          ],
+          "predicted": "Port Klang (MYPKG)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Santos",
+            "Santos (BRSSZ)"
+          ],
+          "predicted": "Santos (BRSSZ)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "DAP"
+          ],
+          "predicted": "DAP Santos"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "162,674.00"
+          ],
+          "predicted": "162,674.00"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "8,133.70"
+          ],
+          "predicted": "8,133.70"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "170,807.70"
+          ],
+          "predicted": "170,807.70"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5213"
+          ],
+          "predicted": "5,2 13 KG"
+        }
+      }
+    },
+    {
+      "id": "freight-test-046",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "INV-202613605"
+          ],
+          "predicted": "INV-202613605"
+        },
+        "invoice_date": {
+          "outcome": "wrong",
+          "truth": [
+            "2026-06-03"
+          ],
+          "predicted": "03.08.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "DQUX64864819"
+          ],
+          "predicted": "DOUX64864819"
+        },
+        "container_number": {
+          "outcome": "wrong",
+          "truth": [
+            "DEUU6537296"
+          ],
+          "predicted": "DEUU6537298"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Chennai",
+            "Chennai, India"
+          ],
+          "predicted": "Chennai, India"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama, Japan"
+          ],
+          "predicted": "Yokohama, Japan"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CFR"
+          ],
+          "predicted": "CFR Yokohama"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "3,921.20"
+          ],
+          "predicted": "3,921.20"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "282.33"
+          ],
+          "predicted": "282.33"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "4,203.53"
+          ],
+          "predicted": "4,203.53"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "2483"
+          ],
+          "predicted": "2,483 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-047",
+      "layout": "compact",
+      "noise": "heavy",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202677795"
+          ],
+          "predicted": "CI-202677795"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-04-11"
+          ],
+          "predicted": "April 11, 2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "wrong",
+          "truth": [
+            "ICTQ52795738"
+          ],
+          "predicted": "ICTO52795738"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "HOTU8710559"
+          ],
+          "predicted": "HOTU8710559"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Melbourne",
+            "Melbourne, Australia"
+          ],
+          "predicted": "Melbourne, Australia"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama, Japan"
+          ],
+          "predicted": "Yokohama, Japan"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "FCA"
+          ],
+          "predicted": "FCA Melbourne"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "AUD"
+          ],
+          "predicted": "AUD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "97,936.00"
+          ],
+          "predicted": "97,936.00"
+        },
+        "freight_charge": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "97,936.00"
+          ],
+          "predicted": "97,936.00"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "4279"
+          ],
+          "predicted": "4,279 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-048",
+      "layout": "compact",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "CI-202592518"
+          ],
+          "predicted": "CI-202592518"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2025-05-03"
+          ],
+          "predicted": "3 May 2025"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "SRPF75829867"
+          ],
+          "predicted": "SRPF75829867"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "TEFU0026341"
+          ],
+          "predicted": "TEFU0026341"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Durban",
+            "Durban, South Africa"
+          ],
+          "predicted": "Durban, South Africa"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Rotterdam",
+            "Rotterdam, Netherlands"
+          ],
+          "predicted": "Rotterdam, Netherlands"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "DAP"
+          ],
+          "predicted": "DAP Rotterdam"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "USD"
+          ],
+          "predicted": "USD"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "4,642.60"
+          ],
+          "predicted": "4,642.60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "111.42"
+          ],
+          "predicted": "111.42"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "4,754.02"
+          ],
+          "predicted": "4,754.02"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "1398"
+          ],
+          "predicted": "1,398 kg"
+        }
+      }
+    },
+    {
+      "id": "freight-test-049",
+      "layout": "classic",
+      "noise": "medium",
+      "error": null,
+      "fields": {
+        "invoice_number": {
+          "outcome": "correct",
+          "truth": [
+            "202629513"
+          ],
+          "predicted": "202629513"
+        },
+        "invoice_date": {
+          "outcome": "correct",
+          "truth": [
+            "2026-06-08"
+          ],
+          "predicted": "08.06.2026"
+        },
+        "bill_of_lading_number": {
+          "outcome": "correct",
+          "truth": [
+            "UPRD14247703"
+          ],
+          "predicted": "UPRD14247703"
+        },
+        "container_number": {
+          "outcome": "correct",
+          "truth": [
+            "JTCU7235866"
+          ],
+          "predicted": "JTCU7235866"
+        },
+        "port_of_loading": {
+          "outcome": "correct",
+          "truth": [
+            "Rotterdam",
+            "Rotterdam (NLRTM)"
+          ],
+          "predicted": "Rotterdam (NLRTM)"
+        },
+        "port_of_discharge": {
+          "outcome": "correct",
+          "truth": [
+            "Yokohama",
+            "Yokohama (JPYOK)"
+          ],
+          "predicted": "Yokohama (JPYOK)"
+        },
+        "incoterm": {
+          "outcome": "correct",
+          "truth": [
+            "CPT"
+          ],
+          "predicted": "CPT Yokohama"
+        },
+        "currency": {
+          "outcome": "correct",
+          "truth": [
+            "EUR"
+          ],
+          "predicted": "EUR"
+        },
+        "subtotal": {
+          "outcome": "correct",
+          "truth": [
+            "48,430.60"
+          ],
+          "predicted": "48.430,60"
+        },
+        "freight_charge": {
+          "outcome": "correct",
+          "truth": [
+            "1,065.47"
+          ],
+          "predicted": "1.065,47"
+        },
+        "insurance": {
+          "outcome": "correctly_absent",
+          "truth": [],
+          "predicted": null
+        },
+        "total_amount": {
+          "outcome": "correct",
+          "truth": [
+            "49,496.07"
+          ],
+          "predicted": "49.496,07"
+        },
+        "gross_weight_kg": {
+          "outcome": "correct",
+          "truth": [
+            "5400"
+          ],
+          "predicted": "5.400 kg"
+        }
+      }
+    }
+  ]
+}

@@ -5,6 +5,8 @@ interface Ui {
   setPaletteOpen: (open: boolean) => void;
   helpOpen: boolean;
   setHelpOpen: (open: boolean) => void;
+  uploadOpen: boolean;
+  setUploadOpen: (open: boolean) => void;
   revealKey: boolean;
   toggleRevealKey: () => void;
   /** Read a short message to screen-reader users. */
@@ -16,6 +18,7 @@ const UiContext = createContext<Ui | null>(null);
 export function UiProvider({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
   const [revealKey, setRevealKey] = useState(false);
   const [message, setMessage] = useState("");
   const flip = useRef(false);
@@ -35,11 +38,13 @@ export function UiProvider({ children }: { children: ReactNode }) {
       setPaletteOpen,
       helpOpen,
       setHelpOpen,
+      uploadOpen,
+      setUploadOpen,
       revealKey,
       toggleRevealKey,
       announce,
     }),
-    [paletteOpen, helpOpen, revealKey, toggleRevealKey, announce],
+    [paletteOpen, helpOpen, uploadOpen, revealKey, toggleRevealKey, announce],
   );
   return (
     <UiContext value={value}>

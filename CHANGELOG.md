@@ -6,6 +6,16 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
+- Uploads (`POST /v1/documents`): size and type checks, a decompression-bomb guard, pages re-encoded like the evaluation images, duplicate files answered with the first document.
+- Processing jobs in PostgreSQL (`fieldwise.jobs`): claimed with `FOR UPDATE SKIP LOCKED` and a lease, exponential backoff that respects the provider's retry hint, five attempts, permanent failures recognised. The worker runs OCR, two readings, assessment and the committed confidence model. Run it with `python -m fieldwise.jobs` or inside the API.
+- Webhooks: subscriptions (`/v1/webhooks`), an outbox written in the same transaction as the change, HMAC-SHA256 signatures with a timestamp, retries with backoff, delivery history, and URL checks against server-side request forgery.
+- An optional admin token for uploads and webhooks.
+- `GET /v1/document-types` and `GET /v1/leaderboard`.
+- Model comparison (`evals/leaderboard.py`): field accuracy with Wilson intervals, cost per 1,000 pages from published prices with source and date, and `not_run` rows with the command that records them. Cascade analysis (`evals/cascade.py`), tested on synthetic pages.
+- Freight test split recorded with both readings; freight confidence model and operating curve fitted; 50 freight test invoices in the demo seed.
+- Workbench: an upload dialog (drop zone, type choice, checks before sending), a "reading the page" view that polls until the fields arrive, a failure view that says why, queue rows for pages being read, and a Models page with accuracy intervals, costs and the runs still to record.
+- Container images for the API and worker and for the workbench (nginx), `docker-compose.yml`, a deployment guide, and a CI job that builds the images and starts the stack.
+
 - Review workbench (`apps/web`): React 19, TanStack Query and zod-validated responses. Queue with per-document automation bars; document view with the page, the selected field spotlit and zoomed, confidence against the threshold, the evidence behind each score, checks and line items; keyboard review with conflict handling; an accuracy-target slider with a live preview of the work it automates and the validation and test risk-coverage curves; a command palette and a shortcuts sheet. Light and dark, reduced motion respected, usable at 400 px. Playwright journeys and axe WCAG 2.2 AA checks run in CI.
 - PostgreSQL storage (SQLAlchemy 2, Alembic) for documents, fields, reviews and policies, with a local cluster script and a seed script that replays the CORD test run.
 - Review API: documents and their page images, the review queue, confirm or correct with optimistic concurrency (`If-Match`, `412`, `428`), accuracy-target policies with their operating curves, and automation metrics checked against the answer key.
@@ -27,6 +37,10 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 - Pull-request workflow: lint, format, strict types, architecture rules, tests with a 90% branch-coverage floor, dependency audit, secret scan.
 
 ### Changed
+
+- Evaluation OCR and the service share one engine module (`fieldwise.pipeline.ocr`).
+- The demo seeder and the service take confidence-model names from one catalogue (`fieldwise.pipeline.document_types`).
+- Documents with no fields yet appear in the queue.
 
 - The evaluations and the service compute field evidence with the same code (`pipeline/assess.py`).
 - Confidence models store named weights, so a model can carry per-field offsets; the CORD models were refitted.

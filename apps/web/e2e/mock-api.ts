@@ -17,8 +17,11 @@ interface Field {
 
 interface Detail {
   id: string;
+  reference: string;
   status: string;
   fields: Field[];
+  fields_total?: number;
+  job?: unknown;
 }
 
 interface Policy {
@@ -32,6 +35,39 @@ export interface MockApi {
   requests: { method: string; path: string; body: unknown; ifMatch: string | null }[];
   /** Change a field behind the reviewer's back, as a second reviewer would. */
   otherReviewer: (documentId: string, field: string, value: string) => void;
+  /** The id the next upload gets. */
+  uploadId: string;
+  /** Let the worker finish reading an uploaded document (as SECOND's fields). */
+  finishReading: (documentId: string) => void;
+  /** Make the worker give up on an uploaded document. */
+  failReading: (documentId: string, kind: string) => void;
+}
+
+/** A document as the API shows it while the worker reads it. */
+function inFlight(id: string, reference: string): Detail {
+  return {
+    ...structuredClone(SECOND),
+    id,
+    reference,
+    source: "upload",
+    status: "processing",
+    fields: [],
+    fields_total: 0,
+    auto_accepted: 0,
+    needs_review: 0,
+    confirmed: 0,
+    corrected: 0,
+    lowest_confidence: 0,
+    items: [],
+    checks: [],
+    job: {
+      status: "running",
+      attempts: 1,
+      max_attempts: 5,
+      next_attempt_at: null,
+      last_error: null,
+    },
+  } as Detail;
 }
 
 export const FIRST = fixture("document.json") as Detail;
@@ -50,6 +86,37 @@ export async function mockApi(page: Page): Promise<MockApi> {
       const field = documents[documentId]?.fields.find((f) => f.name === name);
       if (!field) throw new Error(`no field ${name}`);
       Object.assign(field, { value, status: "corrected", version: field.version + 1 });
+    },
+    uploadId: "0e4c3a52-5f0b-4c55-9d1e-3f1a9f6b2c11",
+    finishReading(documentId) {
+      const current = documents[documentId];
+      if (!current) throw new Error(`no document ${documentId}`);
+      documents[documentId] = {
+        ...structuredClone(SECOND),
+        id: documentId,
+        reference: current.reference,
+        job: {
+          status: "succeeded",
+          attempts: 1,
+          max_attempts: 5,
+          next_attempt_at: null,
+          last_error: null,
+        },
+      };
+    },
+    failReading(documentId, kind) {
+      const current = documents[documentId];
+      if (!current) throw new Error(`no document ${documentId}`);
+      Object.assign(current, {
+        status: "failed",
+        job: {
+          status: "failed",
+          attempts: 5,
+          max_attempts: 5,
+          next_attempt_at: null,
+          last_error: kind,
+        },
+      });
     },
   };
   const image = readFileSync(new URL("./fixtures/page.jpg", import.meta.url));
@@ -70,10 +137,25 @@ export async function mockApi(page: Page): Promise<MockApi> {
     const url = new URL(request.url());
     const path = url.pathname;
     const method = request.method();
-    const body: unknown = request.postData() ? JSON.parse(request.postData() ?? "null") : null;
+    const isJson = (request.headers()["content-type"] ?? "").includes("application/json");
+    const body: unknown = isJson ? JSON.parse(request.postData() ?? "null") : null;
     api.requests.push({ method, path, body, ifMatch: request.headers()["if-match"] ?? null });
 
+    if (path === "/v1/documents" && method === "POST") {
+      const id = api.uploadId;
+      if (documents[id]) {
+        return route.fulfill(
+          json({ id, status: documents[id].status, duplicate: true, url: `/v1/documents/${id}` }),
+        );
+      }
+      documents[id] = inFlight(id, "Lunch receipt");
+      return route.fulfill(
+        json({ id, status: "received", duplicate: false, url: `/v1/documents/${id}` }, 202),
+      );
+    }
     if (path === "/v1/documents") return route.fulfill(json(fixture("documents.json")));
+    if (path === "/v1/document-types") return route.fulfill(json(fixture("document-types.json")));
+    if (path === "/v1/leaderboard") return route.fulfill(json(fixture("leaderboard.json")));
     if (path === "/v1/policies") return route.fulfill(json(policies));
     if (path === "/v1/metrics/automation") return route.fulfill(json(fixture("metrics.json")));
     if (path.endsWith("/pages/1/image")) {

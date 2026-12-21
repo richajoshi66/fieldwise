@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f0377c57d60bf9f47d3ef9090d27a93957088002d64243cadf5530a56a06fd75",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:18:25+00:00",
+  "latency_ms": 1981.5,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 321,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"136,75\",\n      \"amount\": \"32.820,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"7,00\",\n      \"amount\": \"350,00\"\n    }\n  ],\n  \"invoice_number\": \"202545609\",\n  \"invoice_date\": \"06.08.2025\",\n  \"bill_of_lading_number\": \"CBYN81517085\",\n  \"container_number\": \"LILU 088905 5\",\n  \"port_of_loading\": \"Valencia, Spain\",\n  \"port_of_discharge\": \"Singapore, Singapore\",\n  \"incoterm\": \"FCA Valencia\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"33.170,00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"33.170,00\",\n  \"gross_weight_kg\": \"1.174 KG\"\n}"
+}

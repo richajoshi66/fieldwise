@@ -1,0 +1,15 @@
+{
+  "request_sha256": "e8395e08a20f4c82459f49e125cc3ed48c155ec49b18cd5bb79dee7a1ca9966b",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:18:46+00:00",
+  "latency_ms": 5157.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 427,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"86.85\",\n      \"amount\": \"43,425.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"7.05\",\n      \"amount\": \"564.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"1.20\",\n      \"amount\": \"60.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"11.14\",\n      \"amount\": \"1,114.00\"\n    }\n  ],\n  \"invoice_number\": \"202621169\",\n  \"invoice_date\": \"07.04.2026\",\n  \"bill_of_lading_number\": \"WFHN60799509\",\n  \"container_number\": \"RGAU1287859\",\n  \"port_of_loading\": \"Sydney (AUSYD)\",\n  \"port_of_discharge\": \"Piraeus (GRPIR)\",\n  \"incoterm\": \"FOB Sydney\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"45,163.00\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"45,163.00\",\n  \"gross_weight_kg\": \"1,100 kg\"\n}"
+}

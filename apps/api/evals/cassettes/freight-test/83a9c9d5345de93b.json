@@ -1,0 +1,15 @@
+{
+  "request_sha256": "83a9c9d5345de93b1afb6f3c60b969e616b2a0876986eab9850d2d68c61a45cd",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:18:01+00:00",
+  "latency_ms": 1748.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 449,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"30,06\",\n      \"amount\": \"6.012,00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"94,16\",\n      \"amount\": \"22.598,40\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"6,81\",\n      \"amount\": \"2.724,00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"6,71\",\n      \"amount\": \"1.006,50\"\n    }\n  ],\n  \"invoice_number\": \"CI-202609762\",\n  \"invoice_date\": \"4 May 2026\",\n  \"bill_of_lading_number\": \"QFKL67714573\",\n  \"container_number\": \"ZCDU4421000\",\n  \"port_of_loading\": \"Valencia, Spain\",\n  \"port_of_discharge\": \"Los Angeles, United States\",\n  \"incoterm\": \"CIP Los Angeles\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"32.340,90\",\n  \"freight_charge\": \"937,89\",\n  \"insurance\": \"146,43\",\n  \"total_amount\": \"33.425,22\",\n  \"gross_weight_kg\": \"1.825 kg\"\n}"
+}

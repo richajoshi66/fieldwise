@@ -1,0 +1,15 @@
+{
+  "request_sha256": "a82bf253598936f4a2045b8d6cd0b34f8fc6e28124cecd211d810a89bf701576",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:15:17+00:00",
+  "latency_ms": 3942.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 555,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"9.15\",\n      \"amount\": \"4,575.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"70.78\",\n      \"amount\": \"8,493.60\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"12.97\",\n      \"amount\": \"7,782.00\"\n    },\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"7.22\",\n      \"amount\": \"1,083.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"1.04\",\n      \"amount\": \"1,040.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"6.48\",\n      \"amount\": \"648.00\"\n    }\n  ],\n  \"invoice_number\": \"INV-202695321\",\n  \"invoice_date\": \"20 October 2026\",\n  \"bill_of_lading_number\": \"CNLK83240434\",\n  \"container_number\": \"ISVU6506057\",\n  \"port_of_loading\": \"Los Angeles (USLAX)\",\n  \"port_of_discharge\": \"Singapore (SGSIN)\",\n  \"incoterm\": \"CIP Singapore\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"23,621.60\",\n  \"freight_charge\": \"1,866.11\",\n  \"insurance\": \"112.15\",\n  \"total_amount\": \"25,599.86\",\n  \"gross_weight_kg\": \"6,182 kg\"\n}"
+}

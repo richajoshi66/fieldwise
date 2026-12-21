@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1d4373d2abaa7c34b45439f5e7b45c61af26738969ae45158cf1e015393ed034",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:18:12+00:00",
+  "latency_ms": 6758.9,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 451,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"100\",\n      \"unit_price\": \"1.27\",\n      \"amount\": \"127.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"22.17\",\n      \"amount\": \"26,604.00\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"2.31\",\n      \"amount\": \"693.00\"\n    },\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"300\",\n      \"unit_price\": \"28.40\",\n      \"amount\": \"8,520.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202649501\",\n  \"invoice_date\": \"2026-02-14\",\n  \"bill_of_lading_number\": \"EUXX86735034\",\n  \"container_number\": \"TJKU 295080 8\",\n  \"port_of_loading\": \"Yokohama, Japan\",\n  \"port_of_discharge\": \"Ningbo, China\",\n  \"incoterm\": \"CPT Ningbo\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"35,944.00\",\n  \"freight_charge\": \"1,545.59\",\n  \"insurance\": null,\n  \"total_amount\": \"37,489.59\",\n  \"gross_weight_kg\": \"4,569 KG\"\n}"
+}

@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import { Link, NavLink, Route, Routes } from "react-router";
 import { AutomationPage } from "../features/automation";
 import { CommandPalette, ShortcutsDialog } from "../features/command";
+import { ModelsPage } from "../features/models";
 import { QueuePage } from "../features/queue";
+import { UploadDialog } from "../features/upload";
 import { WorkbenchPage } from "../features/workbench";
 import { isTyping } from "../lib/review";
 import { useUi } from "./ui";
@@ -22,7 +24,7 @@ export function Logo() {
 }
 
 export function Shell() {
-  const { setPaletteOpen, setHelpOpen, paletteOpen, helpOpen } = useUi();
+  const { setPaletteOpen, setHelpOpen, setUploadOpen, paletteOpen, helpOpen, uploadOpen } = useUi();
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -31,17 +33,21 @@ export function Shell() {
         setPaletteOpen(true);
         return;
       }
-      if (isTyping(event) || paletteOpen || helpOpen) return;
+      if (isTyping(event) || paletteOpen || helpOpen || uploadOpen) return;
       if (event.key === "?") {
         event.preventDefault();
         setHelpOpen(true);
+      }
+      if (event.key.toLowerCase() === "u" && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        setUploadOpen(true);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
     };
-  }, [setPaletteOpen, setHelpOpen, paletteOpen, helpOpen]);
+  }, [setPaletteOpen, setHelpOpen, setUploadOpen, paletteOpen, helpOpen, uploadOpen]);
 
   return (
     <>
@@ -58,8 +64,21 @@ export function Shell() {
             Queue
           </NavLink>
           <NavLink to="/automation">Automation</NavLink>
+          <NavLink to="/models">Models</NavLink>
         </nav>
         <div className="topbar-tools">
+          <button
+            type="button"
+            className="button button-primary upload-button"
+            onClick={() => {
+              setUploadOpen(true);
+            }}
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 14V3.5M5.5 8L10 3.5 14.5 8M4 16.5h12" />
+            </svg>
+            <span className="upload-label">Upload</span>
+          </button>
           <button
             type="button"
             className="search-button"
@@ -91,6 +110,7 @@ export function Shell() {
           <Route path="/" element={<QueuePage />} />
           <Route path="/documents/:id" element={<WorkbenchPage />} />
           <Route path="/automation" element={<AutomationPage />} />
+          <Route path="/models" element={<ModelsPage />} />
           <Route
             path="*"
             element={
@@ -104,6 +124,7 @@ export function Shell() {
       </main>
       <CommandPalette />
       <ShortcutsDialog />
+      <UploadDialog />
     </>
   );
 }

@@ -38,6 +38,40 @@ for (const scheme of ["light", "dark"] as const) {
       expect(await violations(page)).toEqual([]);
     });
 
+    test("the models page has no WCAG 2.2 AA violations", async ({ page }) => {
+      await mockApi(page);
+      await page.goto("/models");
+      await expect(page.locator(".interval-dot").first()).toBeVisible();
+      expect(await violations(page)).toEqual([]);
+    });
+
+    test("the upload dialog has no WCAG 2.2 AA violations", async ({ page }) => {
+      await mockApi(page);
+      await page.goto("/");
+      await page.keyboard.press("u");
+      await expect(page.getByRole("dialog", { name: "Upload a page" })).toBeVisible();
+      expect(await violations(page)).toEqual([]);
+    });
+
+    test("a page being read has no WCAG 2.2 AA violations", async ({ page }) => {
+      const api = await mockApi(page);
+      await page.goto("/");
+      await page.keyboard.press("u");
+      await page.locator("input[type=file]").setInputFiles({
+        name: "page.png",
+        mimeType: "image/png",
+        buffer: Buffer.from("not really a png"),
+      });
+      await page.getByRole("button", { name: "Upload and read" }).click();
+      await expect(page.getByRole("heading", { name: "Reading the page" })).toBeVisible();
+      expect(await violations(page)).toEqual([]);
+      api.failReading(api.uploadId, "ConfigurationError");
+      await expect(
+        page.getByRole("heading", { name: "This page could not be read" }),
+      ).toBeVisible();
+      expect(await violations(page)).toEqual([]);
+    });
+
     test("the command palette has no WCAG 2.2 AA violations", async ({ page }) => {
       await mockApi(page);
       await page.goto("/");
@@ -50,7 +84,7 @@ for (const scheme of ["light", "dark"] as const) {
 
 test("nothing scrolls sideways on a narrow screen", async ({ page }) => {
   await mockApi(page);
-  for (const path of ["/", `/documents/${FIRST.id}`, "/automation"]) {
+  for (const path of ["/", `/documents/${FIRST.id}`, "/automation", "/models"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "276488de30f7264d391689183f32120626566ea268bdb65ab0e4d8a9396c8344",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:16:01+00:00",
+  "latency_ms": 6280.6,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 601,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"8,51\",\n      \"amount\": \"2.042,40\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"64,74\",\n      \"amount\": \"32.370,00\"\n    },\n    {\n      \"description\": \"Stainless steel cutlery\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"22,59\",\n      \"amount\": \"5.421,60\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"74,11\",\n      \"amount\": \"88.932,00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"9,54\",\n      \"amount\": \"763,20\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"3,39\",\n      \"amount\": \"678,00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"104,20\",\n      \"amount\": \"8.336,00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202568781\",\n  \"invoice_date\": \"03-Apr-2025\",\n  \"bill_of_lading_number\": \"JLTW63074874\",\n  \"container_number\": \"IEIU 817023 1\",\n  \"port_of_loading\": \"Antwerp, Belgium\",\n  \"port_of_discharge\": \"Chennai, India\",\n  \"incoterm\": \"FCA Antwerp\",\n  \"currency\": \"EUR\",\n  \"subtotal\": \"138.543,20\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"138.543,20\",\n  \"gross_weight_kg\": \"5.450 KG\"\n}"
+}

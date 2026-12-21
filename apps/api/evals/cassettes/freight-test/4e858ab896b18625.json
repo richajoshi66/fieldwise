@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4e858ab896b18625925571da74415e5d7944c8bfe8b5b35949a53b2c5a05bcee",
+  "logical_model": "extract.fast",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:16:10+00:00",
+  "latency_ms": 9136.4,
+  "attempts": 2,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 565,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Hand tools, sets\",\n      \"quantity\": \"500\",\n      \"unit_price\": \"26.71\",\n      \"amount\": \"13,355.00\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"14.67\",\n      \"amount\": \"1,173.60\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"4.98\",\n      \"amount\": \"5,976.00\"\n    },\n    {\n      \"description\": \"Office chairs, swivel\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"103.76\",\n      \"amount\": \"5,188.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"4.14\",\n      \"amount\": \"1,656.00\"\n    },\n    {\n      \"description\": \"Leather handbags\",\n      \"quantity\": \"1200\",\n      \"unit_price\": \"48.54\",\n      \"amount\": \"58,256.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202018113\",\n  \"invoice_date\": \"27 June 2020\",\n  \"bill_of_lading_number\": \"CELU09074823\",\n  \"container_number\": \"LFAU0312672\",\n  \"port_of_loading\": \"Ningbo (CNNGB)\",\n  \"port_of_discharge\": \"Chennai (INMAA)\",\n  \"incoterm\": \"CIF Chennai\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"86,604.60\",\n  \"freight_charge\": \"4,590.04\",\n  \"insurance\": \"401.26\",\n  \"total_amount\": \"91,595.90\",\n  \"gross_weight_kg\": \"5,003 KG\"\n}"
+}

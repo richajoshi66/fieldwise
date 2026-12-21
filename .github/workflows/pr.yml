@@ -97,6 +97,33 @@ jobs:
       - name: Dependency audit
         run: npm audit --audit-level=high
 
+  images:
+    name: Container images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build
+        run: docker compose build
+      - name: OCR engine loads inside the API image
+        run: docker compose run --rm --no-deps api python -c "import fieldwise.main, rapidocr, onnxruntime"
+      # The whole stack: migrations run on start, nginx forwards /v1 to the API.
+      - name: Start the stack and reach the API through the web server
+        run: |
+          docker compose up -d
+          for attempt in $(seq 1 30); do
+            if curl -sf http://localhost:8080/v1/document-types > types.json; then break; fi
+            sleep 2
+          done
+          grep -q '"commercial_invoice"' types.json
+          curl -sf http://localhost:8080/v1/documents | grep -q '"total":0'
+          curl -sf http://localhost:8080/models | grep -q '<div id="root">'
+      - name: Logs when it fails
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop
+        if: always()
+        run: docker compose down --volumes
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest

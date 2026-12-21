@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7d158c24c6a8456941385277c4631c99e32d4e829acf69626afcf060a4322d9d",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:17:37+00:00",
+  "latency_ms": 2177.4,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 555,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Olive oil, extra virgin\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"4.23\",\n      \"amount\": \"338.40\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"27.71\",\n      \"amount\": \"5,542.00\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"162.00\",\n      \"amount\": \"32,400.00\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"600\",\n      \"unit_price\": \"2.30\",\n      \"amount\": \"1,380.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"7.78\",\n      \"amount\": \"1,167.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"1.75\",\n      \"amount\": \"140.00\"\n    }\n  ],\n  \"invoice_number\": \"CI-202598958\",\n  \"invoice_date\": \"2025-09-15\",\n  \"bill_of_lading_number\": \"KELU13640030\",\n  \"container_number\": \"SJJU5623297\",\n  \"port_of_loading\": \"Port Klang (MYPKG)\",\n  \"port_of_discharge\": \"Nhava Sheva (INNSA)\",\n  \"incoterm\": \"CFR Nhava Sheva\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"40,967.40\",\n  \"freight_charge\": \"3,154.49\",\n  \"insurance\": null,\n  \"total_amount\": \"44,121.89\",\n  \"gross_weight_kg\": \"2,873 kg\"\n}"
+}

@@ -62,6 +62,15 @@ export const Check = z.object({
 });
 export type Check = z.infer<typeof Check>;
 
+export const Job = z.object({
+  status: z.enum(["queued", "running", "succeeded", "failed"]),
+  attempts: z.number().int(),
+  max_attempts: z.number().int(),
+  next_attempt_at: z.string().nullable(),
+  last_error: z.string().nullable(),
+});
+export type Job = z.infer<typeof Job>;
+
 export const DocumentDetail = DocumentSummary.extend({
   model: z.string(),
   confidence_model: z.string(),
@@ -76,6 +85,8 @@ export const DocumentDetail = DocumentSummary.extend({
   fields: z.array(Field),
   items: z.array(z.record(z.string(), z.unknown())),
   checks: z.array(Check),
+  // Documents seeded from evaluation runs were never processed by a job.
+  job: Job.nullable().optional(),
 });
 export type DocumentDetail = z.infer<typeof DocumentDetail>;
 
@@ -123,6 +134,74 @@ export const Metrics = z.object({
   }),
 });
 export type Metrics = z.infer<typeof Metrics>;
+
+export const UploadResult = z.object({
+  id: z.string(),
+  status: z.string(),
+  duplicate: z.boolean(),
+  url: z.string(),
+});
+export type UploadResult = z.infer<typeof UploadResult>;
+
+export const DocumentType = z.object({
+  name: z.string(),
+  label: z.string(),
+  prompt_version: z.string(),
+  confidence_model: z.string(),
+  available: z.boolean(),
+  fields: z.array(z.object({ name: z.string(), label: z.string(), kind: z.string() })),
+});
+export type DocumentType = z.infer<typeof DocumentType>;
+
+const maybe = z.number().nullable();
+
+export const LeaderboardRow = z.object({
+  model: z.string(),
+  provider_model: z.string(),
+  status: z.enum(["measured", "not_run"]),
+  documents: z.number().int().nullable(),
+  field_accuracy: maybe,
+  field_accuracy_low: maybe,
+  field_accuracy_high: maybe,
+  fields_scored: z.number().int().nullable(),
+  documents_all_right: maybe,
+  invented_values: z.number().int().nullable(),
+  failed_documents: z.number().int().nullable(),
+  latency_ms_p50: maybe,
+  latency_ms_p95: maybe,
+  mean_input_tokens: maybe,
+  mean_output_tokens: maybe,
+  mean_thinking_tokens: maybe,
+  cost_per_1000_documents: maybe,
+  pipeline_cost_per_1000_documents: maybe,
+  date: z.string().nullable(),
+  commit: z.string().nullable(),
+  run_command: z.string().nullable(),
+});
+export type LeaderboardRow = z.infer<typeof LeaderboardRow>;
+
+export const Leaderboard = z.object({
+  note: z.string(),
+  prices: z.record(
+    z.string(),
+    z.object({
+      input: z.number(),
+      output: z.number(),
+      source: z.string(),
+      as_of: z.string(),
+      note: z.string().nullable(),
+    }),
+  ),
+  datasets: z.array(
+    z.object({
+      key: z.string(),
+      label: z.string(),
+      document_type: z.string(),
+      rows: z.array(LeaderboardRow),
+    }),
+  ),
+});
+export type Leaderboard = z.infer<typeof Leaderboard>;
 
 export const ErrorEnvelope = z.object({
   error: z.looseObject({

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "362e9924a950c5de0ba533655366a2a1f04ec99530437833ccc906bc2ec7af4a",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:21:47+00:00",
+  "latency_ms": 5477.0,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 537,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"200\",\n      \"unit_price\": \"1.15\",\n      \"amount\": \"230.00\"\n    },\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"3.13\",\n      \"amount\": \"375.60\"\n    },\n    {\n      \"description\": \"Ceramic tableware sets\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"28.23\",\n      \"amount\": \"3,387.60\"\n    },\n    {\n      \"description\": \"LED lamps, E27 base\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.33\",\n      \"amount\": \"216.50\"\n    },\n    {\n      \"description\": \"Rubber gaskets\",\n      \"quantity\": \"80\",\n      \"unit_price\": \"2.68\",\n      \"amount\": \"214.40\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.37\",\n      \"amount\": \"218.50\"\n    }\n  ],\n  \"invoice_number\": \"CI-202592518\",\n  \"invoice_date\": \"3 May 2025\",\n  \"bill_of_lading_number\": \"SRPF75829867\",\n  \"container_number\": \"TEFU0026341\",\n  \"port_of_loading\": \"Durban, South Africa\",\n  \"port_of_discharge\": \"Rotterdam, Netherlands\",\n  \"incoterm\": \"DAP Rotterdam\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"4,642.60\",\n  \"freight_charge\": \"111.42\",\n  \"insurance\": null,\n  \"total_amount\": \"4,754.02\",\n  \"gross_weight_kg\": \"1,398 kg\"\n}"
+}

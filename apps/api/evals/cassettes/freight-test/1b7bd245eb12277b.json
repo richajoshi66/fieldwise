@@ -1,0 +1,15 @@
+{
+  "request_sha256": "1b7bd245eb12277beb90a1b14c7d8714215e8593675780f9d149d5a61cbe4e82",
+  "logical_model": "extract.fast.sample",
+  "provider_model": "gemini-3.5-flash-lite",
+  "prompt_version": "freight_invoice_v1",
+  "recorded_at": "2026-12-21T08:17:08+00:00",
+  "latency_ms": 2721.2,
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 1284,
+    "output_tokens": 606,
+    "thinking_tokens": 0
+  },
+  "text": "{\n  \"items\": [\n    {\n      \"description\": \"Printed books\",\n      \"quantity\": \"240\",\n      \"unit_price\": \"8.41\",\n      \"amount\": \"2,018.40\"\n    },\n    {\n      \"description\": \"Solar photovoltaic modules\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"189.38\",\n      \"amount\": \"9,469.00\"\n    },\n    {\n      \"description\": \"Green coffee beans, not roasted\",\n      \"quantity\": \"120\",\n      \"unit_price\": \"3.75\",\n      \"amount\": \"450.00\"\n    },\n    {\n      \"description\": \"Polyester fabric, woven\",\n      \"quantity\": \"1000\",\n      \"unit_price\": \"5.02\",\n      \"amount\": \"5,020.00\"\n    },\n    {\n      \"description\": \"Glass bottles, 750 ml\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"1.64\",\n      \"amount\": \"82.00\"\n    },\n    {\n      \"description\": \"Bicycle frames, aluminium\",\n      \"quantity\": \"150\",\n      \"unit_price\": \"108.06\",\n      \"amount\": \"16,209.00\"\n    },\n    {\n      \"description\": \"Cotton T-shirts, knitted\",\n      \"quantity\": \"50\",\n      \"unit_price\": \"4.67\",\n      \"amount\": \"233.50\"\n    }\n  ],\n  \"invoice_number\": \"EX202692824\",\n  \"invoice_date\": \"March 26, 2026\",\n  \"bill_of_lading_number\": \"OLGE17353153\",\n  \"container_number\": \"YMFU 977800 1\",\n  \"port_of_loading\": \"Ningbo (CNNGB)\",\n  \"port_of_discharge\": \"Singapore (SGSIN)\",\n  \"incoterm\": \"FOB Ningbo\",\n  \"currency\": \"USD\",\n  \"subtotal\": \"33,481.90\",\n  \"freight_charge\": null,\n  \"insurance\": null,\n  \"total_amount\": \"33,481.90\",\n  \"gross_weight_kg\": \"2,368 KG\"\n}"
+}

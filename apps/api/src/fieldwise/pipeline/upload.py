@@ -34,15 +34,15 @@ def prepare_page(data: bytes) -> PreparedPage:
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(io.BytesIO(data)) as image:
-                if image.format not in ACCEPTED_FORMATS:
-                    raise UnsupportedImageError(f"unsupported image format {image.format!r}")
+            # Only these decoders are tried: other formats (TIFF, GIF, ...) are never
+            # parsed at all, which keeps their decoders' flaws out of reach.
+            with Image.open(io.BytesIO(data), formats=sorted(ACCEPTED_FORMATS)) as image:
                 if image.width * image.height > MAX_PIXELS:
                     raise UnsupportedImageError("image is too large to decode")
                 upright = ImageOps.exif_transpose(image)
                 rgb = upright.convert("RGB")
     except (UnidentifiedImageError, Image.DecompressionBombWarning, OSError) as error:
-        raise UnsupportedImageError("not a readable image") from error
+        raise UnsupportedImageError("not a JPEG, PNG or WebP image we can read") from error
     rgb.thumbnail((MAX_SIDE, MAX_SIDE))
     out = io.BytesIO()
     rgb.save(out, format="JPEG", quality=JPEG_QUALITY, optimize=True)

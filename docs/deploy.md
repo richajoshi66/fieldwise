@@ -40,6 +40,48 @@ Any host that runs a container and offers PostgreSQL 16 or later works. Free tie
 
 Set secrets in the host's secret settings, never in files in this repository.
 
+## Published images (GitHub Container Registry)
+
+Every commit on `main` that passes CI is published as two private images:
+
+| Image | What |
+|---|---|
+| `ghcr.io/richajoshi66/fieldwise-api` | API and worker (the command chooses) |
+| `ghcr.io/richajoshi66/fieldwise-web` | Workbench behind nginx |
+
+Each has two tags: `sha-<short commit>`, which never changes and is what deploys and rollbacks should use, and `latest`.
+
+**How they are published** (`.github/workflows/publish.yml`): the workflow starts when the `pr` workflow finishes on `main`. It goes on only if every CI job passed, and it builds the commit CI tested. It scans each image with Trivy and stops on any critical vulnerability that has a fix available, then pushes with an SBOM (the list of every package inside) and build provenance (which commit and workflow built it) attached. Pushing uses the workflow's own short-lived `GITHUB_TOKEN`, so no personal token is stored anywhere.
+
+**Who can see them.** New packages on GHCR are private. The `org.opencontainers.image.source` label links each image to this repository, so it shares the repository's access: people who can read the repository can pull, and nobody else can. Keep the package visibility on **Private** under the repository's **Packages** settings.
+
+**Pull them on your machine:**
+
+1. On GitHub: **Settings → Developer settings → Personal access tokens → Tokens (classic)**. Create a token with only `read:packages` and a short expiry.
+2. In your terminal, typing the token when asked (it is not saved in your shell history):
+
+   ```bash
+   docker login ghcr.io -u <github username>
+   ```
+
+3. Run the published stack, latest or a pinned version:
+
+   ```bash
+   docker compose pull && docker compose up                 # latest
+   FIELDWISE_TAG=sha-06db30c docker compose up              # one exact version
+   ```
+
+`docker compose up --build` still builds from source and needs no login.
+
+**Inspect what is inside an image:**
+
+```bash
+docker buildx imagetools inspect ghcr.io/richajoshi66/fieldwise-api:latest --format '{{ json .SBOM }}'
+docker buildx imagetools inspect ghcr.io/richajoshi66/fieldwise-api:latest --format '{{ json .Provenance }}'
+```
+
+**In an organisation:** set `FIELDWISE_REGISTRY=ghcr.io/<org>` and give teams access to the packages, not individual people. People pull; only CI pushes, from protected `main`. Servers pull with a bot account's read-only token or from an internal mirror, never with a person's token.
+
 ## Free hosting: Neon and Render
 
 This is the setup the public demo runs on, and it costs nothing. Neither service asks for a card on its free plan.

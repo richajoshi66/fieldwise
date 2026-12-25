@@ -1,0 +1,121 @@
+name: publish
+
+# Container images to GitHub Container Registry, private:
+#   ghcr.io/<owner>/fieldwise-api   API and worker
+#   ghcr.io/<owner>/fieldwise-web   workbench (nginx)
+#
+# Only a commit on main that passed every CI job is published, and each image is
+# scanned before it is pushed. Pushing uses the workflow's own short-lived token;
+# no personal token is stored anywhere.
+
+on:
+  workflow_run:
+    workflows: [pr]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Publish ${{ matrix.image }}
+    # A run started by CI publishes only if CI passed on a push to main.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+    env:
+      # The commit CI tested, not whatever main points at by the time this runs.
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      TRIVY_VERSION: 0.77.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SHA }}
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR with the workflow token
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Tags: sha-<short> (immutable, what deploys and rollbacks use) and latest.
+      # Labels link the package to this repository, so it inherits its access.
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/fieldwise-${{ matrix.image }}
+          tags: |
+            type=sha,format=short
+            type=raw,value=latest
+          labels: |
+            org.opencontainers.image.revision=${{ env.SHA }}
+
+      # Build once into the runner's Docker for the scan; the push below reuses the cache.
+      - name: Build for scanning
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/${{ matrix.image }}
+          load: true
+          tags: fieldwise-${{ matrix.image }}:scan
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+
+      # The Trivy CLI from its release, checked against the published checksums
+      # (the same pattern as gitleaks in pr.yml), rather than a third-party action.
+      - name: Install Trivy
+        run: |
+          base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
+          file="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -sSfL -o "$file" "${base}/${file}"
+          curl -sSfL -o checksums.txt "${base}/trivy_${TRIVY_VERSION}_checksums.txt"
+          grep " ${file}\$" checksums.txt | sha256sum --check
+          tar -xzf "$file" trivy
+
+      # Fail on critical vulnerabilities that have a fix available; report the rest.
+      - name: Scan for vulnerabilities
+        run: |
+          ./trivy image --no-progress --scanners vuln --severity HIGH,CRITICAL \
+            fieldwise-${{ matrix.image }}:scan
+          ./trivy image --no-progress --scanners vuln --severity CRITICAL \
+            --ignore-unfixed --exit-code 1 fieldwise-${{ matrix.image }}:scan
+
+      # The SBOM (every package inside) and build provenance (which commit and
+      # workflow built it) are attached to the image in the registry.
+      - name: Push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/${{ matrix.image }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.image }}
+          sbom: true
+          provenance: mode=max
+
+      - name: Summary
+        run: |
+          {
+            echo "### fieldwise-${{ matrix.image }}"
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

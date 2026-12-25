@@ -6,6 +6,8 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
+- Private container images on GitHub Container Registry (`publish.yml`), published for every commit on `main` that passes CI. Each is scanned with Trivy (critical vulnerabilities with a fix block the push) and pushed with an SBOM and build provenance. `docker compose pull` runs the published images.
+
 - Free hosting on Neon and Render: a Render Blueprint (`render.yaml`) for the API with its in-process worker and the workbench as a static site, and step-by-step instructions in `docs/deploy.md`.
 - Page images can live in PostgreSQL (`FIELDWISE_FILE_STORE=database`, table `page_images`, migration 0003) for hosts without a persistent disk. The file store is now async.
 - Database URLs are accepted as providers print them (`postgres://`, `sslmode`, `channel_binding`) and rewritten for asyncpg.
@@ -41,6 +43,7 @@ Notable changes to Fieldwise. The format follows [Keep a Changelog](https://keep
 
 ### Changed
 
+- Images apply OS security updates at build time; the API image no longer ships the base image's pip.
 - Evaluation OCR and the service share one engine module (`fieldwise.pipeline.ocr`).
 - The demo seeder and the service take confidence-model names from one catalogue (`fieldwise.pipeline.document_types`).
 - Documents with no fields yet appear in the queue.

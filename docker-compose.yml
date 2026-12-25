@@ -5,6 +5,11 @@
 #
 # The key is read from your shell, never written to a file in the repository.
 # Without it the app runs and shows the seeded data; uploads fail with a clear reason.
+#
+# Or run the published images instead of building (private: `docker login ghcr.io` first,
+# see docs/deploy.md). FIELDWISE_TAG picks a version, e.g. sha-06db30c; default latest.
+#
+#   docker compose pull && docker compose up
 
 services:
   db:
@@ -22,6 +27,7 @@ services:
       retries: 10
 
   api:
+    image: ${FIELDWISE_REGISTRY:-ghcr.io/richajoshi66}/fieldwise-api:${FIELDWISE_TAG:-latest}
     build: apps/api
     environment: &api-env
       FIELDWISE_ENV: local
@@ -35,6 +41,8 @@ services:
         condition: service_healthy
 
   worker:
+    # The same image as the API; only the command differs.
+    image: ${FIELDWISE_REGISTRY:-ghcr.io/richajoshi66}/fieldwise-api:${FIELDWISE_TAG:-latest}
     build: apps/api
     command: ["python", "-m", "fieldwise.jobs"]
     environment: *api-env
@@ -44,6 +52,7 @@ services:
       - api
 
   web:
+    image: ${FIELDWISE_REGISTRY:-ghcr.io/richajoshi66}/fieldwise-web:${FIELDWISE_TAG:-latest}
     build: apps/web
     ports:
       - "8080:8080"

@@ -39,12 +39,15 @@ class TestPreparePage:
         prepared = prepare_page(out.getvalue())
         assert (prepared.width, prepared.height) == (400, 600)
 
-    def test_formats_other_than_jpeg_png_and_webp_are_refused(self) -> None:
-        with pytest.raises(UnsupportedImageError, match="GIF"):
-            prepare_page(page(image_format="GIF"))
+    @pytest.mark.parametrize("image_format", ["GIF", "TIFF", "BMP"])
+    def test_formats_other_than_jpeg_png_and_webp_are_never_decoded(
+        self, image_format: str
+    ) -> None:
+        with pytest.raises(UnsupportedImageError, match="JPEG, PNG or WebP"):
+            prepare_page(page(image_format=image_format))
 
     def test_bytes_that_are_not_an_image_are_refused(self) -> None:
-        with pytest.raises(UnsupportedImageError, match="not a readable image"):
+        with pytest.raises(UnsupportedImageError, match="JPEG, PNG or WebP"):
             prepare_page(b"%PDF-1.7 not an image")
 
     def test_images_that_would_decode_to_too_many_pixels_are_refused(self) -> None:

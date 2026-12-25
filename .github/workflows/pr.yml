@@ -56,7 +56,12 @@ jobs:
       - name: Dependency audit
         run: |
           uv export --locked --no-emit-project --format requirements-txt -o requirements.audit.txt
-          uvx pip-audit --requirement requirements.audit.txt --require-hashes --disable-pip
+          # Each ignored advisory says why it cannot reach Fieldwise. Remove it once a fix ships.
+          #   GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940), Pillow <= 13.0.0, no fixed release yet:
+          #   a crash in ImageMath divide/modulo on a crafted TIFF. Fieldwise never calls
+          #   ImageMath and opens uploads with the JPEG, PNG and WebP decoders only.
+          uvx pip-audit --requirement requirements.audit.txt --require-hashes --disable-pip \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   web:
     name: Web quality gate
